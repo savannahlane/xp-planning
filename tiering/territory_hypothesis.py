@@ -8,19 +8,25 @@ account from the Local CS capacity model.
 
 Method
   1. State SAM territories stay as the five named-account lists on the map today.
-  2. Every other account is grouped with its neighbors into the planned count for
+  2. State AE territories are the state pods from the State session table. A pod
+     is one territory, and it owns the AE accounts in its states. Where a pod has
+     a named AE, that AE's pod keeps a state another pod also lists (OH goes to
+     Bettsy's pod, not the IA/KY/MI/OH pod). A state no pod lists goes to the
+     nearest pod. A pod with no AE accounts is not a territory. The count is
+     therefore set by the pods, not by the planned 14, and the gap is reported.
+  3. Every other account is grouped with its neighbors into the planned count for
      its segment: balanced k-means on the state it sits in, so territories come
      out close in size. Each group starts at a current seat (the states assigned
      to it in ae_territories.csv, or where its accounts sit), so the proposal
      follows today's map where it can. Alaska and Hawaii sit with the West Coast.
-  3. SMG accounts split three ways first. Edu is a school district, college or
+  4. SMG accounts split three ways first. Edu is a school district, college or
      university. SD is a special district (water, transit, fire, housing, port and
      similar). Core is the rest. This reading of SD and Edu is an assumption.
-  4. Territories are numbered west to east.
-  5. Enterprise territories (State and Local ENT) are packed into 12 XP seats and
+  5. Territories are numbered west to east.
+  6. Enterprise territories (State and Local ENT) are packed into 12 XP seats and
      midmarket territories into 12, by the same balanced grouping on where the
      territories sit. A SAM list is placed where most of its accounts are.
-  6. An account on the map takes the CS leader of the CS roster account it matches:
+  7. An account on the map takes the CS leader of the CS roster account it matches:
      the same name, or failing that the same state and the same ARR to the dollar.
      A Local account under $50K ARR that is not on the roster is on an open Select
      seat, whose leader is named.
@@ -52,6 +58,23 @@ GROUPS = [
     ("SMG Edu", 2, "Midmarket", "edu", "Edu"),
 ]
 SEATS = {"ent": 12, "smg": 12}
+
+# The State session table: one pod per row, as the CS team runs them. A named owner
+# is the AE whose pod it is; their state is theirs even where another pod also lists it.
+STATE_PODS = [
+    ("CA, HI", ["CA", "HI"], None),
+    ("AZ, NM, NV", ["AZ", "NM", "NV"], None),
+    ("TX", ["TX"], None),
+    ("IA, KY, MI", ["IA", "KY", "MI"], None),
+    ("KS, NE, OK", ["KS", "NE", "OK"], None),
+    ("AK, OR, WA", ["AK", "OR", "WA"], None),
+    ("CO, UT", ["CO", "UT"], None),
+    ("WI, MN", ["WI", "MN"], None),
+    ("NY, NJ, DE, MA, RI, VT, CT, NH", ["NY", "NJ", "DE", "MA", "RI", "VT", "CT", "NH"], "Stephanie DelSignore"),
+    ("OH, IN, PA", ["OH", "IN", "PA"], "Bettsy Desjarlais"),
+    ("FL, LA", ["FL", "LA"], "Demi Washington"),
+    ("VA, MD, WV, NC, SC", ["VA", "MD", "WV", "NC", "SC"], "Grant Samson"),
+]
 SEAT_LABEL = {"ent": "Enterprise", "smg": "Midmarket"}
 
 SAM_PERSONS = {
@@ -195,6 +218,26 @@ def seat_seeds(rs, assigned):
     return out
 
 
+def state_pod_index(rs):
+    """Map each State AE row to its pod. Returns (pod names west to east, index per row)."""
+    pod_of_state = {}
+    for name, states, _owner in STATE_PODS:
+        for st in states:
+            pod_of_state[st] = name
+    centroid = {}
+    for name, states, _owner in STATE_PODS:
+        centroid[name] = wmean([CENTER[s] for s in states])
+    keyed = []
+    for r in rs:
+        name = pod_of_state.get(r["state"])
+        if name is None:
+            name = min(centroid, key=lambda n: dist(centroid[n], CENTER[r["state"]]))
+        keyed.append(name)
+    present = sorted(set(keyed), key=lambda n: centroid[n][1])
+    rank = {n: i for i, n in enumerate(present)}
+    return present, [rank[n] for n in keyed]
+
+
 def assign(rows: list[dict]) -> dict:
     """Stamp `mterr` on every row and return the territory list and the XP seats."""
     assigned = load_assigned()
@@ -215,12 +258,16 @@ def assign(rows: list[dict]) -> dict:
             pool["SMG Edu" if EDU.search(r["acct"]) else "SMG SD" if SD.search(r["acct"]) else "SMG Core"].append(r)
 
     order, label, seg, group_of = [], {}, {}, {}
+    built_count = {}
     for g, n, model_seg, prefix, text in GROUPS:
         rs = pool[g]
+        names = None
         if g == "State SAM":
             people = sorted({r["person"] for r in rs}, key=lambda p: wmean([r["pt"] for r in rs if r["person"] == p])[1])
             tid_of = {p: i for i, p in enumerate(people)}
             idx = [tid_of[r["person"]] for r in rs]
+        elif g == "State AE":
+            names, idx = state_pod_index(rs)
         else:
             pts = [r["pt"] for r in rs]
             seats = sorted(seat_seeds(rs, assigned), key=lambda s: -s[0])
@@ -234,14 +281,15 @@ def assign(rows: list[dict]) -> dict:
             rank = {j: i for i, j in enumerate(used)}
             idx = [rank[j] for j in labels]
         built = sorted(set(idx))
-        if len(built) != n:
+        if names is None and len(built) != n:
             raise RuntimeError(f"{g}: planned {n} territories, built {len(built)}")
+        built_count[g] = (len(built), n)
         for r, i in zip(rs, idx):
             r["mterr"] = f"{prefix}-{i + 1}"
         for i in built:
             tid = f"{prefix}-{i + 1}"
             order.append(tid)
-            label[tid] = f"{text} {i + 1}"
+            label[tid] = f"{text} {i + 1}" if names is None else f"{text} · {names[i]}"
             seg[tid] = model_seg
             group_of[tid] = g
     order.append("fed")
@@ -283,4 +331,4 @@ def assign(rows: list[dict]) -> dict:
         for pos, j in enumerate(used):
             seats.append({"id": f"{band}{pos + 1}", "band": band, "label": f"{SEAT_LABEL[band]} {pos + 1}",
                           "terr": sorted(members[j], key=order.index)})
-    return {"order": order, "label": label, "seg": seg, "seats": seats}
+    return {"order": order, "label": label, "seg": seg, "seats": seats, "built": built_count}

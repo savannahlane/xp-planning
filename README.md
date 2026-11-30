@@ -128,15 +128,20 @@ Holds in `pod_seat()` keep the same person across proposed and pod for Kent Hart
 (Cook County and the Ohio group), Allegheny County → Halena (Philadelphia stays on the Ohio seat),
 and Washington state agencies → Paige (with DC).
 
-**Territory hypothesis.** The 2027 view draws the planned territory counts (State 19, Local ENT 13, SMG 33: 24 core,
-7 SD, 2 Edu) from today's accounts. `assign_model_territories()` calls `territory_hypothesis.py`, which stamps `mterr`
-on every account and publishes `modelOrder`, `modelLabel`, `modelSeg`, and `hypoSeats` (12 enterprise and 12 midmarket XP
-seats). It does not change `cur`, `newxp`, or `podxp`. The five State SAM lists stay as they are. Every other account is
-grouped by the state it sits in with balanced k-means that starts at today's seats (the states in `ae_territories.csv`,
-or where a seat's accounts sit), so territories come out close in size. Alaska and Hawaii sit with the West Coast.
-Midmarket splits by account name first: school districts, colleges and universities are Edu, special districts (water,
-transit, fire, housing, port and similar) are SD, and the rest is core. That reading of SD and Edu is an assumption.
-Where a state holds several territories the line inside it is not drawn. Federal is left out.
+**Territory hypothesis.** The 2027 view draws the planned territory counts (State 14 AEs and 5 SAMs, Local ENT 13, SMG 33: 24 core,
+7 SD, 2 Edu). State AE territories are the state pods from the State session table, one pod per territory, with its AE accounts. A
+named AE's pod keeps a state another pod also lists (OH goes to Bettsy's pod). A state no pod lists goes to the nearest pod.
+A pod with no AE accounts is not a territory, so the pods give 10 State AE territories, not 14: TX holds only SAM accounts, and the
+VA/MD/WV/NC/SC pod holds none. The five State SAM lists stay as they are. The other groups come from balanced k-means that starts
+at today's seats (the states in `ae_territories.csv`, or where a seat's accounts sit). Alaska and Hawaii sit with the West Coast.
+Midmarket splits by account name first: school districts, colleges and universities are Edu, special districts (water, transit,
+fire, housing, port and similar) are SD, and the rest is core. That reading of SD and Edu is an assumption. Federal is left out.
+`assign_model_territories()` calls `territory_hypothesis.py`, which stamps `mterr` on every account and publishes `modelOrder`,
+`modelLabel`, `modelSeg`, and `hypoSeats` (12 enterprise and 12 midmarket XP seats). It does not change `cur`, `newxp`, or `podxp`.
+
+Each account also carries `csl`, the CS leader of the account on the Local CS roster: the same name, or failing that the same
+state and the same ARR to the dollar. A Local account under $50K ARR that is not on the roster takes the open Select seat's leader.
+State has no CS data yet, so its territories show none. The Table view lists the CSC manager for each territory.
 
 Each account also carries `csl`, the CS leader of the account on the Local CS roster: the same name, or failing that the
 same state and the same ARR to the dollar. A Local account under $50K ARR that is not on the roster takes the open Select
