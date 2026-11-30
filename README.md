@@ -5,6 +5,7 @@ named constant in `tiering/update_whole_team_map.py`, and then a script rewrites
 
 ```
 index.html                      the page (generated; do not hand-edit)
+territory_hypothesis.html       today's territories regrouped into the 2027 counts (generated)
 XP_AE_Rebalance_Model.xlsx      the book the growth tiers are built from
 research/*.md                   market research the territory scores read
 tiering/
@@ -14,6 +15,7 @@ tiering/
   state_overlay.csv             ← hand-judged state inputs to the growth score
   update_whole_team_map.py      ← group-level rules (AE groups, Local SMG, pods, caps)
   build_tiering.py              ← growth-tier model and weights
+  build_territory_hypothesis.py ← groups the accounts into the 2027 territory counts
   update_ae_territories.py, inject_html.py, update_workbook.py
 ```
 
@@ -23,6 +25,7 @@ tiering/
 
 | I want to… | Edit | Then run |
 |---|---|---|
+| Change the **2027 territory counts** or the SD and Edu rules | `PLAN`, `EDU`, `SD` in `build_territory_hypothesis.py` | `build_territory_hypothesis.py` |
 | Move one **Enterprise** account (State or Local ENT) to another XP | `account_overrides.csv` → `new_xp` (check the rules below first) | `update_whole_team_map.py` |
 | Move a **whole AE group** to one XP | `AE_OWNER` in `update_whole_team_map.py` | `update_whole_team_map.py` |
 | Move a **Local SMG** account | Not per account. Change the AE group's line in `LOCAL_SMG_DESTINATION`, or the named lists `SOUTHERN_CA_LOCAL_SMG` / `SE_MM_SOUTH_FL` | `update_whole_team_map.py` |
@@ -177,3 +180,11 @@ caps, and Local SMG loads per XP.
 | `Carolina Prieto has unexpected countable accounts` | Something outside Idaho/North Dakota landed on Carolina. Add it to `CAROLINA_BEYOND_ID_ND` if intentional. |
 | `<XP> (TZ) is more than an hour from <state>` | Pod seat breaks the timezone rule. Fix `POD_ASSIGNED` or `pod_seat()`. |
 | `AEs on the map with no row in ae_territories.csv` | Add the AE to `ae_territories.csv`. |
+
+**Territory hypothesis.** `territory_hypothesis.html` proposes a shape for the 2027 territory counts (State 19, Local ENT 13,
+SMG 33: 24 core, 7 SD, 2 Edu). The five State SAM lists stay as they are. Every other account is grouped by the state it
+sits in, into the planned count for its segment, using balanced k-means that starts at today's seats (the states in
+`ae_territories.csv`, or where a seat's accounts sit). Alaska and Hawaii sit with the West Coast. SMG splits by account name
+first: school districts, colleges and universities are Edu, special districts (water, transit, fire, housing, port and
+similar) are SD, and the rest is core. That reading of SD and Edu is an assumption. Federal is left out. Where a state
+holds several territories the line inside the state is not drawn. Run it after any change to `index.html`.
