@@ -5,9 +5,12 @@ named constant in `tiering/update_whole_team_map.py`, and then a script rewrites
 
 ```
 index.html                      the page (generated; do not hand-edit)
+local_pods.html                 every SE book with its XPs and CSCs (generated)
 XP_AE_Rebalance_Model.xlsx      the book the growth tiers are built from
 research/*.md                   market research the territory scores read
 tiering/
+  local_cs_accounts.csv         ← SE, CSC seat and CS leader per account, from the Local CS model
+  build_local_pods.py           ← joins that CSV to the XP map and writes local_pods.html
   account_overrides.csv         ← one account, one change
   fy2027_pipeline.csv           ← committed pipeline (new logos + expansion ARR)
   ae_territories.csv            ← which states each AE covers
@@ -36,6 +39,8 @@ tiering/
 | Change the **pod-aligned** view (seats, who sits in them) | `POD_ASSIGNED`, `REGION_SHAPE`, `pod_seat()` | `update_whole_team_map.py` |
 | Change the **territory model** (16 local enterprise, 20 state, 37 midmarket) | `MODEL_TERRITORIES` and the account lists in `model_territory()` | `update_whole_team_map.py` |
 | Change an **AE's territory** | `ae_territories.csv` | `update_ae_territories.py` |
+| Load a new version of the **Local CS capacity model** (CSC and SE per account) | Nothing by hand. Pass the model's HTML file | `build_local_pods.py --cs-doc <file>` |
+| Refresh **local_pods.html** after the XP map changes | Nothing | `build_local_pods.py` |
 | Change a **state's** purchasing access, IT signal, etc. | `state_overlay.csv` | `build_tiering.py` → `inject_html.py` |
 | Change **growth-tier weights** | `W_STATE_SIDE`, `W_LOCAL_SIDE`, bands, blend in `build_tiering.py` | `build_tiering.py` → `inject_html.py` |
 
@@ -130,6 +135,15 @@ and Washington state agencies → Paige (with DC).
 territories. Federal stays one book. It does not change `cur`, `newxp`, or `podxp`. Philadelphia
 and Allegheny County share the Pennsylvania local enterprise territory, and every California local
 enterprise account shares the one California territory.
+
+**Sales pods page.** `local_pods.html` lists every SE book in the Local CS capacity model as a pod, with its XP or XPs
+(today and proposed, from the XP map) and its CSC or CSCs. A book with no XP accounts says so. The books are today's sales
+territories, not the 2027 ones: the ENT books mix State and Local ENT, and the 2027 territory counts (State 19, Local ENT 13,
+SMG 33) have no shape yet, so nothing maps to them. An XP-map account joins a book on account name, or on state plus ARR to
+the dollar. An account not on the CS roster joins the book of its AE when the AE's last name is an SE book (`SE_ALIASES`
+covers two spellings). Otherwise it sits in a book named for its AE group. An account under $50K ARR that is not on the roster
+shows the open Select seat for its segment; at $50K or more it shows "Not on the CS roster" and the script lists each one.
+Run it after any change to `index.html` or the CSV. To add State, add the same CS columns for State to the CSV.
 
 ---
 
