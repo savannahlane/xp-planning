@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Write local_pods.html: the Local pods, with the XP, CSCs, AEs and SEs on each.
+"""Write local_pods.html: every SE book in the Local CS model with its XPs and CSCs.
 
-A pod is a pod seat from the XP map: one XP seat on a segment (ENT or MM) in a
-named territory. Every Local account sits in exactly one pod.
+A sales pod is one sales territory: an SE book from the Local CS capacity model.
+Each shows the XP or XPs and the CSC or CSCs who work its accounts, and opens to
+the accounts. Territories with no XP accounts are listed too.
 
 Sources
-  index.html                       the XP map (pod seat, pod XP, AE or SAM, AE territory)
-  tiering/local_cs_accounts.csv    the Local CS capacity model (SE, CSC seat, CS leader)
+  tiering/local_cs_accounts.csv    the Local CS capacity model (SE book, CSC seat, CS leader)
+  index.html                       the XP map (AE or SAM, XP today, XP proposed, AE territory label)
 
 The CSV is extracted from the CS model's HTML file with --cs-doc. Run that once
 when a new version of the CS model arrives, then run the script without
 arguments after any change to index.html or the CSV.
 
-Accounts are matched on name. When a name differs, an account in the same state
-with the same ARR (to the dollar) is treated as the same account. An account
-under $50K ARR that is not on the CS roster sits in the open Select seat for its
-segment. An account at $50K or more that is not on the roster is shown as not on
-the CS roster.
+How accounts line up
+  - An XP-map account matches a CS roster account on name. When a name differs,
+    the same state and the same ARR (to the dollar) is treated as a match.
+  - An XP-map account that is not on the roster joins the territory of its AE
+    when the AE's last name is an SE book. Otherwise it sits in a territory named
+    for its AE group.
+  - An account under $50K ARR that is not on the roster shows the open Select seat
+    for its segment. At $50K or more it shows as not on the CS roster.
 
 Run:  python3 tiering/build_local_pods.py [--cs-doc path/to/local_cs_se_alignment.html]
 """
@@ -39,24 +43,33 @@ OUT = ROOT / "local_pods.html"
 
 STRATEGIC_FLOOR = 50_000
 
-# CS leader and book label for each list in the CS model's data block.
+# CS leader and book label for each list in the CS model's data block, and the
+# segment each book belongs to.
 CS_BOOKS = {
-    "mel": ("Melissa Haak", "ENT East"),
-    "moya": ("Jessica Hurst", "ENT East seat"),
-    "jes": ("Jessica Hurst", "ENT West"),
-    "can": ("Melissa Haak", "Canada"),
-    "alx": ("Paola Picado", "SMG East"),
-    "pao": ("Alexandra Herrera", "SMG West"),
+    "mel": ("Melissa Haak", "ENT East", "ENT"),
+    "moya": ("Jessica Hurst", "ENT East seat", "ENT"),
+    "jes": ("Jessica Hurst", "ENT West", "ENT"),
+    "can": ("Melissa Haak", "Canada", "Canada"),
+    "alx": ("Paola Picado", "SMG East", "SMG"),
+    "pao": ("Alexandra Herrera", "SMG West", "SMG"),
 }
 # The CS model shortens two seat names in its header cards.
 CS_FULL_NAMES = {"Blaine Pinch": "Blaine Franklin Pinch", "Josef Vargas": "Josef Vargas Alvarado"}
 
+# Sales leaders as the CS model's header cards name them.
+SALES_LEADERS = {"ENT": "Scott Neufeld", "SMG": "Andrew Burns, Michelle Stephens"}
+
 SELECT_SEATS = {
-    "Local ENT": ("ENT Select", "Jessica Hurst"),
-    "Local SMG": ("SMG Select", "Michelle Middleton"),
+    "ENT": ("ENT Select", "Jessica Hurst"),
+    "SMG": ("SMG Select", "Michelle Middleton"),
 }
 
-CSV_FIELDS = ["account", "state", "arr", "se", "csc", "leader", "book", "csc_today", "has_xp", "sam"]
+# Last names the XP map spells differently from the CS model.
+SE_ALIASES = {"steelmann": "steelman", "herrschel": "henschel"}
+
+SEG_OF_XP_MAP = {"Local ENT": "ENT", "Local SMG": "SMG"}
+
+CSV_FIELDS = ["account", "state", "arr", "se", "csc", "leader", "book", "csc_today", "has_xp", "sam", "segment"]
 
 
 def norm(s: str) -> str:
@@ -79,14 +92,14 @@ def extract_cs_doc(doc_path: Path) -> None:
         sys.exit(f"Could not find the data block in {doc_path}")
     data = json.loads(m.group(1))
     out = []
-    for key, (leader, book) in CS_BOOKS.items():
+    for key, (leader, book, segment) in CS_BOOKS.items():
         for seat in data[key]:
             csc = CS_FULL_NAMES.get(seat["n"], seat["n"])
             for a in seat["acc"]:
                 out.append({
                     "account": a[0], "state": a[3], "arr": a[1], "se": a[2], "csc": csc,
                     "leader": leader, "book": book, "csc_today": a[4],
-                    "has_xp": a[5], "sam": a[6],
+                    "has_xp": a[5], "sam": a[6], "segment": segment,
                 })
     with CS_CSV.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
@@ -104,7 +117,7 @@ def load_cs() -> list[dict]:
 
 
 def territory_label(person: str, terr: str) -> str:
-    """The AE territory an account sits in, as one readable name."""
+    """The AE territory an XP-map account sits in, as one readable name."""
     main, _, _ = terr.partition(" — ")
     if main.startswith("Local "):
         return main
@@ -119,6 +132,11 @@ def territory_label(person: str, terr: str) -> str:
     return main
 
 
+def majority(values):
+    c = Counter(v for v in values if v)
+    return c.most_common(1)[0][0] if c else ""
+
+
 def build() -> dict:
     page = load_page()
     meta = page["meta"]
@@ -131,73 +149,125 @@ def build() -> dict:
         by_state_arr[(c["state"], round(c["arr"]))].append(c)
 
     used: set[int] = set()
-    matched: dict[int, tuple[dict, str]] = {}
-    for i, r in enumerate(local):
+    xp_of: dict[int, dict] = {}
+    for r in local:
         c = by_name.get(norm(r["acct"]))
         if c is not None and id(c) not in used:
             used.add(id(c))
-            matched[i] = (c, "name")
-    for i, r in enumerate(local):
-        if i in matched:
-            continue
+            xp_of[id(c)] = r
+    unmatched = [r for r in local if not any(xp_of.get(id(c)) is r for c in cs)]
+    still = []
+    for r in unmatched:
         hits = [c for c in by_state_arr.get((r["state"], round(r["arr"])), []) if id(c) not in used]
         if len(hits) == 1:
             used.add(id(hits[0]))
-            matched[i] = (hits[0], "arr")
+            xp_of[id(hits[0])] = r
+            hits[0]["_alias"] = r["acct"]
+        else:
+            still.append(r)
 
-    terr_order = {t: i for i, t in enumerate(page["territories"])}
-    pod_order = {p: i for i, p in enumerate(page["podOrder"])}
+    se_names = {norm(c["se"]): c["se"] for c in cs if c["se"]}
+    last_of_person = {}
+    for p in sorted({r["person"] for r in page["rows"]}):
+        toks = norm(p).split()
+        if toks:
+            last_of_person.setdefault(SE_ALIASES.get(toks[-1], toks[-1]), p)
+
+    def ae_for_se(se: str) -> str:
+        return last_of_person.get(norm(se), "")
+
+    def se_for_person(person: str) -> str:
+        toks = norm(person).split()
+        if not toks:
+            return ""
+        return se_names.get(SE_ALIASES.get(toks[-1], toks[-1]), "")
 
     rows = []
-    for i, r in enumerate(local):
-        seg = r["segment"]
-        pod = r["podseat"]
-        xp_meta = meta.get(r["podxp"]) or ["", "", "", ""]
-        out = {
-            "a": r["acct"], "st": r["state"], "seg": seg, "arr": round(r["arr"]),
-            "t": territory_label(r["person"], r["terr"]), "ae": r["person"],
-            "pt": r["podterr"], "p": pod, "pl": page["podLabel"][pod], "pr": page["podRole"][pod],
-            "px": r["podxp"], "pxl": xp_meta[2], "pxz": xp_meta[1],
-            "po": [terr_order[r["podterr"]], pod_order[pod]],
-        }
-        if i in matched:
-            c, how = matched[i]
-            out.update({
-                "se": c["se"], "csc": c["csc"], "ld": c["leader"], "bk": c["book"], "ck": "named",
-                "sam": c["sam"] == "1",
-            })
-            if how == "arr":
-                out["alias"] = c["account"]
-        elif r["arr"] < STRATEGIC_FLOOR:
+    for c in cs:
+        r = xp_of.get(id(c))
+        rows.append({
+            "k": "se:" + (c["se"] or "none"), "se": c["se"], "seg": c["segment"],
+            "a": c["account"], "st": c["state"], "arr": round(c["arr"]),
+            "csc": c["csc"], "ld": c["leader"], "bk": c["book"], "ck": "named", "sam": c["sam"] == "1",
+            "xp": r["cur"] if r else "", "xn": r["newxp"] if r else "",
+            "lab": territory_label(r["person"], r["terr"]) if r else "",
+            "alias": c.get("_alias", ""),
+        })
+    for r in still:
+        seg = SEG_OF_XP_MAP[r["segment"]]
+        se = se_for_person(r["person"])
+        lab = territory_label(r["person"], r["terr"])
+        if r["arr"] < STRATEGIC_FLOOR:
             seat, leader = SELECT_SEATS[seg]
-            out.update({"se": "", "csc": f"Open seat · {seat}", "ld": leader, "bk": seat, "ck": "select",
-                        "sam": False})
+            csc, ld, bk, ck = f"Open seat · {seat}", leader, seat, "select"
         else:
-            out.update({"se": "", "csc": "Not on the CS roster", "ld": "", "bk": "", "ck": "none",
-                        "sam": False})
-        rows.append(out)
+            csc, ld, bk, ck = "Not on the CS roster", "", "", "none"
+        rows.append({
+            "k": ("se:" + se) if se else ("grp:" + lab), "se": se, "seg": seg,
+            "a": r["acct"], "st": r["state"], "arr": round(r["arr"]),
+            "csc": csc, "ld": ld, "bk": bk, "ck": ck, "sam": False,
+            "xp": r["cur"], "xn": r["newxp"], "lab": lab, "alias": "",
+        })
 
-    rows.sort(key=lambda r: (r["po"], -r["arr"], r["a"]))
-    aliases = [(local[i]["acct"], c["account"]) for i, (c, h) in matched.items() if h == "arr"]
-    return {"rows": rows, "aliases": aliases}
+    terrs: dict[str, dict] = {}
+    for k in {r["k"] for r in rows}:
+        mine = [r for r in rows if r["k"] == k]
+        se = mine[0]["se"]
+        named = [r for r in mine if r["ck"] == "named"]
+        seg = majority(r["seg"] for r in named) or majority(r["seg"] for r in mine)
+        ae = ae_for_se(se) if se else ""
+        if ae and "(open)" in ae:
+            ae = ""
+        terrs[k] = {
+            "k": k, "n": se if se else ("No SE named" if k == "se:none" else k[4:]), "lab": majority(r["lab"] for r in mine) if se else "",
+            "ae": ae, "seg": seg,
+            "team": majority(f"{r['ld']} · {r['bk']}" for r in named),
+            "sam": any(r["sam"] for r in named),
+        }
+
+    team_order = {"ENT East": 0, "ENT East seat": 1, "ENT West": 2, "SMG East": 3, "SMG West": 4, "Canada": 5}
+    seg_order = {"ENT": 0, "SMG": 1, "Canada": 2}
+    counts = Counter(r["k"] for r in rows)
+
+    def tkey(t):
+        book = t["team"].split(" · ")[-1] if t["team"] else ""
+        return (seg_order[t["seg"]], team_order.get(book, 9), -counts[t["k"]], t["n"])
+
+    terr_list = sorted(terrs.values(), key=tkey)
+    order = {t["k"]: i for i, t in enumerate(terr_list)}
+    rows.sort(key=lambda r: (order[r["k"]], -r["arr"], r["a"]))
+    xpl = {n: m[2] for n, m in meta.items()}
+    aliases = [(c["_alias"], c["account"]) for c in cs if c.get("_alias")]
+    return {"rows": rows, "terrs": terr_list, "xpl": xpl, "aliases": aliases}
 
 
 def report(data: dict) -> None:
-    rows = data["rows"]
+    rows, terrs = data["rows"], data["terrs"]
     kinds = Counter(r["ck"] for r in rows)
-    pods = {r["p"] for r in rows}
-    print(f"{len(rows)} Local accounts in {len(pods)} pods: {kinds['named']} named CSC, "
-          f"{kinds['select']} open Select seat, {kinds['none']} not on the CS roster")
+    with_xp = {r["k"] for r in rows if r["xp"]}
+    segs = Counter(t["seg"] for t in terrs)
+    print(f"{len(rows)} accounts in {len(terrs)} sales territories ({dict(segs)}); "
+          f"{len(with_xp)} have XP accounts")
+    print(f"  {kinds['named']} named CSC, {kinds['select']} open Select seat, {kinds['none']} not on the CS roster")
     for repo_name, cs_name in data["aliases"]:
         print(f"  matched on state and ARR: {repo_name!r} = {cs_name!r}")
+    for t in terrs:
+        if t["k"].startswith("grp:"):
+            n = sum(1 for r in rows if r["k"] == t["k"])
+            print(f"  XP-map group with no SE book: {t['n']!r} ({n} accounts)")
     for r in rows:
         if r["ck"] == "none":
-            print(f"  not on CS roster: {r['seg']:<9} {r['st']} ${r['arr']:>9,}  {r['a']}")
+            print(f"  not on CS roster: {r['seg']:<6} {r['st']} ${r['arr']:>9,}  {r['a']}")
 
 
 def render(data: dict) -> str:
-    payload = json.dumps(data["rows"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return TEMPLATE.replace("__ROWS__", payload)
+    def dump(x):
+        return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    return (TEMPLATE.replace("__ROWS__", dump(data["rows"]))
+            .replace("__TERRS__", dump(data["terrs"]))
+            .replace("__XPL__", dump(data["xpl"]))
+            .replace("__SALES__", dump(SALES_LEADERS)))
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -205,19 +275,19 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Local pods</title>
+<title>Sales pods today</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f3ef;--card:#fff;--ink:#1c1c1c;--muted:#5e5e5e;--faint:#8a8a85;--line:#e3e1da;
-  --ent:#1e4e8c;--mm:#2c7a5f;--gap:#8a3b12;--gapbg:#f6e9e1;--chip:#efede7;
+  --ent:#1e4e8c;--smg:#2c7a5f;--can:#7a4a8c;--gap:#8a3b12;--gapbg:#f6e9e1;--chip:#efede7;
   color-scheme:light;box-sizing:border-box;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#141413;--card:#1c1c1b;--ink:#f3f1ea;--muted:#a8a59c;--faint:#7d7a72;--line:#2e2e2b;
-  --ent:#9ebff0;--mm:#7fd0b0;--gap:#e0a07a;--gapbg:#33251c;--chip:#262624;color-scheme:dark;}}
+  --ent:#9ebff0;--smg:#7fd0b0;--can:#cfa6e0;--gap:#e0a07a;--gapbg:#33251c;--chip:#262624;color-scheme:dark;}}
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Barlow,"Segoe UI",Helvetica,Arial,sans-serif}
@@ -237,41 +307,39 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:42px;letter-spac
 .seg{display:flex;gap:4px}
 .seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--muted);font-size:14.5px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
-input[type="search"]{flex:1 1 16rem;max-width:26rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
-.check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;cursor:pointer}
+input[type="search"]{flex:1 1 14rem;max-width:22rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;cursor:pointer;white-space:nowrap}
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
 .tools button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;font-size:14px}
 .count{margin:12px 2px 0;color:var(--muted);font-size:14px}
-.terr{margin-top:26px}
-.terr>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 14px;border-radius:8px;background:var(--chip)}
-.terr h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.01em}
-.terr header span{color:var(--muted);font-size:14px}
-.terr header .xps{margin-left:auto}
+.sec{margin-top:26px}
+.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 14px;border-radius:8px;background:var(--chip)}
+.sec h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.01em}
+.sec header span{color:var(--muted);font-size:14px}
+.sec header .lead{margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));gap:12px;margin-top:12px}
 .pod{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ent);border-radius:8px;padding:12px 14px;min-width:0}
-.pod.mm{border-top-color:var(--mm)}
-.pod.open{border-top-color:var(--gap)}
+.pod.smg{border-top-color:var(--smg)}
+.pod.canada{border-top-color:var(--can)}
 .phead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.phead h3{margin:0;font-size:17px;font-weight:600}
+.phead h3{margin:0;font-size:18px;font-weight:600}
 .role{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ent)}
-.mm .role{color:var(--mm)}
+.smg .role{color:var(--smg)}.canada .role{color:var(--can)}
+.sub{color:var(--muted);font-size:13px;margin-top:1px}
 .pnum{color:var(--muted);font-size:13px;margin-top:1px}
-.xp{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:7px 10px;border-radius:8px;background:var(--ink);color:var(--bg)}
-.xp b{font-weight:600}
-.xp small{opacity:.7;font-size:12px}
-.xp.open{background:var(--gapbg);color:var(--gap)}
 .lbl{margin:10px 0 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{background:var(--chip);border-radius:999px;padding:1px 9px;font-size:13px;white-space:nowrap}
 .chip i{font-style:normal;color:var(--faint);margin-left:5px}
-.chip.lead{background:var(--ink);color:var(--bg);font-weight:600}
-.chip.lead i{color:inherit;opacity:.7}
+.chip.dark{background:var(--ink);color:var(--bg)}
+.chip.dark i{color:inherit;opacity:.7}
 .chip.gap{background:var(--gapbg);color:var(--gap)}
 .chip.gap i{color:inherit;opacity:.75}
+.chip.none{background:transparent;border:1px dashed var(--line);color:var(--faint)}
 .st{margin-top:8px;color:var(--faint);font-size:12.5px}
 details.acc{margin-top:10px;border-top:1px solid var(--line)}
 details.acc>summary{cursor:pointer;padding:8px 0 2px;color:var(--ent);font-size:13px;list-style:none}
-.mm details.acc>summary{color:var(--mm)}
+.smg details.acc>summary{color:var(--smg)}.canada details.acc>summary{color:var(--can)}
 details.acc>summary::-webkit-details-marker{display:none}
 .tw{overflow-x:auto;margin:6px -14px -12px;border-top:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -284,23 +352,25 @@ td small{display:block;color:var(--faint);font-size:11.5px}
 td.gap{color:var(--gap)}
 .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:10px;font-weight:600;letter-spacing:.04em;vertical-align:1px}
 .empty{margin:40px 0;color:var(--muted);text-align:center}
-@media (max-width:820px){.figures{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.terr header .xps{margin-left:0}}
+@media (max-width:820px){.figures{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.sec header .lead{margin-left:0}}
 @media (max-width:480px){.figure{padding:12px 14px}.figure b{font-size:28px}.figure em{display:none}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="page">
-<h1>Local pods</h1>
+<h1>Sales pods today</h1>
 <p class="lede" id="lede"></p>
-<p class="note">A pod is one XP seat on ENT or MM in a named territory, from the XP map's pod model. Each account sits in one pod. SE and CSC come from the Local CS capacity model of Nov 13, 2026. The Select seats are open, so accounts under $50K ARR show them as open.</p>
+<p class="note">A pod is one SE book from the Local CS capacity model, the sales territories as the CS team has them today. The 2027 plan has 19 State, 13 Local ENT and 33 SMG territories, but their shape is not set, so this page does not map to them. The ENT books mix State and Local ENT. CSC and SE come from the CS model. XP today and XP proposed come from the XP map, so a territory shows an XP only for accounts on the XP map. The Select seats are open, so accounts under $50K ARR show them as open.</p>
 <div class="figures" id="figures"></div>
 <div class="bar">
   <div class="seg" id="seg" role="group" aria-label="Segment">
-    <button type="button" data-seg="all" aria-pressed="true">All pods</button>
+    <button type="button" data-seg="all" aria-pressed="true">All books</button>
     <button type="button" data-seg="ENT" aria-pressed="false">ENT</button>
-    <button type="button" data-seg="MM" aria-pressed="false">MM</button>
+    <button type="button" data-seg="SMG" aria-pressed="false">SMG</button>
+    <button type="button" data-seg="Canada" aria-pressed="false">Canada</button>
   </div>
-  <input type="search" id="q" placeholder="Search pod, account, state, AE, SE, CSC, or XP" aria-label="Search">
+  <input type="search" id="q" placeholder="Search SE, account, AE, CSC, or XP" aria-label="Search">
+  <label class="check"><input type="checkbox" id="noxp"> No XP accounts</label>
   <label class="check"><input type="checkbox" id="gaps"> No named CSC</label>
   <span class="tools"><button type="button" id="toggle">Show all accounts</button><button type="button" id="csv">Download CSV</button></span>
 </div>
@@ -309,103 +379,106 @@ td.gap{color:var(--gap)}
 </div>
 <script>
 const ROWS = __ROWS__;
+const TERRS = __TERRS__;
+const XPL = __XPL__;
+const SALES = __SALES__;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = n => n >= 1e6 ? "$" + (n/1e6).toFixed(2) + "M" : "$" + Math.round(n/1000) + "K";
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
-const state = {seg:"all", q:"", gaps:false, all:false, open:new Set()};
-
-const tally = (list, key) => {
+const state = {seg:"all", q:"", gaps:false, noxp:false, all:false, open:new Set()};
+const isGap = v => v.startsWith("Open seat") || v === "Not on the CS roster";
+const tally = (list, f) => {
   const m = new Map();
-  list.forEach(r => { const v = r[key]; if (v) m.set(v, (m.get(v) || 0) + 1); });
+  list.forEach(r => { const v = f(r); if (v) m.set(v, (m.get(v) || 0) + 1); });
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 };
-const byPod = rows => {
+const byTerr = rows => {
   const m = new Map();
-  rows.forEach(r => (m.get(r.p) || m.set(r.p, []).get(r.p)).push(r));
+  rows.forEach(r => (m.get(r.k) || m.set(r.k, []).get(r.k)).push(r));
   return m;
 };
-const namedTally = list => tally(list.filter(r => r.ck === "named"), "csc");
 
-const pods = byPod(ROWS);
-const leadOf = list => (namedTally(list)[0] || [null])[0];
-let named = 0, leadN = 0, cscSum = 0;
-pods.forEach(list => {
-  const lead = leadOf(list);
-  list.filter(r => r.ck === "named").forEach(r => { named++; if (r.csc === lead) leadN++; });
-  cscSum += namedTally(list).length;
+const all = byTerr(ROWS);
+const stats = TERRS.map(t => {
+  const list = all.get(t.k);
+  return {t, xps: tally(list, r => r.xp).length, cscs: tally(list.filter(r => r.ck === "named"), r => r.csc).length,
+          xpAcc: list.filter(r => r.xp).length};
 });
-const terrs = new Set(ROWS.map(r => r.pt));
-const gapRows = ROWS.filter(r => r.ck !== "named");
-const noneRows = ROWS.filter(r => r.ck === "none");
-const openPods = [...pods.values()].filter(l => l[0].px.startsWith("Open"));
-const nEnt = [...pods.values()].filter(l => l[0].pr === "ENT").length;
-const avg = (cscSum / pods.size).toFixed(1);
+const withXp = stats.filter(s => s.xps > 0);
+const avgXp = (withXp.reduce((a, s) => a + s.xps, 0) / withXp.length).toFixed(1);
+const withCsc = stats.filter(s => s.cscs > 0);
+const avgCsc = (withCsc.reduce((a, s) => a + s.cscs, 0) / withCsc.length).toFixed(1);
+const manyXp = withXp.filter(s => s.xps >= 3);
+const manyCsc = stats.filter(s => s.cscs >= 2);
+const segCount = s => TERRS.filter(t => t.seg === s).length;
 
 document.getElementById("lede").textContent =
-  `Local has ${pods.size} pods in ${terrs.size} named territories. Each pod has one XP seat, and its accounts sit with ${avg} CSCs on average. The lead CSC in a pod holds ${leadN} of the ${named} accounts that have a named CSC. ${gapRows.length} accounts have no named CSC yet. State follows in the same format.`;
+  `The CS model has ${TERRS.length} SE books. ${withXp.length} have accounts on the XP map, with ${avgXp} XPs each on average. Books have ${avgCsc} CSCs on average. ${manyXp.length} books have 3 or more XPs.`;
 const fig = (n, label, em, cls = "") => `<div class="figure ${cls}"><b>${esc(n)}</b><span>${esc(label)}</span><em>${esc(em)}</em></div>`;
 document.getElementById("figures").innerHTML = [
-  fig(pods.size, "Local pods", `${nEnt} ENT and ${pods.size - nEnt} MM, in ${terrs.size} named territories.`),
-  fig(openPods.length, "Pods with an open XP seat", openPods.map(l => l[0].pl).join(", "), "gap"),
-  fig(Math.round(leadN / named * 100) + "%", "Accounts with their pod's lead CSC", `${named - leadN} of ${named} sit with another CSC.`),
-  fig(gapRows.length, "Accounts without a named CSC", `${gapRows.length - noneRows.length} in open Select seats. ${noneRows.length} not on the CS roster (${money(noneRows.reduce((a, r) => a + r.arr, 0))} ARR).`, "gap")
+  fig(TERRS.length, "SE books", `${segCount("ENT")} ENT, ${segCount("SMG")} SMG, ${segCount("Canada")} Canada.`),
+  fig(withXp.length, "With accounts on the XP map", `${TERRS.length - withXp.length} have none, so no XP is named.`, "gap"),
+  fig(manyXp.length, "Books with 3 or more XPs", manyXp.slice().sort((a, b) => b.xps - a.xps).slice(0, 5).map(s => `${s.t.n} ${s.xps}`).join(", "), "gap"),
+  fig(manyCsc.length, "Books with 2 or more CSCs", manyCsc.map(s => `${s.t.n} ${s.cscs}`).join(", ") || "None")
 ].join("");
 
-const HAY = new Map(ROWS.map(r => [r, [r.a, r.st, r.ae, r.se, r.csc, r.ld, r.px, r.pl, r.pt, r.t, r.alias].join(" ").toLowerCase()]));
+const HAY = new Map(ROWS.map(r => [r, [r.a, r.st, r.csc, r.ld, r.xp, r.xn, r.se, r.lab, r.alias].join(" ").toLowerCase()]));
+const THAY = new Map(TERRS.map(t => [t.k, [t.n, t.ae, t.lab, t.team].join(" ").toLowerCase()]));
+const xpTerr = new Set(withXp.map(s => s.t.k));
 const visible = () => ROWS.filter(r =>
-  (state.seg === "all" || r.pr === state.seg) &&
+  (state.seg === "all" || TERRS_BY_K.get(r.k).seg === state.seg) &&
   (!state.gaps || r.ck !== "named") &&
-  (!state.q || HAY.get(r).includes(state.q)));
+  (!state.noxp || !xpTerr.has(r.k)) &&
+  (!state.q || HAY.get(r).includes(state.q) || THAY.get(r.k).includes(state.q)));
+const TERRS_BY_K = new Map(TERRS.map(t => [t.k, t]));
 
-const isGap = v => v.startsWith("Open seat") || v === "Not on the CS roster";
-const chips = (entries, lead) => entries.length
-  ? `<div class="chips">${entries.map(([v, n]) => `<span class="chip ${isGap(v) ? "gap" : v === lead ? "lead" : ""}">${esc(v)}<i>\u00d7${n}</i></span>`).join("")}</div>`
-  : `<div class="chips"><span class="chip">None</span></div>`;
+const xpChip = ([v, n]) => `<span class="chip dark">${esc(v)}${XPL[v] ? `<i>${esc(XPL[v])}</i>` : ""}<i>\u00d7${n}</i></span>`;
+const chipsOf = (entries, render) => entries.length
+  ? `<div class="chips">${entries.map(render).join("")}</div>`
+  : '<div class="chips"><span class="chip none">No XP accounts</span></div>';
 
-function podCard(list) {
-  const f = list[0];
+function card(t, list) {
   const arr = list.reduce((a, r) => a + r.arr, 0);
-  const open = f.px.startsWith("Open");
-  const key = f.p;
-  const showAcc = state.all || state.q || state.gaps || state.open.has(key);
-  const states = tally(list, "st").map(([s, n]) => `${s} ${n}`).join(", ");
-  const csc = tally(list, "csc");
-  const lead = leadOf(list);
-  const cscEntries = csc.slice().sort((a, b) => (b[0] === lead) - (a[0] === lead) || isGap(a[0]) - isGap(b[0]));
+  const nXp = list.filter(r => r.xp).length;
+  const named = tally(list.filter(r => r.ck === "named"), r => r.csc);
+  const lead = (named[0] || [null])[0];
+  const cscs = tally(list, r => r.csc).sort((a, b) => (b[0] === lead) - (a[0] === lead) || isGap(a[0]) - isGap(b[0]));
+  const states = tally(list, r => r.st).slice(0, 8).map(([s, n]) => `${s} ${n}`).join(", ");
+  const showAcc = state.all || state.q || state.gaps || state.open.has(t.k);
+  const sub = [t.lab, t.ae ? `AE ${t.ae}` : "", t.sam ? "SAM" : "", t.team].filter(Boolean).join(" · ");
   const body = list.map(r => `<tr>
-    <td>${esc(r.a)}${r.sam ? '<span class="tag">SAM</span>' : ""}<small>${esc(r.st)} · ${esc(r.ae)}${r.alias ? " · CS roster: " + esc(r.alias) : ""}</small></td>
+    <td>${esc(r.a)}${r.sam ? '<span class="tag">SAM</span>' : ""}<small>${esc(r.st)}${r.alias ? " · CS roster: " + esc(r.alias) : ""}</small></td>
     <td class="r">${money(r.arr)}</td>
-    <td class="${r.ck === "named" ? "" : "gap"}">${esc(r.csc)}${r.ck === "named" ? `<small>SE ${esc(r.se)} · ${esc(r.ld)}</small>` : ""}${r.ck === "select" ? `<small>${esc(r.ld)}</small>` : ""}</td></tr>`).join("");
-  return `<article class="pod ${f.pr === "MM" ? "mm" : ""} ${open ? "open" : ""}">
-    <div class="phead"><h3>${esc(f.pl)}</h3><span class="role">${f.pr}</span></div>
-    <div class="pnum">${plural(list.length, "account")} · ${money(arr)}</div>
-    <div class="xp ${open ? "open" : ""}"><b>${esc(f.px)}</b>${open ? "<small>Open XP seat</small>" : `<small>${esc(f.pxl)} · ${esc(f.pxz)}</small>`}</div>
-    <div class="lbl">CSC</div>${chips(cscEntries, lead)}
-    <div class="lbl">AE or SAM</div>${chips(tally(list, "ae"))}
-    <div class="lbl">SE</div>${chips(tally(list, "se"))}
+    <td class="${r.ck === "named" ? "" : "gap"}">${esc(r.csc)}${r.ck === "named" ? `<small>${esc(r.ld)} · ${esc(r.bk)}</small>` : ""}${r.ck === "select" ? `<small>${esc(r.ld)}</small>` : ""}</td>
+    <td>${r.xp ? esc(r.xp) : "\u2014"}${r.xp && r.xn !== r.xp ? `<small>Proposed: ${esc(r.xn)}</small>` : ""}</td></tr>`).join("");
+  const cls = t.seg.toLowerCase();
+  return `<article class="pod ${cls}">
+    <div class="phead"><h3>${esc(t.n)}</h3><span class="role">${esc(t.seg)}</span></div>
+    ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+    <div class="pnum">${plural(list.length, "account")} · ${money(arr)}${nXp ? ` · ${nXp} on the XP map` : ""}</div>
+    <div class="lbl">XP today</div>${chipsOf(tally(list, r => r.xp), xpChip)}
+    <div class="lbl">XP proposed</div>${chipsOf(tally(list, r => r.xp ? r.xn : ""), xpChip)}
+    <div class="lbl">CSC</div>${chipsOf(cscs, ([v, n]) => `<span class="chip ${isGap(v) ? "gap" : v === lead ? "dark" : ""}">${esc(v)}<i>\u00d7${n}</i></span>`)}
     <div class="st">${esc(states)}</div>
-    <details class="acc" data-key="${esc(key)}"${showAcc ? " open" : ""}><summary>Show ${plural(list.length, "account")}</summary>
-      <div class="tw"><table><thead><tr><th>Account</th><th class="r">ARR</th><th>CSC</th></tr></thead><tbody>${body}</tbody></table></div></details>
+    <details class="acc" data-key="${esc(t.k)}"${showAcc ? " open" : ""}><summary>Show ${plural(list.length, "account")}</summary>
+      <div class="tw"><table><thead><tr><th>Account</th><th class="r">ARR</th><th>CSC</th><th>XP today</th></tr></thead><tbody>${body}</tbody></table></div></details>
   </article>`;
 }
 
 function render() {
   const rows = visible();
-  const podMap = byPod(rows);
-  const byTerr = new Map();
-  [...podMap.values()].sort((a, b) => a[0].po[0] - b[0].po[0] || a[0].po[1] - b[0].po[1]).forEach(list => {
-    const t = list[0].pt;
-    (byTerr.get(t) || byTerr.set(t, []).get(t)).push(list);
-  });
-  document.getElementById("count").textContent = `${plural(podMap.size, "pod")} · ${plural(rows.length, "account")}`;
-  document.getElementById("list").innerHTML = rows.length
-    ? [...byTerr.entries()].map(([t, lists]) => {
-        const n = lists.reduce((a, l) => a + l.length, 0);
-        const xps = [...new Set(lists.map(l => l[0].px))].join(", ");
-        return `<section class="terr"><header><h2>${esc(t)}</h2><span>${plural(lists.length, "pod")} · ${plural(n, "account")}</span><span class="xps">XP: ${esc(xps)}</span></header>
-          <div class="grid">${lists.map(podCard).join("")}</div></section>`;
-      }).join("")
-    : '<p class="empty">No accounts match.</p>';
+  const terrMap = byTerr(rows);
+  const segs = ["ENT", "SMG", "Canada"];
+  document.getElementById("count").textContent = `${plural(terrMap.size, "book")} \u00b7 ${plural(rows.length, "account")}`;
+  const html = segs.map(seg => {
+    const ts = TERRS.filter(t => t.seg === seg && terrMap.has(t.k));
+    if (!ts.length) return "";
+    const n = ts.reduce((a, t) => a + terrMap.get(t.k).length, 0);
+    const lead = SALES[seg] ? `<span class="lead">Sales: ${esc(SALES[seg])}</span>` : "";
+    return `<section class="sec"><header><h2>${seg === "SMG" ? "SMG books" : seg === "ENT" ? "ENT books" : "Canada books"}</h2><span>${plural(ts.length, "book")} \u00b7 ${plural(n, "account")}</span>${lead}</header>
+      <div class="grid">${ts.map(t => card(t, terrMap.get(t.k))).join("")}</div></section>`;
+  }).join("");
+  document.getElementById("list").innerHTML = rows.length ? html : '<p class="empty">No accounts match.</p>';
   document.getElementById("toggle").textContent = state.all ? "Hide all accounts" : "Show all accounts";
 }
 
@@ -417,20 +490,23 @@ document.getElementById("seg").addEventListener("click", e => {
 });
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
 document.getElementById("gaps").addEventListener("change", e => { state.gaps = e.target.checked; render(); });
+document.getElementById("noxp").addEventListener("change", e => { state.noxp = e.target.checked; render(); });
 document.getElementById("toggle").addEventListener("click", () => { state.all = !state.all; if (!state.all) state.open.clear(); render(); });
 document.getElementById("list").addEventListener("toggle", e => {
   const d = e.target; if (!d.dataset || !d.dataset.key) return;
   if (d.open) state.open.add(d.dataset.key); else state.open.delete(d.dataset.key);
 }, true);
 document.getElementById("csv").addEventListener("click", () => {
-  const head = ["Territory","Pod","Pod XP","Account","State","Segment","ARR","AE territory","AE or SAM","SE","CSC","CSC status","CS leader"];
+  const head = ["Segment","SE book","AE territory","AE","Account","State","ARR","CSC","CSC status","CS leader","XP today","XP proposed"];
   const status = {named:"Named CSC", select:"Open Select seat", none:"Not on the CS roster"};
   const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-  const lines = [head.map(q).join(",")].concat(visible().map(r =>
-    [r.pt, r.pl, r.px, r.a, r.st, r.seg, r.arr, r.t, r.ae, r.se, r.csc, status[r.ck], r.ld].map(q).join(",")));
+  const lines = [head.map(q).join(",")].concat(visible().map(r => {
+    const t = TERRS_BY_K.get(r.k);
+    return [t.seg, t.n, t.lab, t.ae, r.a, r.st, r.arr, r.csc, status[r.ck], r.ld, r.xp, r.xp ? r.xn : ""].map(q).join(",");
+  }));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
-  a.download = "local_pods.csv"; a.click(); URL.revokeObjectURL(a.href);
+  a.download = "sales_pods_today.csv"; a.click(); URL.revokeObjectURL(a.href);
 });
 render();
 </script>
