@@ -132,7 +132,7 @@ and Washington state agencies → Paige (with DC).
 7 SD, 2 Edu). State AE territories are the state pods from the State session table, one pod per territory, with its AE accounts. A
 named AE's pod keeps a state another pod also lists (OH goes to Bettsy's pod). A state no pod lists goes to the nearest pod.
 A pod with no AE accounts is not a territory, so the pods give 10 State AE territories, not 14: TX holds only SAM accounts, and the
-VA/MD/WV/NC/SC pod holds none. The five State SAM lists stay as they are. The other groups come from balanced k-means that starts
+VA/MD/WV/NC/SC pod holds none. The count does not change the XP seats, which pack State and Local enterprise together. The five State SAM lists stay as they are. The other groups come from balanced k-means that starts
 at today's seats (the states in `ae_territories.csv`, or where a seat's accounts sit). Alaska and Hawaii sit with the West Coast.
 Midmarket splits by account name first: school districts, colleges and universities are Edu, special districts (water, transit,
 fire, housing, port and similar) are SD, and the rest is core. That reading of SD and Edu is an assumption. Federal is left out.
