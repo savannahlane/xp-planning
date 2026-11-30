@@ -16,6 +16,7 @@ tiering/
   ae_territories.csv            ← which states each AE covers
   state_overlay.csv             ← hand-judged state inputs to the growth score
   update_whole_team_map.py      ← group-level rules (AE groups, Local SMG, pods, caps)
+  territory_hypothesis.py       ← draws the 2027 territories, packs the XP seats, names the CSC manager
   build_tiering.py              ← growth-tier model and weights
   update_ae_territories.py, inject_html.py, update_workbook.py
 ```
@@ -37,7 +38,8 @@ tiering/
 | Say someone **holds no book** (manager, departed) | `NO_BOOK` | `update_whole_team_map.py` |
 | Change **book-size caps** | `ENTERPRISE_TARGET`, `ENTERPRISE_MAX`, `LOCAL_SMG_MAX` | `update_whole_team_map.py` |
 | Change the **pod-aligned** view (seats, who sits in them) | `POD_ASSIGNED`, `REGION_SHAPE`, `pod_seat()` | `update_whole_team_map.py` |
-| Change the **territory model** (16 local enterprise, 20 state, 37 midmarket) | `MODEL_TERRITORIES` and the account lists in `model_territory()` | `update_whole_team_map.py` |
+| Change the **2027 territory counts**, the seat counts, or the SD and Edu rules | `GROUPS`, `SEATS`, `EDU`, `SD` in `territory_hypothesis.py` | `update_whole_team_map.py` |
+| Load a new version of the **Local CS capacity model** (the CSC manager on each territory) | Replace `local_cs_accounts.csv` with the columns it has now | `update_whole_team_map.py` |
 | Change an **AE's territory** | `ae_territories.csv` | `update_ae_territories.py` |
 | Load a new version of the **Local CS capacity model** (CSC and SE per account) | Nothing by hand. Pass the model's HTML file | `build_local_pods.py --cs-doc <file>` |
 | Refresh **local_pods.html** after the XP map changes | Nothing | `build_local_pods.py` |
@@ -130,11 +132,20 @@ Holds in `pod_seat()` keep the same person across proposed and pod for Kent Hart
 (Cook County and the Ohio group), Allegheny County → Halena (Philadelphia stays on the Ohio seat),
 and Washington state agencies → Paige (with DC).
 
-**Territory model.** A separate view, not a new set of seats. `assign_model_territories()` stamps
-`mterr` on every account: 16 local enterprise territories, 20 state territories, and 37 midmarket
-territories. Federal stays one book. It does not change `cur`, `newxp`, or `podxp`. Philadelphia
-and Allegheny County share the Pennsylvania local enterprise territory, and every California local
-enterprise account shares the one California territory.
+**Territory hypothesis.** The 2027 view draws the planned territory counts (State 14 AEs and 5 SAMs, Local ENT 13, SMG 33: 24 core,
+7 SD, 2 Edu). State AE territories are the state pods from the State session table, one pod per territory, with its AE accounts. A
+named AE's pod keeps a state another pod also lists (OH goes to Bettsy's pod). A state no pod lists goes to the nearest pod.
+A pod with no AE accounts is not a territory, so the pods give 10 State AE territories, not 14: TX holds only SAM accounts, and the
+VA/MD/WV/NC/SC pod holds none. The count does not change the XP seats, which pack State and Local enterprise together. The five State SAM lists stay as they are. The other groups come from balanced k-means that starts
+at today's seats (the states in `ae_territories.csv`, or where a seat's accounts sit). Alaska and Hawaii sit with the West Coast.
+Midmarket splits by account name first: school districts, colleges and universities are Edu, special districts (water, transit,
+fire, housing, port and similar) are SD, and the rest is core. That reading of SD and Edu is an assumption. Federal is left out.
+`assign_model_territories()` calls `territory_hypothesis.py`, which stamps `mterr` on every account and publishes `modelOrder`,
+`modelLabel`, `modelSeg`, and `hypoSeats` (12 enterprise and 12 midmarket XP seats). It does not change `cur`, `newxp`, or `podxp`.
+
+Each account also carries `csl`, the CS leader of the account on the Local CS roster: the same name, or failing that the same
+state and the same ARR to the dollar. A Local account under $50K ARR that is not on the roster takes the open Select seat's leader.
+State has no CS data yet, so its territories show none. The Table view lists the CSC manager for each territory.
 
 **Sales pods page.** `local_pods.html` lists every SE book in the Local CS capacity model as a pod, with its XP or XPs
 (today and proposed, from the XP map) and its CSC or CSCs. A book with no XP accounts says so. The books are today's sales

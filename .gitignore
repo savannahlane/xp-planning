@@ -21,3 +21,4 @@ Desktop.ini
 secrets/
 *.pem
 *.key
+__pycache__/
