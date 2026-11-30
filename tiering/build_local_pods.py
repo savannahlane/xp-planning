@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Write local_pods.html: every Local account with its AE, SE, CSC and XP.
+"""Write local_pods.html: the Local pods, with the XP, CSCs, AEs and SEs on each.
+
+A pod is a pod seat from the XP map: one XP seat on a segment (ENT or MM) in a
+named territory. Every Local account sits in exactly one pod.
 
 Sources
-  index.html                       the XP map (AE or SAM, XP today, XP proposed)
-  tiering/local_cs_accounts.csv    the Local CS capacity model (SE, CSC seat, CS manager)
+  index.html                       the XP map (pod seat, pod XP, AE or SAM, AE territory)
+  tiering/local_cs_accounts.csv    the Local CS capacity model (SE, CSC seat, CS leader)
 
 The CSV is extracted from the CS model's HTML file with --cs-doc. Run that once
 when a new version of the CS model arrives, then run the script without
@@ -100,24 +103,20 @@ def load_cs() -> list[dict]:
     return rows
 
 
-def territory_label(person: str, terr: str) -> tuple[str, str, str]:
-    """Return (title, detail, AE or SAM text) for one AE group."""
-    main, _, rest = terr.partition(" — ")
+def territory_label(person: str, terr: str) -> str:
+    """The AE territory an account sits in, as one readable name."""
+    main, _, _ = terr.partition(" — ")
     if main.startswith("Local "):
-        return main, rest, person
+        return main
     if re.match(r"^(T\d|SAM )", main):
-        return "Local ENT " + main, "", person
+        return "Local ENT " + main
     if person.startswith("Local SMG"):
-        return person, "", terr
+        return person
     if "(open)" in person:
-        return person, terr, "Open seat"
+        return person
     if person == "Not on maps provided":
-        return "Not on the Local SMG map", terr, "None"
-    return main, rest, person
-
-
-def natural(s: str):
-    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
+        return "Not on the Local SMG map"
+    return main
 
 
 def build() -> dict:
@@ -146,48 +145,49 @@ def build() -> dict:
             used.add(id(hits[0]))
             matched[i] = (hits[0], "arr")
 
+    terr_order = {t: i for i, t in enumerate(page["territories"])}
+    pod_order = {p: i for i, p in enumerate(page["podOrder"])}
+
     rows = []
     for i, r in enumerate(local):
         seg = r["segment"]
-        title, detail, ae = territory_label(r["person"], r["terr"])
+        pod = r["podseat"]
+        xp_meta = meta.get(r["podxp"]) or ["", "", "", ""]
         out = {
             "a": r["acct"], "st": r["state"], "seg": seg, "arr": round(r["arr"]),
-            "t": title, "td": detail, "ae": ae,
-            "xp": r["cur"], "xn": r["newxp"],
-            "xl": (meta.get(r["cur"]) or ["", "", "", ""])[2],
-            "xnl": (meta.get(r["newxp"]) or ["", "", "", ""])[2],
+            "t": territory_label(r["person"], r["terr"]), "ae": r["person"],
+            "pt": r["podterr"], "p": pod, "pl": page["podLabel"][pod], "pr": page["podRole"][pod],
+            "px": r["podxp"], "pxl": xp_meta[2], "pxz": xp_meta[1],
+            "po": [terr_order[r["podterr"]], pod_order[pod]],
         }
         if i in matched:
             c, how = matched[i]
             out.update({
                 "se": c["se"], "csc": c["csc"], "ld": c["leader"], "bk": c["book"], "ck": "named",
-                "ct": c["csc_today"], "sam": c["sam"] == "1",
+                "sam": c["sam"] == "1",
             })
             if how == "arr":
                 out["alias"] = c["account"]
         elif r["arr"] < STRATEGIC_FLOOR:
             seat, leader = SELECT_SEATS[seg]
             out.update({"se": "", "csc": f"Open seat · {seat}", "ld": leader, "bk": seat, "ck": "select",
-                        "ct": "", "sam": False})
+                        "sam": False})
         else:
             out.update({"se": "", "csc": "Not on the CS roster", "ld": "", "bk": "", "ck": "none",
-                        "ct": "", "sam": False})
+                        "sam": False})
         rows.append(out)
 
-    def group_rank(title: str) -> int:
-        if title.startswith("Local ENT"):
-            return 0
-        return 1 if title.startswith("Local SMG") else 2
-
-    rows.sort(key=lambda r: (group_rank(r["t"]), natural(r["t"]), -r["arr"], r["a"]))
-    return {"rows": rows, "aliases": [(local[i]["acct"], c["account"]) for i, (c, h) in matched.items() if h == "arr"]}
+    rows.sort(key=lambda r: (r["po"], -r["arr"], r["a"]))
+    aliases = [(local[i]["acct"], c["account"]) for i, (c, h) in matched.items() if h == "arr"]
+    return {"rows": rows, "aliases": aliases}
 
 
 def report(data: dict) -> None:
     rows = data["rows"]
     kinds = Counter(r["ck"] for r in rows)
-    print(f"{len(rows)} Local accounts: {kinds['named']} named CSC, {kinds['select']} open Select seat, "
-          f"{kinds['none']} not on the CS roster")
+    pods = {r["p"] for r in rows}
+    print(f"{len(rows)} Local accounts in {len(pods)} pods: {kinds['named']} named CSC, "
+          f"{kinds['select']} open Select seat, {kinds['none']} not on the CS roster")
     for repo_name, cs_name in data["aliases"]:
         print(f"  matched on state and ARR: {repo_name!r} = {cs_name!r}")
     for r in rows:
@@ -212,17 +212,17 @@ TEMPLATE = r"""<!DOCTYPE html>
 <style>
 :root{
   --bg:#f4f3ef;--card:#fff;--ink:#1c1c1c;--muted:#5e5e5e;--faint:#8a8a85;--line:#e3e1da;
-  --accent:#1e4e8c;--gap:#8a3b12;--gapbg:#f6e9e1;--chip:#efede7;--xp:#1c1c1c;--xpText:#fff;
+  --ent:#1e4e8c;--mm:#2c7a5f;--gap:#8a3b12;--gapbg:#f6e9e1;--chip:#efede7;
   color-scheme:light;box-sizing:border-box;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#141413;--card:#1c1c1b;--ink:#f3f1ea;--muted:#a8a59c;--faint:#7d7a72;--line:#2e2e2b;
-  --accent:#9ebff0;--gap:#e0a07a;--gapbg:#33251c;--chip:#262624;--xp:#f3f1ea;--xpText:#141413;color-scheme:dark;}}
+  --ent:#9ebff0;--mm:#7fd0b0;--gap:#e0a07a;--gapbg:#33251c;--chip:#262624;color-scheme:dark;}}
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Barlow,"Segoe UI",Helvetica,Arial,sans-serif}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ent);outline-offset:2px}
 .page{max-width:1240px;margin:0 auto;padding:0 24px 72px}
 h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:42px;letter-spacing:-.03em;line-height:1.1;margin:26px 0 0}
 .lede{margin:8px 0 0;color:var(--muted);max-width:46rem;font-size:16px;line-height:1.5}
@@ -242,54 +242,67 @@ input[type="search"]{flex:1 1 16rem;max-width:26rem;background:var(--card);borde
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
 .tools button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;font-size:14px}
 .count{margin:12px 2px 0;color:var(--muted);font-size:14px}
-details.terr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
-details.terr>summary{list-style:none;cursor:pointer;padding:14px 18px}
-details.terr>summary::-webkit-details-marker{display:none}
-.th{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
-.th h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:22px;letter-spacing:-.01em}
-.th .sub{color:var(--muted);font-size:14px}
-.th .num{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
-.th .num::after{content:"  +";color:var(--faint)}
-details[open]>summary .th .num::after{content:"  \2212"}
-.pod{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:8px 22px;margin-top:10px}
-.pod div{min-width:0}
-.pod h3{margin:0 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.terr{margin-top:26px}
+.terr>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 14px;border-radius:8px;background:var(--chip)}
+.terr h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.01em}
+.terr header span{color:var(--muted);font-size:14px}
+.terr header .xps{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));gap:12px;margin-top:12px}
+.pod{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ent);border-radius:8px;padding:12px 14px;min-width:0}
+.pod.mm{border-top-color:var(--mm)}
+.pod.open{border-top-color:var(--gap)}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.phead h3{margin:0;font-size:17px;font-weight:600}
+.role{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ent)}
+.mm .role{color:var(--mm)}
+.pnum{color:var(--muted);font-size:13px;margin-top:1px}
+.xp{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:7px 10px;border-radius:8px;background:var(--ink);color:var(--bg)}
+.xp b{font-weight:600}
+.xp small{opacity:.7;font-size:12px}
+.xp.open{background:var(--gapbg);color:var(--gap)}
+.lbl{margin:10px 0 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
-.chip{background:var(--chip);border-radius:999px;padding:2px 9px;font-size:13px;white-space:nowrap}
+.chip{background:var(--chip);border-radius:999px;padding:1px 9px;font-size:13px;white-space:nowrap}
 .chip i{font-style:normal;color:var(--faint);margin-left:5px}
-.chip.xp{background:var(--xp);color:var(--xpText)}
-.chip.xp i{color:inherit;opacity:.7}
+.chip.lead{background:var(--ink);color:var(--bg);font-weight:600}
+.chip.lead i{color:inherit;opacity:.7}
 .chip.gap{background:var(--gapbg);color:var(--gap)}
 .chip.gap i{color:inherit;opacity:.75}
-.tw{overflow-x:auto;border-top:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
-th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);background:var(--bg)}
+.st{margin-top:8px;color:var(--faint);font-size:12.5px}
+details.acc{margin-top:10px;border-top:1px solid var(--line)}
+details.acc>summary{cursor:pointer;padding:8px 0 2px;color:var(--ent);font-size:13px;list-style:none}
+.mm details.acc>summary{color:var(--mm)}
+details.acc>summary::-webkit-details-marker{display:none}
+.tw{overflow-x:auto;margin:6px -14px -12px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);background:var(--bg)}
+th:first-child,td:first-child{padding-left:14px}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
-td small{display:block;color:var(--faint);font-size:12px}
+td small{display:block;color:var(--faint);font-size:11.5px}
 td.gap{color:var(--gap)}
-.tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:10.5px;font-weight:600;letter-spacing:.04em;vertical-align:1px}
+.tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:10px;font-weight:600;letter-spacing:.04em;vertical-align:1px}
 .empty{margin:40px 0;color:var(--muted);text-align:center}
-@media (max-width:820px){.figures{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.th .num{margin-left:0}}
-@media (max-width:480px){.figure{padding:12px 14px}.figure b{font-size:28px}.figure em{display:none}}
+@media (max-width:820px){.figures{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.terr header .xps{margin-left:0}}
+@media (max-width:480px){.figure{padding:12px 14px}.figure b{font-size:28px}.figure em{display:none}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="page">
 <h1>Local pods</h1>
 <p class="lede" id="lede"></p>
-<p class="note">AE or SAM and XP come from the XP map. SE and CSC come from the Local CS capacity model of Nov 13, 2026. The Select seats are open, so accounts under $50K ARR show them as open.</p>
+<p class="note">A pod is one XP seat on ENT or MM in a named territory, from the XP map's pod model. Each account sits in one pod. SE and CSC come from the Local CS capacity model of Nov 13, 2026. The Select seats are open, so accounts under $50K ARR show them as open.</p>
 <div class="figures" id="figures"></div>
 <div class="bar">
   <div class="seg" id="seg" role="group" aria-label="Segment">
-    <button type="button" data-seg="all" aria-pressed="true">All Local</button>
-    <button type="button" data-seg="Local ENT" aria-pressed="false">Local ENT</button>
-    <button type="button" data-seg="Local SMG" aria-pressed="false">Local SMG</button>
+    <button type="button" data-seg="all" aria-pressed="true">All pods</button>
+    <button type="button" data-seg="ENT" aria-pressed="false">ENT</button>
+    <button type="button" data-seg="MM" aria-pressed="false">MM</button>
   </div>
-  <input type="search" id="q" placeholder="Search account, state, AE, SE, CSC, or XP" aria-label="Search">
+  <input type="search" id="q" placeholder="Search pod, account, state, AE, SE, CSC, or XP" aria-label="Search">
   <label class="check"><input type="checkbox" id="gaps"> No named CSC</label>
-  <span class="tools"><button type="button" id="toggle">Expand all</button><button type="button" id="csv">Download CSV</button></span>
+  <span class="tools"><button type="button" id="toggle">Show all accounts</button><button type="button" id="csv">Download CSV</button></span>
 </div>
 <p class="count" id="count"></p>
 <div id="list"></div>
@@ -299,76 +312,101 @@ const ROWS = __ROWS__;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = n => n >= 1e6 ? "$" + (n/1e6).toFixed(2) + "M" : "$" + Math.round(n/1000) + "K";
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
-const state = {seg:"all", q:"", gaps:false, open:new Set(), all:false};
+const state = {seg:"all", q:"", gaps:false, all:false, open:new Set()};
 
-const kinds = ROWS.reduce((m, r) => (m[r.ck]++, m), {named:0, select:0, none:0});
-const noneArr = ROWS.filter(r => r.ck === "none").reduce((a, r) => a + r.arr, 0);
-const nEnt = ROWS.filter(r => r.seg === "Local ENT").length;
+const tally = (list, key) => {
+  const m = new Map();
+  list.forEach(r => { const v = r[key]; if (v) m.set(v, (m.get(v) || 0) + 1); });
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+};
+const byPod = rows => {
+  const m = new Map();
+  rows.forEach(r => (m.get(r.p) || m.set(r.p, []).get(r.p)).push(r));
+  return m;
+};
+const namedTally = list => tally(list.filter(r => r.ck === "named"), "csc");
+
+const pods = byPod(ROWS);
+const leadOf = list => (namedTally(list)[0] || [null])[0];
+let named = 0, leadN = 0, cscSum = 0;
+pods.forEach(list => {
+  const lead = leadOf(list);
+  list.filter(r => r.ck === "named").forEach(r => { named++; if (r.csc === lead) leadN++; });
+  cscSum += namedTally(list).length;
+});
+const terrs = new Set(ROWS.map(r => r.pt));
+const gapRows = ROWS.filter(r => r.ck !== "named");
+const noneRows = ROWS.filter(r => r.ck === "none");
+const openPods = [...pods.values()].filter(l => l[0].px.startsWith("Open"));
+const nEnt = [...pods.values()].filter(l => l[0].pr === "ENT").length;
+const avg = (cscSum / pods.size).toFixed(1);
+
 document.getElementById("lede").textContent =
-  `${ROWS.length} Local accounts, each with its AE, SE, CSC, and XP. ${kinds.named} have a named CSC, ${kinds.select} sit in an open Select seat, and ${kinds.none} are not on the CS roster yet. State follows in the same format.`;
-const fig = (n, label, em, cls = "") => `<div class="figure ${cls}"><b>${n.toLocaleString()}</b><span>${esc(label)}</span><em>${esc(em)}</em></div>`;
+  `Local has ${pods.size} pods in ${terrs.size} named territories. Each pod has one XP seat, and its accounts sit with ${avg} CSCs on average. The lead CSC in a pod holds ${leadN} of the ${named} accounts that have a named CSC. ${gapRows.length} accounts have no named CSC yet. State follows in the same format.`;
+const fig = (n, label, em, cls = "") => `<div class="figure ${cls}"><b>${esc(n)}</b><span>${esc(label)}</span><em>${esc(em)}</em></div>`;
 document.getElementById("figures").innerHTML = [
-  fig(ROWS.length, "Local accounts", `${nEnt} Local ENT and ${ROWS.length - nEnt} Local SMG.`),
-  fig(kinds.named, "With a named CSC", "On the CS roster at $50K ARR or more."),
-  fig(kinds.select, "In an open Select seat", "Under $50K ARR. The four Select seats are open.", "gap"),
-  fig(kinds.none, "Not on the CS roster", `${money(noneArr)} ARR at $50K or more with no CSC yet.`, "gap")
+  fig(pods.size, "Local pods", `${nEnt} ENT and ${pods.size - nEnt} MM, in ${terrs.size} named territories.`),
+  fig(openPods.length, "Pods with an open XP seat", openPods.map(l => l[0].pl).join(", "), "gap"),
+  fig(Math.round(leadN / named * 100) + "%", "Accounts with their pod's lead CSC", `${named - leadN} of ${named} sit with another CSC.`),
+  fig(gapRows.length, "Accounts without a named CSC", `${gapRows.length - noneRows.length} in open Select seats. ${noneRows.length} not on the CS roster (${money(noneRows.reduce((a, r) => a + r.arr, 0))} ARR).`, "gap")
 ].join("");
 
-const hay = r => [r.a, r.st, r.ae, r.se, r.csc, r.ld, r.xp, r.xn, r.t, r.td, r.alias].join(" ").toLowerCase();
-const HAY = new Map(ROWS.map(r => [r, hay(r)]));
+const HAY = new Map(ROWS.map(r => [r, [r.a, r.st, r.ae, r.se, r.csc, r.ld, r.px, r.pl, r.pt, r.t, r.alias].join(" ").toLowerCase()]));
 const visible = () => ROWS.filter(r =>
-  (state.seg === "all" || r.seg === state.seg) &&
+  (state.seg === "all" || r.pr === state.seg) &&
   (!state.gaps || r.ck !== "named") &&
   (!state.q || HAY.get(r).includes(state.q)));
 
-function tally(list, key, lvl) {
-  const m = new Map();
-  list.forEach(r => {
-    const v = r[key]; if (!v) return;
-    const e = m.get(v) || {n:0, l:lvl ? r[lvl] : "", ck:r.ck};
-    e.n++; m.set(v, e);
-  });
-  return [...m.entries()].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
-}
-const chips = (entries, cls = "", gapOf = null) => entries.length
-  ? `<div class="chips">${entries.map(([v, e]) => `<span class="chip ${gapOf && gapOf(e) ? "gap" : cls}">${esc(v)}${e.l ? `<i>${esc(e.l)}</i>` : ""}<i>\u00d7${e.n}</i></span>`).join("")}</div>`
+const isGap = v => v.startsWith("Open seat") || v === "Not on the CS roster";
+const chips = (entries, lead) => entries.length
+  ? `<div class="chips">${entries.map(([v, n]) => `<span class="chip ${isGap(v) ? "gap" : v === lead ? "lead" : ""}">${esc(v)}<i>\u00d7${n}</i></span>`).join("")}</div>`
   : `<div class="chips"><span class="chip">None</span></div>`;
-const podBlock = (title, body) => `<div><h3>${title}</h3>${body}</div>`;
 
-function section(key, list) {
-  const first = list[0];
+function podCard(list) {
+  const f = list[0];
   const arr = list.reduce((a, r) => a + r.arr, 0);
-  const aeSet = [...new Set(list.map(r => r.ae))];
-  const open = state.all || state.q || state.gaps || state.open.has(key);
-  const sub = [first.td, `AE or SAM: ${aeSet.join(", ")}`].filter(Boolean).join(" · ");
-  const pod = [
-    podBlock("CSC", chips(tally(list, "csc"), "", e => e.ck !== "named")),
-    podBlock("SE", chips(tally(list, "se"))),
-    podBlock("XP today", chips(tally(list, "xp", "xl"), "xp")),
-    podBlock("XP proposed", chips(tally(list, "xn", "xnl"), "xp"))
-  ].join("");
-  const body = list.slice().sort((a, b) => b.arr - a.arr).map(r => `<tr>
-    <td>${esc(r.a)}${r.sam ? '<span class="tag">SAM</span>' : ""}${r.alias ? `<small>CS roster: ${esc(r.alias)}</small>` : ""}</td>
-    <td>${esc(r.st)}</td><td class="r">${money(r.arr)}</td>
-    <td>${esc(r.ae)}</td><td>${esc(r.se)}</td>
-    <td class="${r.ck === "named" ? "" : "gap"}">${esc(r.csc)}${r.ld && r.ck === "named" ? `<small>${esc(r.ld)} · ${esc(r.bk)}</small>` : ""}${r.ck === "select" ? `<small>${esc(r.ld)}</small>` : ""}</td>
-    <td>${esc(r.xp)}${r.xl ? `<small>${esc(r.xl)}</small>` : ""}</td>
-    <td>${esc(r.xn)}${r.xnl ? `<small>${esc(r.xnl)}</small>` : ""}</td></tr>`).join("");
-  return `<details class="terr" data-key="${esc(key)}"${open ? " open" : ""}><summary>
-    <div class="th"><h2>${esc(first.t)}</h2><span class="sub">${esc(sub)}</span><span class="num">${plural(list.length, "account")} · ${money(arr)}</span></div>
-    <div class="pod">${pod}</div></summary>
-    <div class="tw"><table><thead><tr><th>Account</th><th>State</th><th class="r">ARR</th><th>AE or SAM</th><th>SE</th><th>CSC</th><th>XP today</th><th>XP proposed</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
+  const open = f.px.startsWith("Open");
+  const key = f.p;
+  const showAcc = state.all || state.q || state.gaps || state.open.has(key);
+  const states = tally(list, "st").map(([s, n]) => `${s} ${n}`).join(", ");
+  const csc = tally(list, "csc");
+  const lead = leadOf(list);
+  const cscEntries = csc.slice().sort((a, b) => (b[0] === lead) - (a[0] === lead) || isGap(a[0]) - isGap(b[0]));
+  const body = list.map(r => `<tr>
+    <td>${esc(r.a)}${r.sam ? '<span class="tag">SAM</span>' : ""}<small>${esc(r.st)} · ${esc(r.ae)}${r.alias ? " · CS roster: " + esc(r.alias) : ""}</small></td>
+    <td class="r">${money(r.arr)}</td>
+    <td class="${r.ck === "named" ? "" : "gap"}">${esc(r.csc)}${r.ck === "named" ? `<small>SE ${esc(r.se)} · ${esc(r.ld)}</small>` : ""}${r.ck === "select" ? `<small>${esc(r.ld)}</small>` : ""}</td></tr>`).join("");
+  return `<article class="pod ${f.pr === "MM" ? "mm" : ""} ${open ? "open" : ""}">
+    <div class="phead"><h3>${esc(f.pl)}</h3><span class="role">${f.pr}</span></div>
+    <div class="pnum">${plural(list.length, "account")} · ${money(arr)}</div>
+    <div class="xp ${open ? "open" : ""}"><b>${esc(f.px)}</b>${open ? "<small>Open XP seat</small>" : `<small>${esc(f.pxl)} · ${esc(f.pxz)}</small>`}</div>
+    <div class="lbl">CSC</div>${chips(cscEntries, lead)}
+    <div class="lbl">AE or SAM</div>${chips(tally(list, "ae"))}
+    <div class="lbl">SE</div>${chips(tally(list, "se"))}
+    <div class="st">${esc(states)}</div>
+    <details class="acc" data-key="${esc(key)}"${showAcc ? " open" : ""}><summary>Show ${plural(list.length, "account")}</summary>
+      <div class="tw"><table><thead><tr><th>Account</th><th class="r">ARR</th><th>CSC</th></tr></thead><tbody>${body}</tbody></table></div></details>
+  </article>`;
 }
 
 function render() {
   const rows = visible();
-  const groups = new Map();
-  rows.forEach(r => { (groups.get(r.t) || groups.set(r.t, []).get(r.t)).push(r); });
-  document.getElementById("count").textContent = `${plural(rows.length, "account")} in ${groups.size} ${groups.size === 1 ? "territory" : "territories"}`;
+  const podMap = byPod(rows);
+  const byTerr = new Map();
+  [...podMap.values()].sort((a, b) => a[0].po[0] - b[0].po[0] || a[0].po[1] - b[0].po[1]).forEach(list => {
+    const t = list[0].pt;
+    (byTerr.get(t) || byTerr.set(t, []).get(t)).push(list);
+  });
+  document.getElementById("count").textContent = `${plural(podMap.size, "pod")} · ${plural(rows.length, "account")}`;
   document.getElementById("list").innerHTML = rows.length
-    ? [...groups.entries()].map(([k, list]) => section(k, list)).join("")
+    ? [...byTerr.entries()].map(([t, lists]) => {
+        const n = lists.reduce((a, l) => a + l.length, 0);
+        const xps = [...new Set(lists.map(l => l[0].px))].join(", ");
+        return `<section class="terr"><header><h2>${esc(t)}</h2><span>${plural(lists.length, "pod")} · ${plural(n, "account")}</span><span class="xps">XP: ${esc(xps)}</span></header>
+          <div class="grid">${lists.map(podCard).join("")}</div></section>`;
+      }).join("")
     : '<p class="empty">No accounts match.</p>';
-  document.getElementById("toggle").textContent = state.all ? "Collapse all" : "Expand all";
+  document.getElementById("toggle").textContent = state.all ? "Hide all accounts" : "Show all accounts";
 }
 
 document.getElementById("seg").addEventListener("click", e => {
@@ -385,11 +423,11 @@ document.getElementById("list").addEventListener("toggle", e => {
   if (d.open) state.open.add(d.dataset.key); else state.open.delete(d.dataset.key);
 }, true);
 document.getElementById("csv").addEventListener("click", () => {
-  const head = ["Account","State","Segment","ARR","Territory","AE or SAM","SE","CSC","CSC status","CS leader","XP today","XP proposed"];
+  const head = ["Territory","Pod","Pod XP","Account","State","Segment","ARR","AE territory","AE or SAM","SE","CSC","CSC status","CS leader"];
   const status = {named:"Named CSC", select:"Open Select seat", none:"Not on the CS roster"};
   const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const lines = [head.map(q).join(",")].concat(visible().map(r =>
-    [r.a, r.st, r.seg, r.arr, r.t, r.ae, r.se, r.csc, status[r.ck], r.ld, r.xp, r.xn].map(q).join(",")));
+    [r.pt, r.pl, r.px, r.a, r.st, r.seg, r.arr, r.t, r.ae, r.se, r.csc, status[r.ck], r.ld].map(q).join(",")));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
   a.download = "local_pods.csv"; a.click(); URL.revokeObjectURL(a.href);

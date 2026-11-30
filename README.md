@@ -5,7 +5,7 @@ named constant in `tiering/update_whole_team_map.py`, and then a script rewrites
 
 ```
 index.html                      the page (generated; do not hand-edit)
-local_pods.html                 every Local account with its AE, SE, CSC and XP (generated)
+local_pods.html                 the Local pods with their XP, CSCs, AEs and SEs (generated)
 XP_AE_Rebalance_Model.xlsx      the book the growth tiers are built from
 research/*.md                   market research the territory scores read
 tiering/
@@ -136,9 +136,10 @@ territories. Federal stays one book. It does not change `cur`, `newxp`, or `podx
 and Allegheny County share the Pennsylvania local enterprise territory, and every California local
 enterprise account shares the one California territory.
 
-**Local pods page.** `local_pods.html` lists every Local account under its named AE territory, with the
-AE or SAM, SE, CSC and XP (today and proposed). AE, SAM and XP come from `index.html`. SE and CSC come from
-`local_cs_accounts.csv`. Accounts match on name; a name that differs matches on state plus ARR to the
+**Local pods page.** `local_pods.html` shows the Local pods: the pod seats from the pod-aligned view, grouped
+under their named territory. Each pod card shows its XP (`POD_ASSIGNED`), the CSCs, AEs or SAMs and SEs on its
+accounts, and the accounts. The lead CSC is the one holding the most of the pod's accounts. Pod seats, AE or
+SAM and XP come from `index.html`. SE and CSC come from `local_cs_accounts.csv`. Accounts match on name; a name that differs matches on state plus ARR to the
 dollar. An account under $50K ARR that is not on the CS roster shows the open Select seat for its segment.
 An account at $50K or more that is not on the roster shows "Not on the CS roster" and the script lists
 each one. Run it after any change to `index.html` or the CSV. It reads only the Local side; State needs
