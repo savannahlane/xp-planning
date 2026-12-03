@@ -1,12 +1,12 @@
 /* XP and CSC coverage dashboard. Reads the data literals embedded in index.html
-   (PAGE, TERRITORIES, CSC_JOINED, VALIDATION, US_DATA, DASH). No network, no libraries. */
+   (GROUPS, TERRITORIES, VALIDATION, US_DATA, DASH). They hold counts only: no customer
+   names and no dollar figures. No network, no libraries. */
 (function () {
 "use strict";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const fmt$ = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + Math.round(v / 1e3) + "K";
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
@@ -16,24 +16,22 @@ const ENT = ["state", "local_ent", "federal"];
 const ALL_BOOKS = ["state", "local_ent", "local_mm", "federal"];
 const ALLOWED = {
   book: ["all", "mm", "ent", "fed"], sub: ["all", "state", "local_ent", "federal"],
-  role: ["both", "xp", "csc"], scn: ["cur", "prop"], w: ["n", "arr"], shade: ["terr", "unc"],
-  sort: ["arr", "n", "xp", "csc", "unc", "name"],
+  role: ["both", "xp", "csc"], scn: ["cur", "prop"], shade: ["terr", "unc"],
+  sort: ["n", "xp", "csc", "unc", "name"],
 };
-const DEFAULTS = {book: "all", sub: "all", role: "both", scn: "cur", w: "n", mb: "", shade: "terr",
-                  sort: "arr", terr: "", st: "", node: ""};
+const DEFAULTS = {book: "all", sub: "all", role: "both", scn: "cur", mb: "", shade: "terr",
+                  sort: "n", terr: "", st: "", node: "", q: ""};
 const S = Object.assign({}, DEFAULTS);
 
 /* Data */
 const TBY = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
-const CSC = Object.fromEntries(CSC_JOINED.matches.map(m => [m.acct, m]));
 const OPEN_XP = new Set(DASH.open_xp), OPEN_AE = new Set(DASH.open_ae), SAM_AE = new Set(DASH.sam_ae);
-const ROWS = PAGE.rows;
-ROWS.forEach(r => { r._c = CSC[r.acct] || null; });
+const ROWS = GROUPS;
 let SB = ALL_BOOKS;
 
 const xpOf = r => S.scn === "cur" ? r.cur : r.newxp;
 const hasXp = r => { const x = xpOf(r); return !!x && !OPEN_XP.has(x); };
-const cscOf = r => r._c ? (S.scn === "cur" ? r._c.csc_today : r._c.csc_seat) : "";
+const cscOf = r => r.cs ? (S.scn === "cur" ? r.ct : r.cq) : "";
 const hasCsc = r => !!cscOf(r);
 const uncovered = r => S.role === "xp" ? !hasXp(r) : S.role === "csc" ? !hasCsc(r) : (!hasXp(r) && !hasCsc(r));
 const uncLabel = () => S.role === "xp" ? "No XP" : S.role === "csc" ? "No CSC" : "Neither XP nor CSC";
@@ -48,23 +46,23 @@ const inScope = r => !(S.scn === "cur" && r.pipe) && (r.book ? SB.includes(r.boo
 
 function metrics(rs) {
   const c = rs.filter(r => !r.alloc);
-  const m = {n: c.length, alloc: rs.length - c.length, arr: sum(rs, r => r.arr), xp: 0, csc: 0, both: 0,
+  const m = {n: sum(c, r => r.n), alloc: sum(rs, r => r.alloc ? r.n : 0), xp: 0, csc: 0, both: 0,
              neither: 0, noRec: 0, unc: 0, openAe: 0};
   for (const r of c) {
     const x = hasXp(r), k = hasCsc(r);
-    if (x) m.xp++;
-    if (k) m.csc++;
-    if (x && k) m.both++;
-    if (!x && !k) m.neither++;
-    if (!r._c) m.noRec++;
-    if (uncovered(r)) m.unc++;
-    if (OPEN_AE.has(r.person)) m.openAe++;
+    if (x) m.xp += r.n;
+    if (k) m.csc += r.n;
+    if (x && k) m.both += r.n;
+    if (!x && !k) m.neither += r.n;
+    if (!r.cs) m.noRec += r.n;
+    if (uncovered(r)) m.unc += r.n;
+    if (OPEN_AE.has(r.person)) m.openAe += r.n;
   }
   return m;
 }
 function counts(rs, f) {
   const o = new Map();
-  for (const r of rs) { const k = f(r); if (k) o.set(k, (o.get(k) || 0) + 1); }
+  for (const r of rs) { const k = f(r); if (k) o.set(k, (o.get(k) || 0) + r.n); }
   return [...o.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
@@ -75,7 +73,7 @@ function readUrl() {
     const v = p.get(k);
     if (v == null) continue;
     if (ALLOWED[k] && !ALLOWED[k].includes(v)) continue;
-    S[k] = v;
+    S[k] = k === "q" ? v.slice(0, 60) : v;
   }
   normalize();
 }
@@ -114,22 +112,29 @@ function renderFilters() {
     `<span class="linkhint">The address bar holds these choices. Copy it to share this view.</span>`;
 }
 
-/* KPI strip */
+/* Hero figures and summary tiles */
 function renderKpis() {
   const rs = ROWS.filter(inScope);
   const m = metrics(rs);
+  const gapLabel = S.role === "both" ? "with neither an XP nor a CSC" : S.role === "xp" ? "with no XP" : "with no CSC";
+  const hero = (title, big, unit, foot, cls) =>
+    `<div class="stat${cls ? " " + cls : ""}"><div class="stat-h">${title}</div><div class="stat-b"><b>${big}</b> <span>${unit}</span>${foot ? `<small>${foot}</small>` : ""}</div></div>`;
+  $("#herostats").innerHTML =
+    hero("Accounts in view", m.n.toLocaleString(), "accounts", m.alloc ? `plus ${m.alloc} allocated records` : "") +
+    (S.role === "csc" ? hero("Covered by a CSC", m.csc, `${pct(m.csc, m.n)}%`, "") : hero("Covered by an XP", m.xp, `${pct(m.xp, m.n)}%`, "")) +
+    hero(S.role === "both" ? "Neither XP nor CSC" : S.role === "xp" ? "No XP" : "No CSC", m.unc, `${pct(m.unc, m.n)}%`, gapLabel, "gap");
   const cell = (b, s, cls) => `<div${cls ? ` class="${cls}"` : ""}><b>${b}</b><span>${s}</span></div>`;
-  let h = cell(m.n.toLocaleString(), "accounts" + (m.alloc ? ` (plus ${m.alloc} allocated records)` : "")) + cell(fmt$(m.arr), "ARR");
-  if (S.role !== "csc") h += cell(`${m.xp} <small>${pct(m.xp, m.n)}%</small>`, "with an XP");
-  if (S.role !== "xp") h += cell(`${m.csc} <small>${pct(m.csc, m.n)}%</small>`, "with a CSC");
+  const small = t => `<small>${t}</small>`;
+  let h = cell(m.n.toLocaleString(), "accounts" + (m.alloc ? ` (plus ${m.alloc} allocated records)` : ""));
+  if (S.role !== "csc") h += cell(`${m.xp} ${small(pct(m.xp, m.n) + "%")}`, "with an XP");
+  if (S.role !== "xp") h += cell(`${m.csc} ${small(pct(m.csc, m.n) + "%")}`, "with a CSC");
   if (S.role === "both") h += cell(m.both, "with both");
-  h += cell(`${m.unc} <small>${pct(m.unc, m.n)}%</small>`, S.role === "both" ? "with neither an XP nor a CSC" : S.role === "xp" ? "with no XP" : "with no CSC", "gap");
+  h += cell(`${m.unc} ${small(pct(m.unc, m.n) + "%")}`, gapLabel, "gap");
   if (S.role !== "xp") h += cell(m.noRec, "not in the CS model (counted as no CSC)");
   $("#kpis").innerHTML = h;
-  $$("#kpis small").forEach(s => { s.style.fontSize = "14px"; s.style.fontWeight = "400"; });
 }
 
-/* Data quality */
+/* Checks */
 function renderQuality() {
   const host = $("#dq");
   try {
@@ -141,21 +146,21 @@ function renderQuality() {
     const k = V.known_conflicts;
     host.innerHTML =
       `<summary><span>Checks</span><span class="${fails.length ? "count-fail" : ""}">${fails.length ? `\u2715 ${plural(fails.length, "check")} failing` : "\u2713 All checks pass"}</span>` +
-      `<span style="font-weight:400;color:var(--text-muted)">Computed by scripts/validate_territories.py from data/validation.json</span></summary>` +
+      `<span style="font-weight:400;color:var(--text-muted)">Computed by scripts/validate_territories.py</span></summary>` +
       `<div class="body"><table class="checks"><thead><tr><th>Result</th><th>Check</th><th class="n">Count</th><th>Detail</th></tr></thead><tbody>${V.checks.map(row).join("")}</tbody></table>` +
       `<p>Conflicts already known: the State book does not list ${esc(k.state_book_states_you_listed_as_uncovered.join(", "))}. ` +
-      `${k.state_segment_accounts} State accounts and ${fmt$(k.arr)} ARR sit in those states` +
+      `${k.state_segment_accounts} State accounts sit in those states` +
       `${k.other_uncovered_state_book_states.length ? `, plus uncovered ${esc(k.other_uncovered_state_book_states.join(", "))}` : ""}. ` +
       `${V.duplicate_states.map(d => esc(d.state) + " is listed in " + d.names.map(esc).join(" and ") + " (" + plural(d.accounts, "account") + ")").join("; ")}.</p>` +
-      list("States with accounts but no territory", gaps, "<th>Book</th><th>State</th><th class=\"r\">Accounts</th><th class=\"r\">ARR</th>",
-        x => `<tr><td>${BOOKS[x.b]}</td><td>${esc(x.state)}</td><td class="r">${x.accounts}</td><td class="r">${fmt$(x.arr)}</td></tr>`) +
-      list("Accounts in no single territory", V.unassigned, "<th>Account</th><th>State</th><th>Book</th><th class=\"r\">ARR</th><th>Why</th>",
-        x => `<tr><td>${esc(x.acct)}</td><td>${esc(x.state)}</td><td>${esc(BOOKS[x.book] || "no book")}</td><td class="r">${fmt$(x.arr)}</td><td>${esc(x.reason)}</td></tr>`) +
+      list("States with accounts but no territory", gaps, "<th>Book</th><th>State</th><th class=\"r\">Accounts</th>",
+        x => `<tr><td>${BOOKS[x.b]}</td><td>${esc(x.state)}</td><td class="r">${x.accounts}</td></tr>`) +
+      list("Accounts in no single territory, by state and reason", V.unassigned_summary, "<th>State</th><th>Book</th><th>Why</th><th class=\"r\">Accounts</th>",
+        x => `<tr><td>${esc(x.state)}</td><td>${esc(BOOKS[x.book] || "no book")}</td><td>${esc(x.reason)}</td><td class="r">${x.n}</td></tr>`) +
       list("Territories with no accounts", V.empty_territories, "<th>Territory</th><th>Book</th>", x => `<tr><td>${esc(x.name)}</td><td>${esc(BOOKS[x.book])}</td></tr>`) +
-      list("ARR differs between the XP data and the CS model", V.join.arr_disagreement_rows, "<th>Account</th><th>State</th><th class=\"r\">XP ARR</th><th class=\"r\">CS ARR</th><th class=\"r\">Delta</th>",
-        x => `<tr><td>${esc(x.acct)}</td><td>${esc(x.state)}</td><td class="r">$${Math.round(x.xp_arr).toLocaleString()}</td><td class="r">$${Math.round(x.csc_arr).toLocaleString()}</td><td class="r">${x.arr_delta > 0 ? "+" : ""}${Math.round(x.arr_delta).toLocaleString()}</td></tr>`) +
       `</div>`;
-    if (fails.length) host.open = host.dataset.touched ? host.open : true;
+    const link = $("#dqlink");
+    if (link) link.textContent = fails.length ? `${plural(fails.length, "check")} failing` : "All checks pass";
+    if (fails.length) host.open = host.dataset.touched ? host.open : false;
   } catch (err) {
     host.innerHTML = `<summary>Checks</summary><div class="body"><p class="note">Validation results could not be read: ${esc(err.message)}. Run scripts/validate_territories.py.</p></div>`;
   }
@@ -164,15 +169,12 @@ function renderQuality() {
 /* View 1: coverage flow (XP only) */
 function renderFlow() {
   const host = $("#flowhost"), note = $("#flownote");
-  $$("#flowctl button").forEach(b => b.setAttribute("aria-pressed", String(S.w === b.dataset.v)));
   if (S.role === "csc") {
     host.innerHTML = "";
     note.hidden = false; note.className = "note off";
     note.textContent = "The flow models XP to AE alignment, so it is off while Coverage role is CSC only. Choose Both or XP only to see it.";
-    $("#flowctl").hidden = true;
     return;
   }
-  $("#flowctl").hidden = false;
   note.hidden = S.role !== "both"; note.className = "note off";
   note.textContent = "The flow shows XP to AE alignment only. It follows Book and Assignment, and ignores Coverage role.";
 
@@ -181,14 +183,14 @@ function renderFlow() {
   for (const r of rows) {
     const x = xpOf(r), key = x + "|" + r.person + "|" + r.side;
     let l = links.get(key);
-    if (!l) { l = {xp: x, ae: r.person, side: r.side, n: 0, arr: 0, mm: 0}; links.set(key, l); }
-    l.n++; l.arr += r.arr; if (r.book === "local_mm") l.mm++;
+    if (!l) { l = {xp: x, ae: r.person, side: r.side, n: 0, mm: 0}; links.set(key, l); }
+    l.n += r.n; if (r.book === "local_mm") l.mm += r.n;
   }
   const L = [...links.values()];
   if (!L.length) { host.innerHTML = `<p class="empty">No accounts with an XP in this view.</p>`; return; }
-  const wt = l => S.w === "arr" ? l.arr : l.n;
+  const wt = l => l.n;
   const maxW = Math.max(...L.map(wt)) || 1;
-  const order = PAGE.order || [];
+  const order = DASH.xp_order || [];
   const xi = n => { const i = order.indexOf(n); return i < 0 ? 999 : i; };
   const xps = [...new Set(L.map(l => l.xp))].sort((a, b) => xi(a) - xi(b) || a.localeCompare(b));
   const xpPos = Object.fromEntries(xps.map((x, i) => [x, i]));
@@ -202,7 +204,7 @@ function renderFlow() {
   const H = TOP + PAD + Math.max(left.length, right.length, xps.length, 6) * ROW;
   const yFor = (list, i) => TOP + (i + 0.5) * ((H - TOP - PAD) / list.length);
   const LX = 262, XL = 470, XR = 630, RX = 838;
-  const nodeStat = (f) => { const rs = rows.filter(f); return {n: rs.length, arr: sum(rs, r => r.arr)}; };
+  const nodeStat = (f) => ({n: sum(rows.filter(f), r => r.n)});
   const sel = S.node;
   const isSel = (kind, name) => sel === kind + ":" + name;
   const related = l => !sel || sel === "xp:" + l.xp || sel === "ae:" + l.ae;
@@ -215,7 +217,7 @@ function renderFlow() {
     const lw = 1.2 + 11 * Math.sqrt(wt(l) / maxW);
     const dashed = OPEN_XP.has(l.xp) || OPEN_AE.has(l.ae);
     const cls = `flow-link ${l.mm > l.n / 2 ? "mm" : "ent"}${dashed ? " dashed" : ""}${related(l) ? "" : " dim"}`;
-    const tip = `${l.ae} to ${l.xp}: ${plural(l.n, "account")}, ${fmt$(l.arr)}`;
+    const tip = `${l.ae} to ${l.xp}: ${plural(l.n, "account")}`;
     let d;
     if (l.side === "State") { const y = yFor(left, left.indexOf(l.ae)), m = (LX + 8 + XL) / 2; d = `M${LX + 8},${y} C${m},${y} ${m},${yx} ${XL},${yx}`; }
     else { const y = yFor(right, right.indexOf(l.ae)), m = (XR + RX) / 2; d = `M${XR},${yx} C${m},${yx} ${m},${y} ${RX},${y}`; }
@@ -226,8 +228,8 @@ function renderFlow() {
     const open = kind === "xp" ? OPEN_XP.has(name) : OPEN_AE.has(name);
     const lab = `${name}${open && !/\(open\)/i.test(name) ? " (open)" : ""} \u00b7 ${st.n}`;
     return `<g class="flow-node ${kind === "xp" ? "xp" : ""}${open ? " open" : ""}${isSel(kind, name) ? " sel" : ""}" tabindex="0" role="button" ` +
-      `data-node="${kind}:${esc(name)}" aria-pressed="${isSel(kind, name)}" aria-label="${esc(lab)}, ${fmt$(st.arr)}. Filters the territory cards.">` +
-      `<title>${esc(lab)} \u00b7 ${fmt$(st.arr)}</title>` +
+      `data-node="${kind}:${esc(name)}" aria-pressed="${isSel(kind, name)}" aria-label="${esc(lab)}. Filters the territory cards.">` +
+      `<title>${esc(lab)}</title>` +
       `<rect x="${x}" y="${y - 9}" width="${w}" height="18" rx="2"/>` +
       `<text x="${tx}" y="${y + 4}" text-anchor="${anchor}">${esc(lab.length > 34 && kind === "xp" ? lab.slice(0, 33) + "\u2026" : lab)}</text></g>`;
   };
@@ -340,7 +342,7 @@ function renderMap() {
     const p = draw ? palette[color[t.id]] : null;
     const sw = draw ? `<span class="sw" style="background:${p.f};color:${p.t}">${num[t.id]}</span>` : `<span class="sw">\u2014</span>`;
     return `<li>${sw}<button type="button" class="linkbtn" data-terr="${t.id}">${esc(t.name)}</button>` +
-      `<span class="cnt">${plural(mt.n, "acct")}${draw ? "" : ", named accounts, not drawn"}</span></li>`;
+      `<span class="cnt">${plural(mt.n, "acct")}${draw ? "" : ", not drawn"}</span></li>`;
   });
   let leg = "";
   if (S.shade === "unc") {
@@ -368,7 +370,7 @@ function tipHtml(st) {
   if (S.role !== "csc") h += `<dt>With XP</dt><dd>${m.xp}</dd>`;
   if (S.role !== "xp") h += `<dt>With CSC</dt><dd>${m.csc}</dd>`;
   if (S.role === "both") h += `<dt>With both</dt><dd>${m.both}</dd>`;
-  h += `<dt>${S.role === "both" ? "With neither" : uncLabel()}</dt><dd>${m.unc}</dd><dt>ARR</dt><dd>${fmt$(m.arr)}</dd></dl>`;
+  h += `<dt>${S.role === "both" ? "With neither" : uncLabel()}</dt><dd>${m.unc}</dd></dl>`;
   return h;
 }
 
@@ -393,22 +395,15 @@ function chips(list, kind, max) {
     return `<span class="chip${open ? " openc" : sam ? " sam" : ""}">${sam ? "SAM \u00b7 " : ""}${esc(n)}${open && !/\(open\)/i.test(n) ? " (open)" : ""} ${c}</span>`;
   }).join("") + (rest > 0 ? `<span class="chip more">+${rest} more</span>` : "");
 }
-function acctTable(rs) {
-  const sorted = [...rs].sort((a, b) => b.arr - a.arr || a.acct.localeCompare(b.acct));
-  const none = `<span class="none">None</span>`;
-  const head = `<th>Account</th><th>State</th><th>Segment</th><th class="r">ARR</th>` +
-    (S.role !== "csc" ? `<th>XP</th>` : "") + (S.role !== "xp" ? `<th>CSC</th>` : "") + `<th>AE</th>`;
-  const body = sorted.map(r => {
-    const x = xpOf(r), c = cscOf(r);
-    const badges = (SAM_AE.has(r.person) ? `<span class="badge sam">SAM</span>` : "") +
-      (r.alloc ? `<span class="badge alloc">allocated</span>` : "") +
-      (r.pipe ? `<span class="badge pipe">new logo</span>` : "") +
-      (OPEN_AE.has(r.person) ? `<span class="badge gapb">AE seat open</span>` : "") +
-      (!r._c && S.role !== "xp" ? `<span class="badge nocs">not in CS model</span>` : "");
-    return `<tr><td>${esc(r.acct)}${badges}</td><td>${esc(r.state)}</td><td>${esc(r.segment)}</td><td class="r">${fmt$(r.arr)}</td>` +
-      (S.role !== "csc" ? `<td>${hasXp(r) ? esc(x) : (x ? esc(x) + (/\(open\)/i.test(x) ? "" : " (open)") : none)}</td>` : "") +
-      (S.role !== "xp" ? `<td>${c ? esc(c) : none}</td>` : "") + `<td>${esc(r.person)}</td></tr>`;
-  }).join("");
+function stateTable(rs) {
+  const by = new Map();
+  for (const r of rs) { if (!by.has(r.state)) by.set(r.state, []); by.get(r.state).push(r); }
+  const head = `<th>State</th><th class="r">Accounts</th>` + (S.role !== "csc" ? `<th class="r">With XP</th>` : "") +
+    (S.role !== "xp" ? `<th class="r">With CSC</th>` : "") + `<th class="r">${uncLabel()}</th>`;
+  const body = [...by.entries()].map(([st, g]) => [st, metrics(g)]).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0])).map(([st, m]) =>
+    `<tr><td>${esc(US_DATA.names[st] || st || "No state")}</td><td class="r">${m.n}</td>` +
+    (S.role !== "csc" ? `<td class="r">${m.xp}</td>` : "") + (S.role !== "xp" ? `<td class="r">${m.csc}</td>` : "") +
+    `<td class="r${m.unc ? " none" : ""}">${m.unc}</td></tr>`).join("");
   return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function cardHtml(g, max, avg) {
@@ -432,7 +427,7 @@ function cardHtml(g, max, avg) {
   if (S.role !== "csc") covLine.push(`${m.xp} with XP`);
   if (S.role !== "xp") covLine.push(`${m.csc} with CSC`);
   const ae = counts(c, r => r.person), xp = counts(c, r => xpOf(r)), cs = counts(c, r => cscOf(r));
-  const mgr = counts(c, r => r._c ? r._c.manager : "");
+  const mgr = counts(c, r => r.mg);
   const people =
     `<div class="prow"><span class="lab">Seat owner</span>${chips(ae, "ae", 4) || "\u2014"}</div>` +
     (S.role !== "csc" ? `<div class="prow"><span class="lab">XP</span>${chips(xp, "xp", 5) || "\u2014"}</div>` : "") +
@@ -448,17 +443,16 @@ function cardHtml(g, max, avg) {
   const id = bucket ? g.key.replace(/[^a-z0-9]+/gi, "-") : g.key;
   return `<article class="card${open ? " open" : ""}${bucket ? " bucket" : ""}${mm ? " mmc" : ""}${S.terr === g.key ? " target" : ""}" id="c-${id}">` +
     `<div class="top2"><span class="nm">${esc(bucket ? bi.title : t.name)}${sup ? `<sup>${sup}</sup>` : ""}</span>` +
-    `<span class="ac">${plural(m.n, "acct")} \u00b7 ${fmt$(m.arr)}</span></div>` +
+    `<span class="ac">${plural(m.n, "acct")}</span></div>` +
     `<div class="tags">${tags.join("")}</div>` +
     (bucket ? `<p class="stline">${esc(bi.line)}</p>` : "") +
     `<div class="stline">${esc(states || "No accounts in this view")}${m.n ? " \u00b7 " + covLine.join(" \u00b7 ") : ""}${m.alloc ? ` \u00b7 +${m.alloc} allocated` : ""}</div>` +
     `<div class="bar" role="img" aria-label="${m.n} accounts; the average card has ${avg.toFixed(1)}"><i style="width:${barW.toFixed(1)}%"></i><u style="left:${tick.toFixed(1)}%"></u></div>` +
     `<div class="people">${people}</div>${cov}` +
-    (rs.length ? `<details class="acc"><summary>Show ${plural(rs.length, "account")}</summary>${acctTable(rs)}</details>` : "") +
+    (m.n ? `<details class="acc"><summary>Show by state</summary>${stateTable(c)}</details>` : "") +
     `</article>`;
 }
 const SORTS = {
-  arr: (a, b) => b.m.arr - a.m.arr,
   n: (a, b) => b.m.n - a.m.n,
   xp: (a, b) => pct(a.m.xp, a.m.n) - pct(b.m.xp, b.m.n),
   csc: (a, b) => pct(a.m.csc, a.m.n) - pct(b.m.csc, b.m.n),
@@ -489,13 +483,25 @@ function renderCards() {
   }
   if (S.terr) list = list.filter(g => g.key === S.terr);
   list.forEach(g => { g.m = metrics(g.rows); g.name = g.meta.bucket ? bucketInfo(g).title : g.meta.t.name; });
-  const sort = SORTS[S.sort] || SORTS.arr;
+  const q = S.q.trim().toLowerCase();
+  if (q) {
+    const hay = g => {
+      const t = g.meta.t;
+      const parts = [g.name, t ? t.id + " " + t.states.join(" ") + " " + (t.substates || []).map(x => x.state + " " + x.region).join(" ") : ""];
+      for (const r of g.rows) parts.push(r.state, r.person, r.cur, r.newxp, r.ct, r.cq, r.mg);
+      return parts.join(" ").toLowerCase();
+    };
+    const words = q.split(/\s+/);
+    list = list.filter(g => { const h = hay(g); return words.every(w => h.includes(w)); });
+  }
+  const sort = SORTS[S.sort] || SORTS.n;
   list.sort((a, b) => sort(a, b) || a.name.localeCompare(b.name));
   const max = Math.max(1, ...list.map(g => g.m.n));
   const avg = list.length ? sum(list, g => g.m.n) / list.length : 0;
   const af = [];
   if (S.node) af.push(["node", `${S.node.startsWith("xp:") ? "XP" : "AE"}: ${S.node.slice(3)}`]);
   if (S.st) af.push(["st", `Territories covering ${US_DATA.names[S.st] || S.st}`]);
+  if (S.q.trim()) af.push(["q", `Search: ${S.q.trim()}`]);
   if (S.terr) af.push(["terr", `Territory: ${S.terr.startsWith("b:") ? S.terr : (TBY[S.terr] || {}).name}`]);
   $("#activef").innerHTML = af.map(([k, t]) => `<button type="button" class="afchip" data-clear="${k}" aria-label="Clear filter ${esc(t)}">${esc(t)}</button>`).join("");
   $("#cardcount").textContent = `${plural(list.length, "card")}, ${plural(sum(list, g => g.m.n), "account")}`;
@@ -514,6 +520,7 @@ function section(name, fn) {
 }
 function render() {
   renderFilters();
+  if ($("#q").value !== S.q) $("#q").value = S.q;
   section("kpis", renderKpis);
   section("flowhost", renderFlow);
   section("maphost", renderMap);
@@ -529,8 +536,6 @@ function wire() {
     if (mbtn) { set({mb: mbtn.dataset.mb}); return; }
     const sh = e.target.closest("#shadectl [data-v]");
     if (sh) { set({shade: sh.dataset.v}); return; }
-    const fw = e.target.closest("#flowctl [data-v]");
-    if (fw) { set({w: fw.dataset.v}); return; }
     const t = e.target.closest("[data-terr]");
     if (t) { set({terr: t.dataset.terr, st: "", node: ""}, true); return; }
     const clr = e.target.closest("[data-clear]");
@@ -546,6 +551,15 @@ function wire() {
     if (el && el.tagName !== "BUTTON") { e.preventDefault(); el.dispatchEvent(new MouseEvent("click", {bubbles: true})); }
   });
   $("#sort").addEventListener("change", e => set({sort: e.target.value}));
+  const qbox = $("#q");
+  qbox.value = S.q;
+  qbox.addEventListener("input", e => set({q: e.target.value}));
+  const copy = $("#copylink");
+  copy.addEventListener("click", () => {
+    const done = ok => { copy.textContent = ok ? "Link copied" : "Copy the address bar"; setTimeout(() => { copy.textContent = "Copy link to this view"; }, 2200); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false));
+    else done(false);
+  });
   $("#dq").addEventListener("toggle", () => { $("#dq").dataset.touched = "1"; });
 
   const tip = $("#tip");
@@ -565,6 +579,7 @@ function wire() {
 }
 
 readUrl();
+$("#asof").innerHTML = `Territory model as of ${esc(DASH.as_of)} | CS alignment doc joined by account name | <a href="#checks" id="dqlink"></a>`;
 renderQuality();
 render();
 wire();

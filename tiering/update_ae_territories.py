@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Publish tiering/ae_territories.csv into index.html.
+"""Check tiering/ae_territories.csv against the AEs on the map (tiering/xp_map.json).
 
-index.html shows two state lists for every AE: the assigned territory, which
-comes from this CSV, and the states the AE actually holds accounts in, which the
-page derives from the accounts themselves. This script writes the first list and
-checks it against the second, so a territory that has drifted from the book is
-visible here rather than only on the page.
-
-Idempotent: re-run after editing the CSV.
+Every AE who holds accounts needs a row, and the assigned states are compared with the
+states the AE actually holds accounts in, so a territory that has drifted from the book
+shows up here. The dashboard does not display this list; nothing is written.
 
 Run:  python3 tiering/update_ae_territories.py
 """
@@ -23,11 +19,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "index.html"
+XP_MAP = Path(__file__).resolve().parent / "xp_map.json"
 TERRITORIES = Path(__file__).resolve().parent / "ae_territories.csv"
-
-BEGIN = "// BEGIN AE_TERRITORY"
-END = "// END AE_TERRITORY"
 
 USPS = {
     "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
@@ -63,29 +56,9 @@ def load_territories(path: Path) -> dict[str, dict]:
     return territories
 
 
-def extract_page(source: str) -> dict:
-    start = source.index("const PAGE = ") + len("const PAGE = ")
-    page, _ = json.JSONDecoder().raw_decode(source, start)
-    return page
-
-
-def render_block(territories: dict[str, dict]) -> str:
-    lines = [
-        BEGIN,
-        "// Generated from tiering/ae_territories.csv. Edit that file, then run",
-        "// python3 tiering/update_ae_territories.py. Do not edit this block by hand.",
-        "const AE_TERRITORY = {",
-    ]
-    for ae in sorted(territories):
-        lines.append(f" {json.dumps(ae)}: {json.dumps(territories[ae])},")
-    lines += ["};", END]
-    return "\n".join(lines)
-
-
 def main() -> None:
     territories = load_territories(TERRITORIES)
-    source = HTML.read_text()
-    rows = extract_page(source)["rows"]
+    rows = json.loads(XP_MAP.read_text())["rows"]
 
     book: dict[str, set[str]] = defaultdict(set)
     for row in rows:
@@ -99,18 +72,6 @@ def main() -> None:
         raise RuntimeError(
             "AEs on the map with no row in ae_territories.csv: " + ", ".join(missing)
         )
-
-    if BEGIN in source and END in source:
-        source = re.sub(
-            re.escape(BEGIN) + r".*?" + re.escape(END),
-            lambda _: render_block(territories),
-            source,
-            count=1,
-            flags=re.S,
-        )
-        HTML.write_text(source)
-    else:
-        print("index.html has no AE_TERRITORY block (the coverage dashboard does not show it); checked the CSV only.")
 
     mapped = [ae for ae, t in territories.items() if t["states"]]
     print(

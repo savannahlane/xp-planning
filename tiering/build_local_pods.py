@@ -7,11 +7,11 @@ the accounts. Territories with no XP accounts are listed too.
 
 Sources
   tiering/local_cs_accounts.csv    the Local CS capacity model (SE book, CSC seat, CS leader)
-  index.html                       the XP map (AE or SAM, XP today, XP proposed, AE territory label)
+  tiering/xp_map.json              the XP map (AE or SAM, XP today, XP proposed, AE territory label)
 
 The CSV is extracted from the CS model's HTML file with --cs-doc. Run that once
 when a new version of the CS model arrives, then run the script without
-arguments after any change to index.html or the CSV.
+arguments after any change to xp_map.json or the CSV.
 
 How accounts line up
   - An XP-map account matches a CS roster account on name. When a name differs,
@@ -37,7 +37,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX = ROOT / "index.html"
+INDEX = ROOT / "tiering" / "xp_map.json"
 CS_CSV = ROOT / "tiering" / "local_cs_accounts.csv"
 OUT = ROOT / "local_pods.html"
 
@@ -78,12 +78,7 @@ def norm(s: str) -> str:
 
 
 def load_page() -> dict:
-    src = INDEX.read_text()
-    i = src.find("const PAGE = ")
-    if i < 0:
-        sys.exit("Could not find the PAGE literal in index.html")
-    page, _ = json.JSONDecoder().raw_decode(src, i + len("const PAGE = "))
-    return page
+    return json.loads(INDEX.read_text())
 
 
 def extract_cs_doc(doc_path: Path) -> None:
