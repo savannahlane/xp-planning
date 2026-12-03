@@ -1,0 +1,204 @@
+---
+description: Granicus brand rules for UI, documents, presentations, and generated assets
+globs: "**/*.{html,css,scss,tsx,jsx,ts,js,md,mdx}"
+alwaysApply: true
+---
+
+# Granicus Brand Guide for Cursor
+
+Use these rules when generating or reviewing Granicus-branded work.
+
+## Authority and limits
+
+- Source: `Granicus_Brand_Guidelines_2025.pdf`
+- Brand contact named in the source: Kelly Burke
+- This file converts the source guide into implementation-ready instructions
+- Do not invent logo treatments, font files, color values, voice rules, spacing measurements, or accessibility claims that are not stated here
+- When this file conflicts with an approved Granicus template or supplied branded asset, use the approved template or asset
+- The linked Voice, Tone, and Style Guide remains authoritative for copy standards not reproduced here
+
+## Brand character
+
+- Create a light, clean visual treatment with substantial white and gray space
+- Use darker palette shades for colored text to support accessibility
+- Keep layouts restrained and uncluttered
+
+## Logo rules
+
+- The Granicus logo consists of the G symbol plus the GRANICUS wordmark
+- Prefer the complete horizontal logo for standard applications
+- A vertical logo is also approved
+- Reserve the G symbol or watermark for small applications such as favicons, social icons, and swag graphics
+- Maintain an exclusion zone around the logo equal to the height of the G in the wordmark
+- Do not redraw, recolor, stretch, rotate, crop, re-typeset, or add effects to the logo
+- Use only approved logo files linked below
+
+## Color tokens
+
+### Primary palette
+
+```css
+:root {
+  --granicus-red: #D41F37;
+  --granicus-coral: #EF6A57;
+  --granicus-dark-red: #C42D3D;
+  --granicus-light-gray: #EEEEEE;
+  --granicus-near-black: #1C1C1C;
+}
+```
+
+| Token | Hex | RGB | Intended use |
+|---|---:|---:|---|
+| Granicus red | `#D41F37` | `212 31 55` | Primary brand accent |
+| Coral | `#EF6A57` | `239 106 87` | Supporting primary accent |
+| Dark red | `#C42D3D` | `196 45 61` | Darker red including colored text where appropriate |
+| Light gray | `#EEEEEE` | `238 238 238` | Light surfaces and subtle structure |
+| Near black | `#1C1C1C` | `28 28 28` | Main dark neutral |
+
+### Secondary palette
+
+```css
+:root {
+  --granicus-blue: #3879AF;
+  --granicus-dark-blue: #38668A;
+  --granicus-green: #4CA382;
+  --granicus-dark-green: #4C7960;
+  --granicus-yellow: #FDB924;
+  --granicus-dark-yellow: #E1AC41;
+}
+```
+
+| Token | Hex | RGB |
+|---|---:|---:|
+| Blue | `#3879AF` | `57 122 175` |
+| Dark blue | `#38668A` | `56 102 138` |
+| Green | `#4CA382` | `76 163 130` |
+| Dark green | `#4C7960` | `76 121 96` |
+| Yellow | `#FDB924` | `253 185 36` |
+| Dark yellow | `#E1AC41` | `225 172 65` |
+
+### Color application
+
+- Default to white and light gray backgrounds
+- Default body text to near black
+- Use brand red purposefully for emphasis rather than as a large default background
+- Use secondary colors as supporting accents
+- For colored text, prefer the darker shade in each color family
+- Verify actual foreground and background combinations with an accessibility contrast checker before release
+- Do not assume every palette color is suitable for body text on white
+
+## Typography
+
+### Preferred
+
+- Primary typeface: Sofia Pro
+- Sofia Pro is available through Adobe products
+- The source demonstrates these editorial roles
+  - Headline: Sofia Pro Semibold
+  - Supporting or emphasized copy: Sofia Pro Medium
+  - Body copy: Sofia Pro Extra Light
+
+### Fallback
+
+- Secondary typeface: Century Gothic
+- Use Century Gothic for Microsoft products and where Adobe fonts are unavailable
+- Available weights shown in the source
+  - Century Gothic Regular
+  - Century Gothic Bold
+
+### Web fallback stack
+
+Use this only when Sofia Pro or Century Gothic cannot be supplied legally or technically.
+
+```css
+font-family: "Sofia Pro", "Century Gothic", Arial, sans-serif;
+```
+
+Do not download, embed, or redistribute Sofia Pro unless the project has the required license and font files.
+
+## Starter web theme
+
+```css
+:root {
+  --brand-primary: #D41F37;
+  --brand-primary-dark: #C42D3D;
+  --brand-text: #1C1C1C;
+  --brand-surface: #FFFFFF;
+  --brand-surface-muted: #EEEEEE;
+  --brand-blue: #3879AF;
+  --brand-blue-dark: #38668A;
+  --brand-green: #4CA382;
+  --brand-green-dark: #4C7960;
+  --brand-yellow: #FDB924;
+  --brand-yellow-dark: #E1AC41;
+  --brand-font: "Sofia Pro", "Century Gothic", Arial, sans-serif;
+}
+
+body {
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font-family: var(--brand-font);
+}
+
+a {
+  color: var(--brand-primary-dark);
+}
+
+.brand-muted-surface {
+  background: var(--brand-surface-muted);
+}
+```
+
+The official guide does not define component radius, shadows, motion, spacing scales, responsive breakpoints, or interaction states. Keep project defaults modest and do not describe them as official Granicus standards.
+
+## Boilerplate
+
+> Granicus brings governments closer to the people they serve — driving meaningful change for communities around the globe with comprehensive cloud-based solutions for communications, government website design, meeting and agenda management software, records management, and digital services, Granicus empowers stronger relationships between government and residents across the U.S., U.K., Australia, New Zealand, Canada, Latin America and the Caribbean.
+
+Preserve this wording when an approved corporate boilerplate is required. Check with Marketing before editing it.
+
+## Approved assets and templates
+
+### Horizontal logo
+
+- [Horizontal logo on white](https://www.dropbox.com/scl/fi/k5fitixspn8h2cv3br7oq/Granicus_Horizontal_OnWhite.png?rlkey=s0r5fb79c30d3deg18sotwv8e&e=1&dl=0)
+- [Horizontal white logo](https://www.dropbox.com/s/70ixq97g0zpa0f7/Granicus_Horizontal_white.png?dl=0)
+- [Horizontal transparent logo](https://www.dropbox.com/scl/fi/4cihjolskgx761xkl7jpa/Granicus_Horizontal_transparent.png?rlkey=zk73zqaw1j9l8s250ljg7cvjt&e=1&dl=0)
+
+### Vertical logo
+
+- [Vertical logo on white](https://www.dropbox.com/s/z0ljko1rr5bjoch/Granicus_Vertical_OnWhite.png?dl=0)
+- [Vertical white logo](https://www.dropbox.com/s/istijldlot5gk98/Granicus_Vertical_white.png?dl=0)
+- [Vertical transparent logo](https://www.dropbox.com/s/q54unsxmeraijfb/Granicus_Vertical_On_Transparent.png?dl=0)
+
+### Symbol and wordmark
+
+- [G symbol](https://www.dropbox.com/s/6bve6a7tks317d9/Granicus_G.png?dl=0)
+- [White G symbol](https://www.dropbox.com/s/ihcz4otdgv8y38f/Granicus_G_white.png?dl=0)
+- [Granicus wordmark](https://www.dropbox.com/scl/fi/1z2wa9728uo0jjbhti9fz/Granicus_wordmark.png?rlkey=rbm3xmejzs7dggmyj6tvmcaok&e=1&st=k2lxfuux&dl=0)
+
+### Templates and extended guidance
+
+- [PowerPoint template](https://granicus.sharepoint.com/:p:/r/departments/Marketing/Shared%20Documents/Marketing%20Sharing/Brand%20Items%20-%20Style%20guide/Granicus_template_2025.pptx?d=w4555d0ff98b24bfabbece8c9e9953502&csf=1&web=1&e=y9xIxI)
+- [North America Word template](https://granicus.sharepoint.com/:w:/r/departments/Marketing/Shared%20Documents/Marketing%20Sharing/Brand%20Items%20-%20Style%20guide/granicus_word_template-US%20version.docx?d=w8c754ad811a844ddb50c317cc1fa3d0e&csf=1&web=1&e=w8ibDS)
+- [Voice, Tone, and Style Guide](https://granicus.sharepoint.com/departments/Marketing/Shared%20Documents/Forms/Tiles.aspx?id=%2Fdepartments%2FMarketing%2FShared%20Documents%2F2022%20Marcom%20Team%2FGranicus%5FStyle%5FGuide%2Epdf&parent=%2Fdepartments%2FMarketing%2FShared%20Documents%2F2022%20Marcom%20Team&p=true&ga=1)
+
+## Cursor execution checklist
+
+Before generating branded work
+
+- Identify whether the output is web, application UI, presentation, document, email, or another asset
+- Use an approved logo asset rather than recreating the logo
+- Apply the primary and secondary palettes through reusable tokens
+- Use Sofia Pro only when licensed and available
+- Otherwise use Century Gothic, then the stated web fallback stack
+
+Before finalizing
+
+- Confirm the full logo has the required G-height exclusion zone
+- Confirm the G symbol alone is used only for a small-format application
+- Confirm the design remains light with substantial white or gray space
+- Confirm colored text uses an appropriate darker shade
+- Run accessibility contrast checks for every text and background pairing
+- Confirm no unsupported brand rules were invented
+- Flag any copy requiring detailed voice and tone review against the linked style guide
