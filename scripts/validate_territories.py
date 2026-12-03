@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    BOOK_OF_SEGMENT, CSC_JOINED, VALIDATION_JSON, VALIDATION_MD, is_open_xp, load_territories, money, read_page,
+    BOOK_OF_SEGMENT, CSC_JOINED, SALESFORCE_RECONCILE, VALIDATION_JSON, VALIDATION_MD, current_csc, current_xp, is_open_xp, load_territories, money, read_page,
 )
 
 KNOWN_STATE_GAP = "ID MT WY ND SD MO AR MS AL TN GA ME".split()
@@ -40,7 +40,7 @@ SCENARIOS = ("current", "proposed")
 
 
 def xp_has(r: dict, scenario: str) -> bool:
-    return not is_open_xp(r["cur"] if scenario == "current" else r["newxp"])
+    return not is_open_xp(current_xp(r) if scenario == "current" else r["newxp"])
 
 
 def tally(rows: list[dict], has_csc) -> dict:
@@ -78,10 +78,10 @@ def main() -> int:
     def has_csc(r, scenario):
         m = match.get(r["acct"])
         if scenario is None:
-            return m if m else None
-        if not m:
-            return False
-        return bool(m["csc_today"]) if scenario == "current" else bool(m["csc_seat"])
+            return m or ({"salesforce_roster": True} if r.get("sfcsc") else None)
+        if scenario == "current":
+            return bool(current_csc(r, m))
+        return bool(m and m["csc_seat"])
 
     countable = [r for r in rows if not r.get("alloc")]
     checks: list[dict] = []
@@ -241,7 +241,7 @@ def main() -> int:
     add("coverage", "XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted)", "info", total["accounts"],
         f"both {total['current_both']}, XP only {total['current_xp_only']}, CSC only {total['current_csc_only']}, "
         f"neither {total['current_neither']}; "
-        f"{total['no_cs_record']} have no row in the CS model")
+        f"{total['no_cs_record']} have no row in the CS model and no CSC on the Salesforce roster")
 
     # 8. has_XP flag vs our own XP assignment.
     disagree = [m for m in joined["matches"] if m["xp_flag_disagrees"]]
@@ -249,6 +249,21 @@ def main() -> int:
     add("has_xp_flag", "CS model has_XP flag disagrees with our XP assignment (matched accounts)",
         "fail" if disagree else "pass", len(disagree),
         f"plus {csc_csv_only} CS model rows flagged has_XP=1 that match no XP account (see data/join_review.csv)")
+
+    # Salesforce (scripts/sync_salesforce.py). Current XP and CSC follow it where an account matched.
+    sf = json.loads(SALESFORCE_RECONCILE.read_text()) if SALESFORCE_RECONCILE.exists() else None
+    if sf:
+        sc, src = sf["counts"], sf["source"]
+        where = lambda xs, f: ", ".join(f"{k} {n}" for k, n in sorted(Counter(f(x) for x in xs).items()))
+        add("salesforce", "Current XP and CSC come from Salesforce", "info", sc["matched"],
+            f"{sc['matched']} of {sc['model_rows']} accounts matched the XP report of {src['xp_as_of']}; "
+            f"XP differs from the model's own current XP on {sc['xp_changed']}; {sc['with_salesforce_csc']} have a CSC on the roster of {src['csc_as_of']}")
+        add("salesforce_only", "US accounts with an XP in Salesforce that the model does not have", "fail" if sc["salesforce_only"] else "pass",
+            sc["salesforce_only"], where(sf["salesforce_only"], lambda x: x["market_segment"]))
+        add("salesforce_missing", "Model accounts not found in the Salesforce XP report", "info", sc["model_only"],
+            where(sf["model_only"], lambda x: x["segment"]))
+        add("salesforce_segment", "Market segment differs from Salesforce (the model's segment is kept)", "info",
+            sc["segment_differs"], where(sf["segment_differs"], lambda x: f"model {x['model']}, Salesforce {x['salesforce']}"))
 
     # Join summary.
     st = joined["stats"]

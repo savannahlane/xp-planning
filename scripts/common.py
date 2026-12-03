@@ -20,6 +20,9 @@ JOIN_REVIEW = DATA / "join_review.csv"
 JOIN_OVERRIDES = DATA / "join_overrides.csv"
 VALIDATION_JSON = DATA / "validation.json"
 VALIDATION_MD = DATA / "validation.md"
+SALESFORCE = DATA / "salesforce.json"
+SALESFORCE_RECONCILE = DATA / "salesforce_reconcile.json"
+SALESFORCE_RECONCILE_MD = DATA / "salesforce_reconcile.md"
 
 sys.path.insert(0, str(ROOT / "tiering"))
 
@@ -41,6 +44,16 @@ SAM_AE = re.compile(r"SAM", re.I)
 def read_page() -> dict:
     """The account payload (tiering/xp_map.json). Holds customer names and ARR; never served."""
     return json.loads(XP_MAP.read_text())
+
+
+def current_xp(row: dict) -> str:
+    """Today's XP: Salesforce where the account matched an export, otherwise the model's `cur`."""
+    return row.get("sfxp") or row["cur"]
+
+
+def current_csc(row: dict, match: dict | None) -> str:
+    """Today's CSC: the Salesforce CSC roster where it has one, otherwise the CS alignment doc."""
+    return row.get("sfcsc") or (match or {}).get("csc_today", "") or ""
 
 
 def is_open_xp(name: str) -> bool:

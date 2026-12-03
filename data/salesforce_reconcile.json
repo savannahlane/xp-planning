@@ -1,0 +1,834 @@
+{
+ "source": {
+  "xp_report": "Account_Team-Experience_Partners-2026-12-03-14-19-37_42c7.xlsx",
+  "xp_as_of": "2026-12-03 14:19",
+  "csc_roster": "Acct_Roster-For_Updating_Territories-2026-12-03-14-19-51_185d.xlsx",
+  "csc_as_of": "2026-12-03 14:19"
+ },
+ "counts": {
+  "model_rows": 465,
+  "salesforce_us_accounts": 484,
+  "matched": 456,
+  "matched_by": {
+   "name_state": 451,
+   "federal_name": 5
+  },
+  "xp_changed": 43,
+  "with_salesforce_csc": 73,
+  "segment_differs": 9,
+  "model_only": 9,
+  "salesforce_only": 28,
+  "salesforce_non_us": 48
+ },
+ "xp_moves": [
+  {
+   "from": "Brooke Minichino",
+   "to": "Halena Martin",
+   "accounts": 10
+  },
+  {
+   "from": "Kristen Murphy",
+   "to": "Ricardo Castro",
+   "accounts": 7
+  },
+  {
+   "from": "Brooke Minichino",
+   "to": "Andy O'Brien",
+   "accounts": 6
+  },
+  {
+   "from": "Ashley Hill",
+   "to": "Luis Aguilar",
+   "accounts": 5
+  },
+  {
+   "from": "Ashley Hill",
+   "to": "Tatiana Montero",
+   "accounts": 4
+  },
+  {
+   "from": "Jr Wycinsky",
+   "to": "Wendy Bhagat",
+   "accounts": 3
+  },
+  {
+   "from": "Jake Sager",
+   "to": "Savannah Lane",
+   "accounts": 2
+  },
+  {
+   "from": "Kristen Murphy",
+   "to": "Andrés Pérez",
+   "accounts": 2
+  },
+  {
+   "from": "Andrés Pérez",
+   "to": "Carlos Torres",
+   "accounts": 1
+  },
+  {
+   "from": "Jake Sager",
+   "to": "Kristen Murphy",
+   "accounts": 1
+  },
+  {
+   "from": "Jake Sager",
+   "to": "Ricardo Castro",
+   "accounts": 1
+  },
+  {
+   "from": "Open XP2 (PT)",
+   "to": "Paige Wendle",
+   "accounts": 1
+  }
+ ],
+ "xp_changed": [
+  {
+   "acct": "Perris, CA",
+   "state": "CA",
+   "segment": "Local SMG",
+   "model_cur": "Andrés Pérez",
+   "salesforce_xp": "Carlos Torres",
+   "model_proposed": "Marcy Castro"
+  },
+  {
+   "acct": "Galveston County Consolidated Drainage District",
+   "state": "TX",
+   "segment": "Local SMG",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Luis Aguilar",
+   "model_proposed": "Luis Aguilar"
+  },
+  {
+   "acct": "Tyler, TX",
+   "state": "TX",
+   "segment": "Local SMG",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Luis Aguilar",
+   "model_proposed": "Luis Aguilar"
+  },
+  {
+   "acct": "Fort Collins, CO",
+   "state": "CO",
+   "segment": "Local SMG",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Tatiana Montero",
+   "model_proposed": "Kerrian Dailey"
+  },
+  {
+   "acct": "Arizona Department of Environmental Quality",
+   "state": "AZ",
+   "segment": "State",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Tatiana Montero",
+   "model_proposed": "Cody Nichols"
+  },
+  {
+   "acct": "California Department of Developmental Services",
+   "state": "CA",
+   "segment": "State",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Tatiana Montero",
+   "model_proposed": "Open XP2 (PT)"
+  },
+  {
+   "acct": "Orland Park, IL",
+   "state": "IL",
+   "segment": "Local SMG",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Luis Aguilar",
+   "model_proposed": "Andrés Pérez"
+  },
+  {
+   "acct": "Kansas State Department of Education",
+   "state": "KS",
+   "segment": "State",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Luis Aguilar",
+   "model_proposed": "Alejandro Solano"
+  },
+  {
+   "acct": "Connecticut Public Utilities Regulatory Authority [PURA],",
+   "state": "CT",
+   "segment": "State",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Luis Aguilar",
+   "model_proposed": "Halena Martin"
+  },
+  {
+   "acct": "Milton, WA",
+   "state": "WA",
+   "segment": "Local SMG",
+   "model_cur": "Ashley Hill",
+   "salesforce_xp": "Tatiana Montero",
+   "model_proposed": "David Treminio"
+  },
+  {
+   "acct": "Wayne County MI",
+   "state": "MI",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Andy O'Brien",
+   "model_proposed": "Brooke Minichino"
+  },
+  {
+   "acct": "New Orleans LA",
+   "state": "LA",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Alejandro Solano"
+  },
+  {
+   "acct": "Capital Metropolitan Transportation Authority TX",
+   "state": "TX",
+   "segment": "Local SMG",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Luis Aguilar"
+  },
+  {
+   "acct": "Texas Department of Insurance",
+   "state": "TX",
+   "segment": "State",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Andy O'Brien",
+   "model_proposed": "Paige Wendle"
+  },
+  {
+   "acct": "Richland County SC",
+   "state": "SC",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Andy O'Brien",
+   "model_proposed": "Andy O'Brien"
+  },
+  {
+   "acct": "Washington County OR",
+   "state": "OR",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Paige Wendle"
+  },
+  {
+   "acct": "St. Paul MN",
+   "state": "MN",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Andy O'Brien",
+   "model_proposed": "Brooke Minichino"
+  },
+  {
+   "acct": "Ocala, FL",
+   "state": "FL",
+   "segment": "Local SMG",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Ricardo Castro"
+  },
+  {
+   "acct": "Laredo, TX",
+   "state": "TX",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Steffany Amador"
+  },
+  {
+   "acct": "Ramsey County MN",
+   "state": "MN",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Andy O'Brien",
+   "model_proposed": "Brooke Minichino"
+  },
+  {
+   "acct": "Florida Department of Law Enforcement",
+   "state": "FL",
+   "segment": "State",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Carolina Cambronero"
+  },
+  {
+   "acct": "Palm Beach County FL Sheriff’s Office",
+   "state": "FL",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Andy O'Brien",
+   "model_proposed": "Carolina Cambronero"
+  },
+  {
+   "acct": "Gresham, OR",
+   "state": "OR",
+   "segment": "Local SMG",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "David Treminio"
+  },
+  {
+   "acct": "Alabama Department of Education",
+   "state": "AL",
+   "segment": "State",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Taylor Roman"
+  },
+  {
+   "acct": "Metropolitan Public Transportation Authority (MPTA)",
+   "state": "NC",
+   "segment": "Local SMG",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Ricardo Castro"
+  },
+  {
+   "acct": "Montgomery, AL",
+   "state": "AL",
+   "segment": "Local ENT",
+   "model_cur": "Brooke Minichino",
+   "salesforce_xp": "Halena Martin",
+   "model_proposed": "Taylor Roman"
+  },
+  {
+   "acct": "California Department of State Hospitals",
+   "state": "CA",
+   "segment": "State",
+   "model_cur": "Jake Sager",
+   "salesforce_xp": "Savannah Lane",
+   "model_proposed": "Open XP2 (PT)"
+  },
+  {
+   "acct": "South Sioux City, NE",
+   "state": "NE",
+   "segment": "Local SMG",
+   "model_cur": "Jake Sager",
+   "salesforce_xp": "Kristen Murphy",
+   "model_proposed": "Kerrian Dailey"
+  },
+  {
+   "acct": "New York Office of the Inspector General",
+   "state": "NY",
+   "segment": "State",
+   "model_cur": "Jake Sager",
+   "salesforce_xp": "Savannah Lane",
+   "model_proposed": "Taylor Roman"
+  },
+  {
+   "acct": "West Chicago, IL",
+   "state": "IL",
+   "segment": "Local SMG",
+   "model_cur": "Jake Sager",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Andrés Pérez"
+  },
+  {
+   "acct": "Sunrise, FL",
+   "state": "FL",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Natalia Sanchez"
+  },
+  {
+   "acct": "Burbank CA",
+   "state": "CA",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Andrés Pérez",
+   "model_proposed": "Marcy Castro"
+  },
+  {
+   "acct": "Catoosa County GA",
+   "state": "GA",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Ricardo Castro"
+  },
+  {
+   "acct": "Johns Creek, GA",
+   "state": "GA",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Ricardo Castro"
+  },
+  {
+   "acct": "Fauquier County, VA",
+   "state": "VA",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Eduardo Ruiz"
+  },
+  {
+   "acct": "Venice, FL",
+   "state": "FL",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Andrés Pérez",
+   "model_proposed": "Ricardo Castro"
+  },
+  {
+   "acct": "Delray Beach, FL",
+   "state": "FL",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Natalia Sanchez"
+  },
+  {
+   "acct": "Polk State College",
+   "state": "FL",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Ricardo Castro"
+  },
+  {
+   "acct": "Palmetto Bay, FL",
+   "state": "FL",
+   "segment": "Local SMG",
+   "model_cur": "Kristen Murphy",
+   "salesforce_xp": "Ricardo Castro",
+   "model_proposed": "Natalia Sanchez"
+  },
+  {
+   "acct": "Department of Veterans Affairs (VA)",
+   "state": "DC",
+   "segment": "Federal",
+   "model_cur": "Jr Wycinsky",
+   "salesforce_xp": "Wendy Bhagat",
+   "model_proposed": "Jr Wycinsky"
+  },
+  {
+   "acct": "Department of Homeland Security (DHS)",
+   "state": "DC",
+   "segment": "Federal",
+   "model_cur": "Jr Wycinsky",
+   "salesforce_xp": "Wendy Bhagat",
+   "model_proposed": "Jr Wycinsky"
+  },
+  {
+   "acct": "Office of the Assistant Secretary for Health (HHS OASH)",
+   "state": "DC",
+   "segment": "Federal",
+   "model_cur": "Jr Wycinsky",
+   "salesforce_xp": "Wendy Bhagat",
+   "model_proposed": "Jr Wycinsky"
+  },
+  {
+   "acct": "California Franchise Tax Board",
+   "state": "CA",
+   "segment": "State",
+   "model_cur": "Open XP2 (PT)",
+   "salesforce_xp": "Paige Wendle",
+   "model_proposed": "Open XP2 (PT)"
+  }
+ ],
+ "segment_differs": [
+  {
+   "acct": "Hillsborough County FL, Environmental Protection Commission",
+   "state": "FL",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "Housing Authority of the City of Pittsburgh",
+   "state": "PA",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "North Central Texas Council of Governments",
+   "state": "TX",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "Sarasota County/Clerk of the Circuit Court - FL",
+   "state": "FL",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "North Collier Fire Control and Rescue District",
+   "state": "FL",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "Metropolitan Water District of Southern California",
+   "state": "CA",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "Houston Independent School District",
+   "state": "TX",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "North Jersey Transportation Planning Authority",
+   "state": "NJ",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  },
+  {
+   "acct": "Tri-County Metropolitan Transportation District of Oregon (TriMet)",
+   "state": "OR",
+   "model": "Local SMG",
+   "salesforce": "Local ENT"
+  }
+ ],
+ "model_only": [
+  {
+   "acct": "UTIMCO",
+   "state": "TX",
+   "segment": "Local SMG",
+   "cur": "Ashley Hill",
+   "alloc": false
+  },
+  {
+   "acct": "Virginia Beach, VA",
+   "state": "VA",
+   "segment": "Local ENT",
+   "cur": "Carolina Cambronero",
+   "alloc": false
+  },
+  {
+   "acct": "Kentucky Tourism, Arts and Heritage Cabinet",
+   "state": "KY",
+   "segment": "Private Sector",
+   "cur": "Carolina Prieto",
+   "alloc": true
+  },
+  {
+   "acct": "Missouri Department of Social Services",
+   "state": "MO",
+   "segment": "State",
+   "cur": "Marcy Castro",
+   "alloc": false
+  },
+  {
+   "acct": "Maryland Coordination Analysis Center",
+   "state": "MD",
+   "segment": "State",
+   "cur": "Taylor Roman",
+   "alloc": false
+  },
+  {
+   "acct": "Wyoming Department of Environmental Quality",
+   "state": "WY",
+   "segment": "State",
+   "cur": "Carolina Prieto",
+   "alloc": false
+  },
+  {
+   "acct": "California Department of Social Services",
+   "state": "CA",
+   "segment": "State",
+   "cur": "Open XP2 (PT)",
+   "alloc": false
+  },
+  {
+   "acct": "California Department of Transportation (Caltrans)",
+   "state": "CA",
+   "segment": "State",
+   "cur": "Open XP2 (PT)",
+   "alloc": false
+  },
+  {
+   "acct": "California Department of Water Resources",
+   "state": "CA",
+   "segment": "State",
+   "cur": "Open XP2 (PT)",
+   "alloc": false
+  }
+ ],
+ "salesforce_only": [
+  {
+   "id": "001Vq00000bmeirIAA",
+   "acct": "Philadelphia Capital Program",
+   "state": "PA",
+   "market_segment": "Local ENT",
+   "customer_segment": "Strategic",
+   "xp": "Andrew OBrien",
+   "csc": "Gar Haywood",
+   "arr": 126590.0
+  },
+  {
+   "id": "0014600000o7V7dAAE",
+   "acct": "Credit River, MN",
+   "state": "MN",
+   "market_segment": "Local SMG",
+   "customer_segment": "Select",
+   "xp": "Ashley Hill",
+   "csc": "Fernando Carrillo",
+   "arr": 47048.2
+  },
+  {
+   "id": "0014600000o7neSAAQ",
+   "acct": "Virginia Department of General Services",
+   "state": "VA",
+   "market_segment": "State",
+   "customer_segment": "Preferred",
+   "xp": "Brooke Minichino",
+   "csc": "",
+   "arr": 0.0
+  },
+  {
+   "id": "0014600000o7KLhAAM",
+   "acct": "Virginia Beach Planning, VA",
+   "state": "VA",
+   "market_segment": "Local ENT",
+   "customer_segment": "Strategic",
+   "xp": "Carolina Cambronero",
+   "csc": "",
+   "arr": 502421.63
+  },
+  {
+   "id": "0014600000o7jI0AAI",
+   "acct": "North Dakota Department of Transportation",
+   "state": "ND",
+   "market_segment": "State",
+   "customer_segment": "Allocated",
+   "xp": "Carolina Prieto",
+   "csc": "",
+   "arr": 0.0
+  },
+  {
+   "id": "0014A00002ZmN8pQAF",
+   "acct": "North Dakota Highway Patrol",
+   "state": "ND",
+   "market_segment": "State",
+   "customer_segment": "Allocated",
+   "xp": "Carolina Prieto",
+   "csc": "",
+   "arr": 0.0
+  },
+  {
+   "id": "0014600000o7jpnAAA",
+   "acct": "North Dakota Game & Fish Department",
+   "state": "ND",
+   "market_segment": "State",
+   "customer_segment": "Allocated",
+   "xp": "Carolina Prieto",
+   "csc": "",
+   "arr": 0.0
+  },
+  {
+   "id": "0014600000o7oBkAAI",
+   "acct": "North Dakota Public Employees Retirement System",
+   "state": "ND",
+   "market_segment": "State",
+   "customer_segment": "Allocated",
+   "xp": "Carolina Prieto",
+   "csc": "",
+   "arr": 0.0
+  },
+  {
+   "id": "0014600000o7K6WAAU",
+   "acct": "Glenwood Springs, CO",
+   "state": "CO",
+   "market_segment": "Local SMG",
+   "customer_segment": "Preferred",
+   "xp": "Cody Nichols",
+   "csc": "",
+   "arr": 67967.88
+  },
+  {
+   "id": "0014600000o7IBeAAM",
+   "acct": "Deltona, FL",
+   "state": "FL",
+   "market_segment": "Local SMG",
+   "customer_segment": "Preferred",
+   "xp": "Eduardo Ruiz",
+   "csc": "Natalia Rodriguez",
+   "arr": 89425.51
+  },
+  {
+   "id": "0014600000o7iYYAAY",
+   "acct": "Brevard County FL",
+   "state": "FL",
+   "market_segment": "Local ENT",
+   "customer_segment": "Strategic",
+   "xp": "Halena Martin",
+   "csc": "Megan Boven",
+   "arr": 179141.94
+  },
+  {
+   "id": "0014600000o7GEMAA2",
+   "acct": "Arkansas Department of Transportation",
+   "state": "AR",
+   "market_segment": "State",
+   "customer_segment": "Preferred",
+   "xp": "Halena Martin",
+   "csc": "Carly Weigel",
+   "arr": 85341.56
+  },
+  {
+   "id": "0014600000o7rbdAAA",
+   "acct": "Santa Clara Valley Transportation Authority (VTA)",
+   "state": "CA",
+   "market_segment": "Local ENT",
+   "customer_segment": "Strategic",
+   "xp": "Kristen Murphy",
+   "csc": "Zury Molina",
+   "arr": 170742.56
+  },
+  {
+   "id": "0014600000o7KS5AAM",
+   "acct": "North Port, FL",
+   "state": "FL",
+   "market_segment": "Local SMG",
+   "customer_segment": "Preferred",
+   "xp": "Kristen Murphy",
+   "csc": "Natalia Rodriguez",
+   "arr": 164335.33
+  },
+  {
+   "id": "0014600000o7LZ6AAM",
+   "acct": "Henrico County VA",
+   "state": "VA",
+   "market_segment": "Local ENT",
+   "customer_segment": "Preferred",
+   "xp": "Kristen Murphy",
+   "csc": "Kayla Azofeifa",
+   "arr": 90006.83
+  },
+  {
+   "id": "0014600000o7K51AAE",
+   "acct": "San Marcos, CA",
+   "state": "CA",
+   "market_segment": "Local SMG",
+   "customer_segment": "Preferred",
+   "xp": "Kristen Murphy",
+   "csc": "Alejandro Jimenez",
+   "arr": 86342.54
+  },
+  {
+   "id": "0014600000o7OxBAAU",
+   "acct": "Rock Hill, SC",
+   "state": "SC",
+   "market_segment": "Local SMG",
+   "customer_segment": "Preferred",
+   "xp": "Kristen Murphy",
+   "csc": "Luisana Durán",
+   "arr": 83855.63
+  },
+  {
+   "id": "0014600000o7L4pAAE",
+   "acct": "Jefferson County WA",
+   "state": "WA",
+   "market_segment": "Local SMG",
+   "customer_segment": "Select Plus",
+   "xp": "Kristen Murphy",
+   "csc": "Cameron Pfeiffer",
+   "arr": 35831.93
+  },
+  {
+   "id": "0014600000o7SgVAAU",
+   "acct": "Conroe Independent School District",
+   "state": "TX",
+   "market_segment": "Local SMG",
+   "customer_segment": "Select",
+   "xp": "Kristen Murphy",
+   "csc": "Pablo Pena",
+   "arr": 26184.38
+  },
+  {
+   "id": "0014600000o7K8WAAU",
+   "acct": "Bexar County TX",
+   "state": "TX",
+   "market_segment": "Local ENT",
+   "customer_segment": "Strategic",
+   "xp": "Luis Aguilar",
+   "csc": "Jose Moya",
+   "arr": 290350.43
+  },
+  {
+   "id": "0014600000o7qrnAAA",
+   "acct": "DuPage County IL",
+   "state": "IL",
+   "market_segment": "Local ENT",
+   "customer_segment": "Preferred",
+   "xp": "Luis Aguilar",
+   "csc": "Matt Pesek",
+   "arr": 98054.15
+  },
+  {
+   "id": "0014600000o7PSeAAM",
+   "acct": "Park Ridge, IL",
+   "state": "IL",
+   "market_segment": "Local SMG",
+   "customer_segment": "Select",
+   "xp": "Luis Aguilar",
+   "csc": "Tawny Evans",
+   "arr": 29234.04
+  },
+  {
+   "id": "0014600000o7jq2AAA",
+   "acct": "Center for Medicare & Medicaid Services (CMS)",
+   "state": "VA",
+   "market_segment": "Federal",
+   "customer_segment": "Strategic",
+   "xp": "Mike Lin",
+   "csc": "Abi Falgout",
+   "arr": 15976081.65
+  },
+  {
+   "id": "0014600000o7rbgAAA",
+   "acct": "Boulder County CO",
+   "state": "CO",
+   "market_segment": "Local ENT",
+   "customer_segment": "Preferred",
+   "xp": "Ogi Micic",
+   "csc": "Jose Munoz",
+   "arr": 141378.41
+  },
+  {
+   "id": "0014600000o7quRAAQ",
+   "acct": "Sacramento, CA",
+   "state": "CA",
+   "market_segment": "Local ENT",
+   "customer_segment": "Preferred",
+   "xp": "Ogi Micic",
+   "csc": "Alejandro Jimenez",
+   "arr": 116718.38
+  },
+  {
+   "id": "0014600000o7HXhAAM",
+   "acct": "Surfside, FL",
+   "state": "FL",
+   "market_segment": "Local SMG",
+   "customer_segment": "Select",
+   "xp": "Ricardo Castro",
+   "csc": "Jerson Fallas",
+   "arr": 43579.93
+  },
+  {
+   "id": "0014600000o7LXEAA2",
+   "acct": "San Luis Obispo County CA",
+   "state": "CA",
+   "market_segment": "Local ENT",
+   "customer_segment": "Select",
+   "xp": "Tatiana Montero",
+   "csc": "Rafael Sequeira",
+   "arr": 115334.56
+  },
+  {
+   "id": "0014600000o7iIzAAI",
+   "acct": "Financial Crimes Enforcement Network (FinCEN)",
+   "state": "VA",
+   "market_segment": "Federal",
+   "customer_segment": "Allocated",
+   "xp": "Wendy Bhagat",
+   "csc": "Andree Beals",
+   "arr": 2133671.87
+  }
+ ]
+}

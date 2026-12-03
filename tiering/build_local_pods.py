@@ -185,7 +185,7 @@ def build() -> dict:
             "k": "se:" + (c["se"] or "none"), "se": c["se"], "seg": c["segment"],
             "a": c["account"], "st": c["state"], "arr": round(c["arr"]),
             "csc": c["csc"], "ld": c["leader"], "bk": c["book"], "ck": "named", "sam": c["sam"] == "1",
-            "xp": r["cur"] if r else "", "xn": r["newxp"] if r else "",
+            "xp": (r.get("sfxp") or r["cur"]) if r else "", "xn": r["newxp"] if r else "",
             "lab": territory_label(r["person"], r["terr"]) if r else "",
             "alias": c.get("_alias", ""),
         })
@@ -202,7 +202,7 @@ def build() -> dict:
             "k": ("se:" + se) if se else ("grp:" + lab), "se": se, "seg": seg,
             "a": r["acct"], "st": r["state"], "arr": round(r["arr"]),
             "csc": csc, "ld": ld, "bk": bk, "ck": ck, "sam": False,
-            "xp": r["cur"], "xn": r["newxp"], "lab": lab, "alias": "",
+            "xp": r.get("sfxp") or r["cur"], "xn": r["newxp"], "lab": lab, "alias": "",
         })
 
     terrs: dict[str, dict] = {}
