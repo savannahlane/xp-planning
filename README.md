@@ -1,25 +1,42 @@
 # XP ↔ AE alignment map
 
-`index.html` is the map. Nothing in it should be edited by hand. Every change goes into a CSV or a
-named constant in `tiering/update_whole_team_map.py`, and then a script rewrites the page.
+`index.html` is the XP and CSC coverage dashboard: a static page with no framework, no build step and
+no network requests. Its layout is hand-written (`index.html`, `assets/dashboard.css`, `assets/dashboard.js`).
+Its **data** is generated: the blocks between `/*DATA-BEGIN*/` and `/*DATA-END*/` are rewritten by the scripts
+below, so change the source files, never those blocks.
 
 ```
-index.html                      the page (generated; do not hand-edit)
-local_pods.html                 every SE book with its XPs and CSCs (generated)
+index.html                      the dashboard (hand-written shell + generated data blocks)
+assets/                         dashboard.css, dashboard.js, the Granicus logo (approved file only)
+data/
+  territories.json              ← THE territory model (State, Local ENT, Federal). Edit this to change a territory.
+  ca_regions.csv                ← NorCal or SoCal for each California Local ENT account (blank = unassigned)
+  territories_local_mm.json     generated: Local MM territories (SMG, SD, Edu)
+  csc_coverage.json             generated: CSC seats and accounts extracted from the CS doc
+  csc_xp_joined.json            generated: XP accounts joined to CSC accounts (exact or normalized name only)
+  join_review.csv               generated: every near-miss and unmatched row, both sides
+  validation.json, validation.md  generated: the Checks panel
+  us_states.json                US outlines and borders (offline map)
+reference/local_cs_se_alignment.html  the CS doc the CSC data is extracted from (source file, not edited)
+scripts/                        build_all.py, extract_csc.py, join_csc_xp.py, validate_territories.py,
+                                embed_data.py, check_contrast.py, common.py
+tests/test_data.py              invariants on the generated data
+local_pods.html                 every SE book with its XPs and CSCs (generated, separate page)
 XP_AE_Rebalance_Model.xlsx      the book the growth tiers are built from
 research/*.md                   market research the territory scores read
-tiering/
-  local_cs_accounts.csv         ← SE, CSC seat and CS leader per account, from the Local CS model
-  build_local_pods.py           ← joins that CSV to the XP map and writes local_pods.html
-  account_overrides.csv         ← one account, one change
-  fy2027_pipeline.csv           ← committed pipeline (new logos + expansion ARR)
-  ae_territories.csv            ← which states each AE covers
-  state_overlay.csv             ← hand-judged state inputs to the growth score
-  update_whole_team_map.py      ← group-level rules (AE groups, Local SMG, pods, caps)
-  territory_hypothesis.py       ← draws the 2027 territories, packs the XP seats, names the CSC manager
-  build_tiering.py              ← growth-tier model and weights
-  update_ae_territories.py, inject_html.py, update_workbook.py
+tiering/                        the XP-to-account pipeline (unchanged in purpose; see below)
+  account_overrides.csv, fy2027_pipeline.csv, ae_territories.csv, state_overlay.csv
+  update_whole_team_map.py      ← group-level rules (AE groups, Local SMG, pods, caps); rewrites PAGE in index.html
+  territory_hypothesis.py       ← reads data/territories.json and stamps book, mterr, mstat on each account
+  build_tiering.py, update_ae_territories.py, update_workbook.py, build_local_pods.py
 ```
+
+**Run it:** `python3 scripts/build_all.py`, then from the repo root `python3 -m http.server 8765` and open
+`http://127.0.0.1:8765/`. Run `python3 -m unittest discover -s tests` and `python3 scripts/check_contrast.py`
+after changes. Filter state lives in the address bar (`?book=ent&role=xp&scn=prop`), so a view can be shared.
+
+**Deploy.** There is no Railway (or other) deploy config in this repo. The site is static, so any static host
+that serves the repository root works. Nothing here needs a server process.
 
 ---
 
@@ -38,14 +55,16 @@ tiering/
 | Say someone **holds no book** (manager, departed) | `NO_BOOK` | `update_whole_team_map.py` |
 | Change **book-size caps** | `ENTERPRISE_TARGET`, `ENTERPRISE_MAX`, `LOCAL_SMG_MAX` | `update_whole_team_map.py` |
 | Change the **pod-aligned** view (seats, who sits in them) | `POD_ASSIGNED`, `REGION_SHAPE`, `pod_seat()` | `update_whole_team_map.py` |
-| Change a **State or Local ENT territory** | `STATE_TERRITORIES`, `SAM_TERRITORY`, or `LOCAL_ENT_TERRITORIES` in `territory_hypothesis.py` | `update_whole_team_map.py` |
-| Change the seat counts, or the SD and Edu rules | `SEATS`, `SMG_GROUPS`, `EDU`, `SD` in `territory_hypothesis.py` | `update_whole_team_map.py` |
-| Load a new version of the **Local CS capacity model** (the CSC manager on each territory) | Replace `local_cs_accounts.csv` with the columns it has now | `update_whole_team_map.py` |
-| Change an **AE's territory** | `ae_territories.csv` | `update_ae_territories.py` |
+| Change a **State, Local ENT or Federal territory** (states, name, notes) | `data/territories.json` | `scripts/build_all.py` |
+| Place a **California** Local ENT account in NorCal or SoCal | `data/ca_regions.csv` (`region` = `NorCal` or `SoCal`) | `scripts/build_all.py` |
+| Change the Local MM groups, or the SD and Edu rules | `SMG_GROUPS`, `EDU`, `SD` in `territory_hypothesis.py` | `scripts/build_all.py` |
+| Load a new version of the **CS alignment doc** (CSC seats, managers, coverage) | Replace the file in `reference/` | `scripts/build_all.py` |
+| Force a **CSC join** the exact-name rule missed | `data/join_overrides.csv` with columns `xp_account,csc_account` (see `data/join_review.csv` for candidates) | `scripts/build_all.py --from join` |
+| Change an **AE's territory** (not shown on the dashboard; the script only checks that every AE has a row) | `ae_territories.csv` | `update_ae_territories.py` |
 | Load a new version of the **Local CS capacity model** (CSC and SE per account) | Nothing by hand. Pass the model's HTML file | `build_local_pods.py --cs-doc <file>` |
 | Refresh **local_pods.html** after the XP map changes | Nothing | `build_local_pods.py` |
-| Change a **state's** purchasing access, IT signal, etc. | `state_overlay.csv` | `build_tiering.py` → `inject_html.py` |
-| Change **growth-tier weights** | `W_STATE_SIDE`, `W_LOCAL_SIDE`, bands, blend in `build_tiering.py` | `build_tiering.py` → `inject_html.py` |
+| Change a **state's** purchasing access, IT signal, etc. | `state_overlay.csv` | `build_tiering.py` |
+| Change **growth-tier weights** | `W_STATE_SIDE`, `W_LOCAL_SIDE`, bands, blend in `build_tiering.py` | `build_tiering.py` |
 
 All scripts run from the project root, e.g. `python3 tiering/update_whole_team_map.py`.
 
@@ -133,20 +152,21 @@ Holds in `pod_seat()` keep the same person across proposed and pod for Kent Hart
 (Cook County and the Ohio group), Allegheny County → Halena (Philadelphia stays on the Ohio seat),
 and Washington state agencies → Paige (with DC).
 
-**Territory hypothesis.** The 2027 view uses the team's hypothesis. State AE territories are the state pods from the session
-table (`STATE_TERRITORIES`), each owning the AE accounts in its states. A named AE's pod claims its states first, so OH goes to the
-OH, IN, PA pod. A state no row lists goes to the nearest row. The State SAM territory is Ben's accounts (`SAM_TERRITORY`). The other
-State SAM lists are not in the hypothesis, so their accounts are grouped by state. Local ENT regions (`LOCAL_ENT_TERRITORIES`) follow
-the same states, with California split into northern and southern by county or city name (`SOUTH_CA`). Midmarket splits by account
-name first: school districts, colleges and universities are Edu, special districts (water, transit, fire, housing, port and similar)
-are SD, and the rest is core. That reading of SD and Edu is an assumption, and the SMG groups are balanced k-means on geography.
-Empty territories are not built: the VA, MD, WV, NC, SC row has no AE accounts, so the State AE count is 11. `assign_model_territories()` calls `territory_hypothesis.py`, which stamps `mterr` on every account
-and publishes `modelOrder`, `modelLabel`, `modelSeg`, and `hypoSeats` (12 enterprise and 12 midmarket XP seats). It does not change
-`cur`, `newxp`, or `podxp`. Federal is left out.
+**Territory model.** `data/territories.json` is the single source of truth for State, Local ENT and Federal territories, and
+the page and the Python pipeline both read it. A territory has an id, name, book (`state`, `local_ent`, `local_mm`, `federal`),
+type (`geographic` or `named_accounts`), states, and notes. `territory_hypothesis.place()` puts each account in a territory:
+a `named_accounts` territory with a `selector` (Ben's SAM overlay) takes its accounts out of the geographic territories of the same
+book first. Otherwise the account goes to the one geographic territory in its book that lists its state. No match is `none`;
+two matches is `ambiguous` and the account is **not** assigned (it shows in the Checks panel and as its own card). A territory that
+lists a California `substate` needs `data/ca_regions.csv`; a blank region is `substate_unassigned`. Nothing guesses. Local MM keeps
+the earlier algorithm (SD and Edu by name, the rest balanced k-means on geography); its records go to `data/territories_local_mm.json`.
+DC is Federal. `update_whole_team_map.py` calls `territory_hypothesis.assign()` and stamps `book`, `mterr`, `mstat` and `mcand`
+on every row; it does not change `cur`, `newxp` or `podxp`.
 
-Each account also carries `csl`, the CS leader of the account on the Local CS roster: the same name, or failing that the same
-state and the same ARR to the dollar. A Local account under $50K ARR that is not on the roster takes the open Select seat's leader.
-State has no CS data yet, so its territories show none. The Table view lists the CSC manager for each territory.
+**CSC coverage.** `scripts/extract_csc.py` reads the CS doc's `const D` and records each seat's CSC, manager and branch.
+`scripts/join_csc_xp.py` joins accounts on same state and same normalized name, one to one. XP data stays authoritative for ARR
+and segment. Close calls are never accepted; they go to `data/join_review.csv`. An account with no CS row counts as having no
+CSC, and the page says how many there are. Current uses today's CSC; Proposed uses the CS model's seat.
 
 **Sales pods page.** `local_pods.html` lists every SE book in the Local CS capacity model as a pod, with its XP or XPs
 (today and proposed, from the XP map) and its CSC or CSCs. A book with no XP accounts says so. The books are today's sales
@@ -155,7 +175,7 @@ SMG 33) have no shape yet, so nothing maps to them. An XP-map account joins a bo
 the dollar. An account not on the CS roster joins the book of its AE when the AE's last name is an SE book (`SE_ALIASES`
 covers two spellings). Otherwise it sits in a book named for its AE group. An account under $50K ARR that is not on the roster
 shows the open Select seat for its segment; at $50K or more it shows "Not on the CS roster" and the script lists each one.
-Run it after any change to `index.html` or the CSV. To add State, add the same CS columns for State to the CSV.
+Run it after any change to the XP map or the CSV. To add State, add the same CS columns for State to the CSV.
 
 ---
 
@@ -163,10 +183,9 @@ Run it after any change to `index.html` or the CSV. To add State, add the same C
 
 ```
 python3 tiering/build_tiering.py          # only if the workbook, overlay or weights changed
-python3 tiering/inject_html.py            # only after build_tiering
 python3 tiering/update_workbook.py        # only if you want the xlsx refreshed too
-python3 tiering/update_whole_team_map.py  # assignments, pipeline, pods
-python3 tiering/update_ae_territories.py  # last: it checks AEs against the final book
+python3 scripts/build_all.py              # assignments, CSC extract and join, validation, page data, local_pods.html
+python3 tiering/update_ae_territories.py  # optional: checks every AE on the map has a row in ae_territories.csv
 ```
 
 Read the console output. It lists every moved account, ignored overrides, book sizes against the
@@ -180,7 +199,7 @@ caps, and Local SMG loads per XP.
   next time. Deleting an override row does **not** put the account back. To reverse a move, change
   the row to name the XP you want now.
 - **`remove = yes` is permanent** for the same reason. The account is gone from the page. To bring it
-  back, restore `index.html` from version control and re-run.
+  back, restore the PAGE block of `index.html` from version control and re-run.
 - **Pipeline rows are sticky too.** Removing one from `fy2027_pipeline.csv` leaves the logo or the
   `fy27` ARR on the page.
 - **Keep a copy of `index.html` before running.** A failed run writes nothing, but a successful run
