@@ -128,6 +128,15 @@ class Validation(unittest.TestCase):
                 self.assertEqual(r["book"], "federal", r["acct"])
 
 
+class AssetVersions(unittest.TestCase):
+    def test_asset_links_carry_the_current_content_hash(self):
+        import hashlib
+        html = (ROOT / "index.html").read_text()
+        for name in ("assets/dashboard.css", "assets/dashboard.js"):
+            digest = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+            self.assertIn(f'{name}?v={digest}"', html, f"run scripts/embed_data.py after editing {name}")
+
+
 class TerritoryPlan(unittest.TestCase):
     """data/territories.json plans 14 State AEs + 5 SAMs, 13 Local ENT, 24 SMG core + 7 SD + 2 Edu."""
 

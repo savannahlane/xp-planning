@@ -104,12 +104,12 @@
 | FL | local_mm | 23 | $2.31M | 5 | 18 | 0 | 0 | $0K | 7 |
 | NC, SC, KY, WV, VA, TN | local_mm | 5 | $438K | 0 | 5 | 0 | 0 | $0K | 2 |
 | Northeast | local_mm | 6 | $595K | 1 | 5 | 0 | 0 | $0K | 4 |
-| SD CA, HI | local_mm | 9 | $468K | 2 | 7 | 0 | 0 | $0K | 6 |
-| SD West | local_mm | 1 | $181K | 0 | 1 | 0 | 0 | $0K | 0 |
-| SD South Central | local_mm | 3 | $577K | 0 | 3 | 0 | 0 | $0K | 3 |
-| SD Midwest | local_mm | 4 | $347K | 0 | 4 | 0 | 0 | $0K | 1 |
-| SD Southeast | local_mm | 4 | $500K | 0 | 4 | 0 | 0 | $0K | 3 |
-| SD Northeast | local_mm | 4 | $213K | 0 | 4 | 0 | 0 | $0K | 4 |
+| CA, HI | local_mm | 9 | $468K | 2 | 7 | 0 | 0 | $0K | 6 |
+| West | local_mm | 1 | $181K | 0 | 1 | 0 | 0 | $0K | 0 |
+| South Central | local_mm | 3 | $577K | 0 | 3 | 0 | 0 | $0K | 3 |
+| Midwest | local_mm | 4 | $347K | 0 | 4 | 0 | 0 | $0K | 1 |
+| Southeast | local_mm | 4 | $500K | 0 | 4 | 0 | 0 | $0K | 3 |
+| Northeast | local_mm | 4 | $213K | 0 | 4 | 0 | 0 | $0K | 4 |
 | Edu West | local_mm | 6 | $366K | 0 | 6 | 0 | 0 | $0K | 3 |
 | Edu East | local_mm | 2 | $120K | 1 | 1 | 0 | 0 | $0K | 1 |
 | **All countable** | | 383 | $73.74M | 28 | 348 | 0 | 0 | $0K | 227 |
