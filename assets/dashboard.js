@@ -92,6 +92,7 @@ function normalize() {
   if (S.book !== "ent") S.sub = "all";
   SB = scopeBooks();
   if (S.mb && !mapLayers().includes(S.mb)) S.mb = "";
+  if (!mapBook()) S.st = "";
   if (S.terr && !TBY[S.terr] && !S.terr.startsWith("b:")) S.terr = "";
 }
 function set(patch, scroll) {
@@ -255,12 +256,14 @@ const UNC_BINS = [
   {max: 75, f: "#E0616F", t: "#1C1C1C", label: "51 to 75%"},
   {max: 100, f: "#C42D3D", t: "#FFFFFF", label: "76 to 100%"},
 ];
+/* Federal is DC alone, so it has no map layer. */
 function mapLayers() {
-  return SB.flatMap(b => b === "local_mm" ? ["local_mm", "mm_sd", "mm_edu"] : [b]);
+  return SB.flatMap(b => b === "local_mm" ? ["local_mm", "mm_sd", "mm_edu"] : b === "federal" ? [] : [b]);
 }
 function mapBook() {
-  if (S.mb && mapLayers().includes(S.mb)) return S.mb;
-  return SB.includes("state") ? "state" : SB[0];
+  const layers = mapLayers();
+  if (S.mb && layers.includes(S.mb)) return S.mb;
+  return layers[0] || "";
 }
 function terrColors(defs) {
   const palette = defs.length && defs[0].book === "local_mm" ? MM_FILLS : ENT_FILLS;
@@ -278,6 +281,9 @@ function terrColors(defs) {
 function renderMap() {
   const mb = mapBook();
   const layers = mapLayers();
+  $("#map").hidden = !mb;
+  const tab = document.querySelector('.tabs a[href="#map"]'); if (tab) tab.hidden = !mb;
+  if (!mb) { MAPINFO = null; return; }
   const book = layerBook(mb), grp = LAYER_GROUP[mb] || "";
   $("#mapbook").innerHTML = layers.length > 1 ?
     `<span class="flabel" id="l-mb">Map shows</span><div class="seg" role="group" aria-labelledby="l-mb">` +
@@ -485,7 +491,7 @@ function renderCards() {
     else add(keyOf(r), {bucket: true, book: r.book, mstat: r.mstat}, r);
   }
   let list = [...groups.values()];
-  if (S.st) {
+  if (S.st && mapBook()) {
     const ml = mapBook(), mbk = layerBook(ml), grp = LAYER_GROUP[ml] || "";
     const keys = new Set(rows.filter(r => r.state === S.st && r.book === mbk && (!grp || (groupOf(r) || "SMG Core") === grp)).map(keyOf));
     for (const t of TERRITORIES) if (t.book === mbk && (t.group || "") === grp && (t.states.includes(S.st) || (t.substates || []).some(x => x.state === S.st))) keys.add(t.id);
