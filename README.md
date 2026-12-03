@@ -35,8 +35,10 @@ tiering/                        the XP-to-account pipeline (unchanged in purpose
 `http://127.0.0.1:8765/`. Run `python3 -m unittest discover -s tests` and `python3 scripts/check_contrast.py`
 after changes. Filter state lives in the address bar (`?book=ent&role=xp&scn=prop`), so a view can be shared.
 
-**Deploy.** There is no Railway (or other) deploy config in this repo. The site is static, so any static host
-that serves the repository root works. Nothing here needs a server process.
+**Deploy (Railway).** The `Dockerfile` at the root is what Railway builds. It copies only `index.html` and
+`assets/` into the image and serves them on `$PORT`. Do not change it to copy the whole repo: `data/`, `tiering/`,
+`reference/` and the workbook hold customer names and ARR, and the image must not contain them. The page makes no
+other requests, so nothing else needs to be served. A Railway public domain is open to anyone with the URL.
 
 ---
 
