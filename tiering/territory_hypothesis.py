@@ -1,38 +1,38 @@
-"""The 2027 territory hypothesis: today's accounts regrouped into the planned counts.
+"""The 2027 territory hypothesis: today's accounts grouped into the territories the team proposed.
 
-The 2027 plan fixes how many territories there are, not their shape:
-  State 19 (14 AEs, 5 SAMs), Local ENT 13, SMG 33 (24 core, 7 SD, 2 Edu).
-update_whole_team_map.py calls assign() to propose a shape from the accounts on the
-map, to pack those territories into XP seats, and to name the CSC manager on each
-account from the Local CS capacity model.
+State and Local ENT territories are the regions in the hypothesis. State AE territories
+are the state pods, each owning the AE accounts in its states. Ben's SAM accounts are the
+one State SAM territory. Local ENT regions split California into northern and southern
+by county or city. SMG is grouped by geography into the planned counts.
+
+update_whole_team_map.py calls assign() to stamp `mterr` on each account, to pack the
+territories into XP seats, and to name the CSC manager on each account from the Local CS
+capacity model.
 
 Method
-  1. State SAM territories stay as the five named-account lists on the map today.
-  2. State AE territories are the state pods from the State session table. A pod
-     is one territory, and it owns the AE accounts in its states. Where a pod has
-     a named AE, that AE's pod keeps a state another pod also lists (OH goes to
-     Bettsy's pod, not the IA/KY/MI/OH pod). A state no pod lists goes to the
-     nearest pod. A pod with no AE accounts is not a territory. The count is
-     therefore set by the pods, not by the planned 14, and the gap is reported.
-  3. Every other account is grouped with its neighbors into the planned count for
-     its segment: balanced k-means on the state it sits in, so territories come
-     out close in size. Each group starts at a current seat (the states assigned
-     to it in ae_territories.csv, or where its accounts sit), so the proposal
-     follows today's map where it can. Alaska and Hawaii sit with the West Coast.
-  4. SMG accounts split three ways first. Edu is a school district, college or
-     university. SD is a special district (water, transit, fire, housing, port and
-     similar). Core is the rest. This reading of SD and Edu is an assumption.
-  5. Territories are numbered west to east.
+  1. State AE: an account takes the territory whose state list holds its state. A state
+     listed by a named AE's pod goes to that pod even where another row lists it too (OH
+     goes to the OH, IN, PA pod, not the IA, KY, MI row). A state no row lists goes to the
+     nearest row. The other State SAM lists (Anderson, Farnham, Roy, TX unconfirmed) are not
+     in the hypothesis, so their accounts are grouped by state like any AE account.
+  2. State SAM: Benjamin Shor's accounts, the one SAM territory in the hypothesis.
+  3. Local ENT: an account takes the region that holds its state. California splits into
+     northern and southern by county or city name.
+  4. SMG accounts split three ways first. Edu is a school district, college or university.
+     SD is a special district (water, transit, fire, housing, port and similar). Core is the
+     rest. This reading of SD and Edu is an assumption. Core, SD and Edu are grouped by
+     balanced k-means on the state each account sits in, starting at a current seat, and
+     numbered west to east.
+  5. A territory with no accounts on the XP map is not built.
   6. Enterprise territories (State and Local ENT) are packed into 12 XP seats and
-     midmarket territories into 12, by the same balanced grouping on where the
-     territories sit. A SAM list is placed where most of its accounts are.
-  7. An account on the map takes the CS leader of the CS roster account it matches:
-     the same name, or failing that the same state and the same ARR to the dollar.
-     A Local account under $50K ARR that is not on the roster is on an open Select
-     seat, whose leader is named.
+     midmarket territories into 12, by balanced grouping on where the territories sit.
+  7. An account on the map takes the CS leader of the CS roster account it matches: the
+     same name, or failing that the same state and the same ARR to the dollar. A Local
+     account under $50K ARR that is not on the roster is on an open Select seat, whose
+     leader is named.
 
-Accounts under one state are split among territories by count only; where to draw
-the line inside a state is not decided.
+Accounts under one state are split among territories by count only; where to draw the
+line inside a state is not decided.
 """
 
 from __future__ import annotations
@@ -48,33 +48,50 @@ HERE = Path(__file__).resolve().parent
 AE_CSV = HERE / "ae_territories.csv"
 CS_CSV = HERE / "local_cs_accounts.csv"
 
-# (group, planned count, model segment, id prefix, label)
-GROUPS = [
-    ("State AE", 14, "State", "sae", "State AE"),
-    ("State SAM", 5, "State", "ssam", "State SAM"),
-    ("Local ENT", 13, "Local enterprise", "lent", "Local ENT"),
-    ("SMG Core", 24, "Midmarket", "smg", "SMG"),
-    ("SMG SD", 7, "Midmarket", "sd", "SD"),
-    ("SMG Edu", 2, "Midmarket", "edu", "Edu"),
-]
-SEATS = {"ent": 12, "smg": 12}
-
-# The State session table: one pod per row, as the CS team runs them. A named owner
-# is the AE whose pod it is; their state is theirs even where another pod also lists it.
-STATE_PODS = [
+# State AE rows: (name, states, named AE or None). A named AE's row claims its states
+# first, so it keeps a state another row also lists.
+STATE_TERRITORIES = [
+    ("AK, WA, OR", ["AK", "WA", "OR"], None),
     ("CA, HI", ["CA", "HI"], None),
     ("AZ, NM, NV", ["AZ", "NM", "NV"], None),
-    ("TX", ["TX"], None),
-    ("IA, KY, MI", ["IA", "KY", "MI"], None),
-    ("KS, NE, OK", ["KS", "NE", "OK"], None),
-    ("AK, OR, WA", ["AK", "OR", "WA"], None),
     ("CO, UT", ["CO", "UT"], None),
+    ("KS, NE, OK", ["KS", "NE", "OK"], None),
     ("WI, MN", ["WI", "MN"], None),
-    ("NY, NJ, DE, MA, RI, VT, CT, NH", ["NY", "NJ", "DE", "MA", "RI", "VT", "CT", "NH"], "Stephanie DelSignore"),
+    ("IA, KY, MI", ["IA", "KY", "MI"], None),
+    ("TX", ["TX"], None),
     ("OH, IN, PA", ["OH", "IN", "PA"], "Bettsy Desjarlais"),
     ("FL, LA", ["FL", "LA"], "Demi Washington"),
     ("VA, MD, WV, NC, SC", ["VA", "MD", "WV", "NC", "SC"], "Grant Samson"),
+    ("NY, NJ, DE, MA, RI, VT, CT, NH", ["NY", "NJ", "DE", "MA", "RI", "VT", "CT", "NH"], "Stephanie DelSignore"),
 ]
+SAM_TERRITORY = ("NY, VA, MD (Ben's SAM accounts)", ["NY", "VA", "MD"], "Benjamin Shor")
+
+LOCAL_ENT_TERRITORIES = [
+    ("AK, WA, OR", ["AK", "WA", "OR"]),
+    ("Northern California, HI", ["CA-N", "HI"]),
+    ("Southern California, AZ, NV, NM", ["CA-S", "AZ", "NV", "NM"]),
+    ("CO, UT, ID, MT, WY", ["CO", "UT", "ID", "MT", "WY"]),
+    ("ND, SD, NE, KS, OK", ["ND", "SD", "NE", "KS", "OK"]),
+    ("MN, WI, IA", ["MN", "WI", "IA"]),
+    ("IL, IN, MI", ["IL", "IN", "MI"]),
+    ("OH, WV, VA, DE, MD, KY", ["OH", "WV", "VA", "DE", "MD", "KY"]),
+    ("NY, NJ, PA, CT, RI, MA, VT, NH, ME", ["NY", "NJ", "PA", "CT", "RI", "MA", "VT", "NH", "ME"]),
+    ("FL, GA", ["FL", "GA"]),
+    ("NC, SC", ["NC", "SC"]),
+    ("LA, MO, MS, AL, TN, AR", ["LA", "MO", "MS", "AL", "TN", "AR"]),
+    ("TX", ["TX"]),
+]
+SOUTH_CA = re.compile(
+    r"Los Angeles|Glendale|Riverside|Orange|San Diego|Long Beach|Pasadena|Santa Ana|Anaheim|"
+    r"Irvine|Newport Beach|Ventura|Santa Barbara|San Bernardino|Imperial|Burbank", re.I)
+
+# SMG groups: (group, planned count, id prefix, label)
+SMG_GROUPS = [
+    ("SMG Core", 24, "smg", "SMG"),
+    ("SMG SD", 7, "sd", "SD"),
+    ("SMG Edu", 2, "edu", "Edu"),
+]
+SEATS = {"ent": 12, "smg": 12}
 SEAT_LABEL = {"ent": "Enterprise", "smg": "Midmarket"}
 
 SAM_PERSONS = {
@@ -218,24 +235,25 @@ def seat_seeds(rs, assigned):
     return out
 
 
-def state_pod_index(rs):
-    """Map each State AE row to its pod. Returns (pod names west to east, index per row)."""
-    pod_of_state = {}
-    for name, states, _owner in STATE_PODS:
+def local_key(r: dict) -> str:
+    if r["state"] == "CA":
+        return "CA-S" if SOUTH_CA.search(r["acct"]) else "CA-N"
+    return r["state"]
+
+
+def state_ae_index(rows_ae: list[dict]) -> list[str]:
+    claim = {}
+    for name, states, owner in sorted(STATE_TERRITORIES, key=lambda t: t[2] is None):
         for st in states:
-            pod_of_state[st] = name
-    centroid = {}
-    for name, states, _owner in STATE_PODS:
-        centroid[name] = wmean([CENTER[s] for s in states])
-    keyed = []
-    for r in rs:
-        name = pod_of_state.get(r["state"])
+            claim.setdefault(st, name)
+    centroid = {name: wmean([CENTER[s] for s in states]) for name, states, _ in STATE_TERRITORIES}
+    out = []
+    for r in rows_ae:
+        name = claim.get(r["state"])
         if name is None:
             name = min(centroid, key=lambda n: dist(centroid[n], CENTER[r["state"]]))
-        keyed.append(name)
-    present = sorted(set(keyed), key=lambda n: centroid[n][1])
-    rank = {n: i for i, n in enumerate(present)}
-    return present, [rank[n] for n in keyed]
+        out.append(name)
+    return out
 
 
 def assign(rows: list[dict]) -> dict:
@@ -245,53 +263,71 @@ def assign(rows: list[dict]) -> dict:
         r["mterr"] = "fed" if r["segment"] == "Federal" else ""
     attach_cs_leaders(rows)
 
-    pool = {g[0]: [] for g in GROUPS}
+    state_ae, state_sam, local, smg = [], [], [], {g[0]: [] for g in SMG_GROUPS}
     for r in rows:
         if r.get("alloc") or r["segment"] == "Federal" or r["state"] not in CENTER:
             continue
         r["pt"] = CENTER[r["state"]]
         if r["segment"] == "State":
-            pool["State SAM" if r["person"] in SAM_PERSONS else "State AE"].append(r)
+            (state_sam if r["person"] == SAM_TERRITORY[2] else state_ae).append(r)
         elif r["segment"] == "Local ENT":
-            pool["Local ENT"].append(r)
+            local.append(r)
         elif r["segment"] == "Local SMG":
-            pool["SMG Edu" if EDU.search(r["acct"]) else "SMG SD" if SD.search(r["acct"]) else "SMG Core"].append(r)
+            smg["SMG Edu" if EDU.search(r["acct"]) else "SMG SD" if SD.search(r["acct"]) else "SMG Core"].append(r)
 
     order, label, seg, group_of = [], {}, {}, {}
     built_count = {}
-    for g, n, model_seg, prefix, text in GROUPS:
-        rs = pool[g]
-        names = None
-        if g == "State SAM":
-            people = sorted({r["person"] for r in rs}, key=lambda p: wmean([r["pt"] for r in rs if r["person"] == p])[1])
-            tid_of = {p: i for i, p in enumerate(people)}
-            idx = [tid_of[r["person"]] for r in rs]
-        elif g == "State AE":
-            names, idx = state_pod_index(rs)
-        else:
-            pts = [r["pt"] for r in rs]
-            seats = sorted(seat_seeds(rs, assigned), key=lambda s: -s[0])
-            seeds = [pt for _, pt in seats[:n]]
-            if g == "State AE" and len(seeds) < n:
-                states = assigned.get("Grant Samson", [])
-                seeds.append(wmean([CENTER[s] for s in states if s in CENTER]))
-            seeds = extra_seeds(pts, seeds, n)
-            labels, centers = balanced_groups([(1, p) for p in pts], seeds)
-            used = sorted(set(labels), key=lambda j: centers[j][1])
-            rank = {j: i for i, j in enumerate(used)}
-            idx = [rank[j] for j in labels]
-        built = sorted(set(idx))
-        if names is None and len(built) != n:
+
+    def adopt(tid, rs, text, model_seg, group):
+        if not rs:
+            return
+        order.append(tid)
+        label[tid] = text
+        seg[tid] = model_seg
+        group_of[tid] = group
+        for r in rs:
+            r["mterr"] = tid
+
+    names = [t[0] for t in STATE_TERRITORIES]
+    by_state_name = defaultdict(list)
+    for r, n in zip(state_ae, state_ae_index(state_ae)):
+        by_state_name[n].append(r)
+    for i, name in enumerate(names):
+        adopt(f"st-{i + 1}", by_state_name.get(name, []), f"State · {name}", "State", "State AE")
+    built_count["State AE"] = (sum(1 for n in names if by_state_name.get(n)), len(names))
+    adopt("st-sam", state_sam, f"State SAM · {SAM_TERRITORY[0]}", "State", "State SAM")
+    built_count["State SAM"] = (1 if state_sam else 0, 1)
+
+    claim = {}
+    for name, states in LOCAL_ENT_TERRITORIES:
+        for k in states:
+            claim[k] = name
+    by_local = defaultdict(list)
+    for r in local:
+        key = local_key(r)
+        if key not in claim:
+            raise RuntimeError(f"No Local ENT region for {r['acct']!r} ({key})")
+        by_local[claim[key]].append(r)
+    for i, (name, _) in enumerate(LOCAL_ENT_TERRITORIES):
+        adopt(f"lent-{i + 1}", by_local.get(name, []), f"Local ENT · {name}", "Local enterprise", "Local ENT")
+    built_count["Local ENT"] = (sum(1 for n, _ in LOCAL_ENT_TERRITORIES if by_local.get(n)), len(LOCAL_ENT_TERRITORIES))
+
+    for g, n, prefix, text in SMG_GROUPS:
+        rs = smg[g]
+        pts = [r["pt"] for r in rs]
+        seats = sorted(seat_seeds(rs, assigned), key=lambda s: -s[0])
+        seeds = extra_seeds(pts, [pt for _, pt in seats[:n]], n)
+        labels, centers = balanced_groups([(1, p) for p in pts], seeds)
+        used = sorted(set(labels), key=lambda j: centers[j][1])
+        rank = {j: i for i, j in enumerate(used)}
+        built = sorted({rank[j] for j in labels})
+        if len(built) != n:
             raise RuntimeError(f"{g}: planned {n} territories, built {len(built)}")
         built_count[g] = (len(built), n)
-        for r, i in zip(rs, idx):
-            r["mterr"] = f"{prefix}-{i + 1}"
         for i in built:
             tid = f"{prefix}-{i + 1}"
-            order.append(tid)
-            label[tid] = f"{text} {i + 1}" if names is None else f"{text} · {names[i]}"
-            seg[tid] = model_seg
-            group_of[tid] = g
+            mine = [r for r, j in zip(rs, labels) if rank[j] == i]
+            adopt(tid, mine, f"{text} {i + 1}", "Midmarket", g)
     order.append("fed")
     label["fed"] = "Federal"
     seg["fed"] = "Federal"

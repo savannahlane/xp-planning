@@ -38,7 +38,8 @@ tiering/
 | Say someone **holds no book** (manager, departed) | `NO_BOOK` | `update_whole_team_map.py` |
 | Change **book-size caps** | `ENTERPRISE_TARGET`, `ENTERPRISE_MAX`, `LOCAL_SMG_MAX` | `update_whole_team_map.py` |
 | Change the **pod-aligned** view (seats, who sits in them) | `POD_ASSIGNED`, `REGION_SHAPE`, `pod_seat()` | `update_whole_team_map.py` |
-| Change the **2027 territory counts**, the seat counts, or the SD and Edu rules | `GROUPS`, `SEATS`, `EDU`, `SD` in `territory_hypothesis.py` | `update_whole_team_map.py` |
+| Change a **State or Local ENT territory** | `STATE_TERRITORIES`, `SAM_TERRITORY`, or `LOCAL_ENT_TERRITORIES` in `territory_hypothesis.py` | `update_whole_team_map.py` |
+| Change the seat counts, or the SD and Edu rules | `SEATS`, `SMG_GROUPS`, `EDU`, `SD` in `territory_hypothesis.py` | `update_whole_team_map.py` |
 | Load a new version of the **Local CS capacity model** (the CSC manager on each territory) | Replace `local_cs_accounts.csv` with the columns it has now | `update_whole_team_map.py` |
 | Change an **AE's territory** | `ae_territories.csv` | `update_ae_territories.py` |
 | Load a new version of the **Local CS capacity model** (CSC and SE per account) | Nothing by hand. Pass the model's HTML file | `build_local_pods.py --cs-doc <file>` |
@@ -132,16 +133,16 @@ Holds in `pod_seat()` keep the same person across proposed and pod for Kent Hart
 (Cook County and the Ohio group), Allegheny County → Halena (Philadelphia stays on the Ohio seat),
 and Washington state agencies → Paige (with DC).
 
-**Territory hypothesis.** The 2027 view draws the planned territory counts (State 14 AEs and 5 SAMs, Local ENT 13, SMG 33: 24 core,
-7 SD, 2 Edu). State AE territories are the state pods from the State session table, one pod per territory, with its AE accounts. A
-named AE's pod keeps a state another pod also lists (OH goes to Bettsy's pod). A state no pod lists goes to the nearest pod.
-A pod with no AE accounts is not a territory, so the pods give 10 State AE territories, not 14: TX holds only SAM accounts, and the
-VA/MD/WV/NC/SC pod holds none. The count does not change the XP seats, which pack State and Local enterprise together. The five State SAM lists stay as they are. The other groups come from balanced k-means that starts
-at today's seats (the states in `ae_territories.csv`, or where a seat's accounts sit). Alaska and Hawaii sit with the West Coast.
-Midmarket splits by account name first: school districts, colleges and universities are Edu, special districts (water, transit,
-fire, housing, port and similar) are SD, and the rest is core. That reading of SD and Edu is an assumption. Federal is left out.
-`assign_model_territories()` calls `territory_hypothesis.py`, which stamps `mterr` on every account and publishes `modelOrder`,
-`modelLabel`, `modelSeg`, and `hypoSeats` (12 enterprise and 12 midmarket XP seats). It does not change `cur`, `newxp`, or `podxp`.
+**Territory hypothesis.** The 2027 view uses the team's hypothesis. State AE territories are the state pods from the session
+table (`STATE_TERRITORIES`), each owning the AE accounts in its states. A named AE's pod claims its states first, so OH goes to the
+OH, IN, PA pod. A state no row lists goes to the nearest row. The State SAM territory is Ben's accounts (`SAM_TERRITORY`). The other
+State SAM lists are not in the hypothesis, so their accounts are grouped by state. Local ENT regions (`LOCAL_ENT_TERRITORIES`) follow
+the same states, with California split into northern and southern by county or city name (`SOUTH_CA`). Midmarket splits by account
+name first: school districts, colleges and universities are Edu, special districts (water, transit, fire, housing, port and similar)
+are SD, and the rest is core. That reading of SD and Edu is an assumption, and the SMG groups are balanced k-means on geography.
+Empty territories are not built: the VA, MD, WV, NC, SC row has no AE accounts, so the State AE count is 11. `assign_model_territories()` calls `territory_hypothesis.py`, which stamps `mterr` on every account
+and publishes `modelOrder`, `modelLabel`, `modelSeg`, and `hypoSeats` (12 enterprise and 12 midmarket XP seats). It does not change
+`cur`, `newxp`, or `podxp`. Federal is left out.
 
 Each account also carries `csl`, the CS leader of the account on the Local CS roster: the same name, or failing that the same
 state and the same ARR to the dollar. A Local account under $50K ARR that is not on the roster takes the open Select seat's leader.
