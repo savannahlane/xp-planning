@@ -24,11 +24,9 @@ that landed on main and changes only the proposed assignment (`newxp`):
   Kentucky state, including the COT enterprise agreement, sits with Andy O'Brien.
 * `podxp` is a third view. It staffs pods from the account's state and segment
   and does not change `cur` or `newxp`.
-* `mterr` is the 2027 territory hypothesis from territory_hypothesis.py: 19
-  state territories (14 AEs and 5 SAMs), 13 local enterprise, and 33 midmarket
-  (24 SMG, 7 SD, 2 Edu). `hypoSeats` packs them into 12 enterprise and 12
-  midmarket XP seats. Federal stays one book. It does not change who holds a
-  seat.
+* `book`, `mterr`, `mstat` and `mcand` come from territory_hypothesis.py, which reads
+  data/territories.json (State, Local ENT, Federal) and keeps the Local SMG grouping it
+  had. They do not change who holds a seat.
 
 Per-account moves live in account_overrides.csv, which is the file to edit when
 an XP changes. It also carries segment changes and removals.
@@ -511,12 +509,16 @@ def pod_seat(row: dict) -> str:
 
 
 def assign_model_territories(page: dict, rows: list[dict]) -> dict[str, int]:
-    """Stamp `mterr` and publish the 2027 territory hypothesis and its XP seats."""
+    """Stamp book, mterr, mstat and mcand, and write the Local SMG territory records."""
     model = territory_hypothesis.assign(rows)
-    page["modelOrder"] = model["order"]
-    page["modelLabel"] = model["label"]
-    page["modelSeg"] = model["seg"]
-    page["hypoSeats"] = model["seats"]
+    for retired in ("modelOrder", "modelLabel", "modelSeg", "hypoSeats"):
+        page.pop(retired, None)
+    territory_hypothesis.LOCAL_MM_JSON.write_text(json.dumps({
+        "version": 1,
+        "source": "Written by tiering/update_whole_team_map.py from territory_hypothesis.SMG_GROUPS. "
+                  "Do not edit; change SMG_GROUPS and re-run.",
+        "territories": model["local_mm"],
+    }, indent=1, ensure_ascii=False) + "\n")
     load: dict[str, int] = defaultdict(int)
     for row in rows:
         if not row["alloc"] and row["mterr"]:
@@ -733,8 +735,8 @@ def load_overrides(path: Path) -> dict[str, dict]:
 
 def extract_page(source: str) -> tuple[dict, int, int]:
     start = source.index("const PAGE = ") + len("const PAGE = ")
-    end = source.index(";\nconst ROWS_ALL", start)
-    return json.loads(source[start:end]), start, end
+    page, end = json.JSONDecoder().raw_decode(source, start)
+    return page, start, end
 
 
 def proposed_edges(rows: list[dict]) -> set[tuple[str, str]]:
@@ -1320,247 +1322,12 @@ def apply_assignments(page: dict, overrides: dict[str, dict]) -> dict:
     }
 
 
-def update_markup(source: str) -> str:
-    # Normalize renamed seats and the complete Taylor book on every run. These
-    # replacements are safe before the PAGE payload is rewritten below.
-    source = source.replace("Tatiana Salazar", "Tatiana Montero")
-    source = source.replace("Ricardo Rodriguez", "Ricardo Castro")
-    source = source.replace(
-        "Sarah Duncan, and Territory 4a",
-        "Sarah Duncan, Spencer Ferrell, and Territory 4a",
-    )
-
-    source = source.replace(
-        "<title>XP ↔ AE alignment, Enterprise</title>",
-        "<title>XP ↔ AE alignment, US team</title>",
-    )
-    source = source.replace(
-        "<li>Segmentation: every State and Local ENT account by sales segment is "
-        "Enterprise, with no special-entity overrides, plus DC.</li>",
-        "<li>Segmentation: State and Local ENT accounts are Enterprise, plus DC. "
-        "Non-SAM special districts are Local SMG; SAM special districts stay "
-        "Enterprise.</li>",
-    )
-
-    # Remove the requested section, including its table target.
-    source = re.sub(
-        r'\n  <section>\n    <h2>Open seats and unmapped coverage</h2>.*?</section>\n',
-        "\n",
-        source,
-        count=1,
-        flags=re.S,
-    )
-
-    # Remove "Mapping notes" and its list, while retaining the concise method
-    # notes above it.
-    source = re.sub(
-        r'\n    <h3 style="margin-top:22px">Mapping notes</h3>\n'
-        r'    <ul class="notes">.*?</ul>',
-        "",
-        source,
-        count=1,
-        flags=re.S,
-    )
-
-    source = source.replace(
-        'Counts exclude allocated child records. "AEs today" is the same count '
-        "under current assignments. Complex means more than 7 capabilities. "
-        "Only the Enterprise book was remodeled, so Mid-Market and federal XPs "
-        "read the same in both views.",
-        'Counts exclude allocated child records. "AEs today" is the same count '
-        "under current assignments. Complex means more than 7 capabilities. "
-        "The proposed view removes account books from Jake Sager, Savannah "
-        "Lane, Kristen Murphy and Ashley Hill; the current view remains "
-        "historical. Nathan Williamson has left the team, and his federal "
-        "accounts sit with Jr Wycinsky.",
-    )
-
-    if "When those three books were removed" not in source:
-        source = source.replace(
-            "<li>Account counts exclude Allocated child records (they carry $0 and "
-            "travel with the parent). ARR is the export's converted ARR.</li>",
-            "<li>Account counts exclude Allocated child records (they carry $0 and "
-            "travel with the parent). ARR is the export's converted ARR.</li>\n"
-            "      <li>Jake Sager, Nathan Williamson, Savannah Lane, Kristen Murphy "
-            "and Ashley Hill carry no accounts "
-            "in the proposed book. Ashley's current Enterprise accounts route only "
-            "to her reports; Carolina Prieto is a Team Lead, not a manager.</li>\n"
-            "      <li>When those three books were removed, each displaced Local SMG "
-            "AE group moved intact to an XP who already works with that AE. This "
-            "strictly reduces coordination fan-out without creating a new relationship. "
-            "The exception is Connecticut PURA: Ashley's reporting-line rule requires "
-            "one additional Stephanie DelSignore relationship for Steffany while "
-            "Halena retains the broader Connecticut estate.</li>",
-        )
-
-    if "Enterprise and Local SMG are separate books" not in source:
-        source = source.replace(
-            "<li>Account counts exclude Allocated child records (they carry $0 and "
-            "travel with the parent). ARR is the export's converted ARR.</li>",
-            "<li>Account counts exclude Allocated child records (they carry $0 and "
-            "travel with the parent). ARR is the export's converted ARR.</li>\n"
-            "      <li>Enterprise and Local SMG are separate books. No Enterprise XP "
-            "carries a Local SMG account; each Local SMG AE group moves whole to a "
-            "dedicated Local SMG XP, so the AE works with one XP instead of several."
-            "</li>",
-        )
-
-    if "Carolina Cambronero holds the Florida Enterprise book" not in source:
-        source = source.replace(
-            "Carolina Torres holds the Florida Enterprise book",
-            "Carolina Cambronero holds the Florida Enterprise book",
-        )
-    if "Carolina Cambronero holds the Florida Enterprise book" not in source:
-        source = source.replace(
-            "Halena retains the broader Connecticut estate.</li>",
-            "Halena retains the broader Connecticut estate.</li>\n"
-            "      <li>Carolina Cambronero holds the Florida Enterprise book (Desmond Davis, "
-            "Bill Marshall, Demi Washington) plus Health Care District of Palm Beach "
-            "County. Taylor Roman holds Benjamin Shor, Stephanie DelSignore's New York "
-            "and New Jersey accounts, Sarah Duncan, Spencer Ferrell, and Territory 4a; "
-            "Stephanie's Connecticut accounts stay with Halena.</li>",
-        )
-
-    if (
-        "Carolina Prieto keeps only the Idaho" not in source
-        and "enterprise agreements (two customers" not in source
-    ):
-        source = source.replace(
-            "Halena retains the broader Connecticut estate.</li>",
-            "Halena retains the broader Connecticut estate.</li>\n"
-            "      <li>Carolina Prieto keeps only the Idaho and North Dakota state "
-            "book (Scott Mark, including the North Dakota enterprise agreement). "
-            "Andy O'Brien holds Kentucky state, including the COT enterprise "
-            "agreement plus CHFS, Homeland Security and Transportation; sister "
-            "agencies are allocated children. She releases scattered local accounts "
-            "to XPs who already work with those AEs. Glendale AZ is the exception: "
-            "Conrad Taylor has no other book, so it goes to Colleen with her other "
-            "Pacific SAM work.</li>\n"
-            "      <li>Local SMG includes special districts except SAM territories. "
-            "GLAVCD stays Enterprise with Colleen. Luke Mulvaney's three districts "
-            "sit with Carlos Torres so Halena is not paired with that vertical.</li>",
-        )
-
-    # The replacement contains its own search text, so a plain str.replace would
-    # prepend the two names again on every run. Collapse any number of copies.
-    source = re.sub(
-        r"(?:Jake Sager, Nathan Williamson, )*"
-        r"Savannah Lane, Kristen Murphy and Ashley Hill carry no accounts in the "
-        r"proposed book\.",
-        "Jake Sager, Nathan Williamson, Savannah Lane, Kristen Murphy and Ashley "
-        "Hill carry no accounts in the proposed book.",
-        source,
-    )
-    source = source.replace(
-        "The proposed view removes account books from Savannah Lane, Kristen "
-        "Murphy and Ashley Hill; the current view remains historical.",
-        "The proposed view removes account books from Jake Sager, Savannah "
-        "Lane, Kristen Murphy and Ashley Hill; the current view remains "
-        "historical. Nathan Williamson has left the team, and his federal "
-        "accounts sit with Jr Wycinsky.",
-    )
-    source = source.replace(
-        "The proposed view removes account books from Jake Sager, Nathan "
-        "Williamson, Savannah Lane, Kristen Murphy and Ashley Hill; the "
-        "current view remains historical.",
-        "The proposed view removes account books from Jake Sager, Savannah "
-        "Lane, Kristen Murphy and Ashley Hill; the current view remains "
-        "historical. Nathan Williamson has left the team, and his federal "
-        "accounts sit with Jr Wycinsky.",
-    )
-    source = source.replace(
-        "Carolina Prieto keeps the Kentucky and North Dakota statewide "
-        "enterprise agreements (two customers; sister agencies are allocated "
-        "children), plus CHFS, Homeland Security and Transportation for Kentucky "
-        "consolidation. She releases scattered local accounts",
-        "Carolina Prieto keeps only the Idaho and North Dakota state book "
-        "(Scott Mark, including the North Dakota enterprise agreement). Andy "
-        "O'Brien holds Kentucky state, including the COT enterprise agreement "
-        "plus CHFS, Homeland Security and Transportation; sister agencies are "
-        "allocated children. She releases scattered local accounts",
-    )
-    source = source.replace(
-        "enterprise agreements (two customers; sister agencies are allocated "
-        "children) and releases the scattered local accounts",
-        "Carolina Prieto keeps only the Idaho and North Dakota state book. She "
-        "releases scattered local accounts",
-    )
-    source = source.replace(
-        "Luke Mulvaney's three districts sit with one SMG XP so Halena is not "
-        "paired with that vertical.",
-        "Luke Mulvaney's three districts sit with Carlos Torres so Halena is not "
-        "paired with that vertical.",
-    )
-    source = source.replace(
-        "GLAVCD stays Enterprise with Colleen. Luke Mulvaney's three districts",
-        "GLAVCD stays Enterprise with Colleen. Health Care District of Palm Beach "
-        "County stays Enterprise with Carolina Cambronero and the rest of the Florida "
-        "book. Luke Mulvaney's three districts",
-    )
-    source = source.replace(
-        "each Local SMG AE group moves whole to a dedicated Local SMG XP, so the "
-        "AE works with one XP instead of several.",
-        "nine dedicated Local SMG XPs cover whole AE groups wherever the 30-account "
-        "cap permits. Carlos Torres keeps the California Local SMG accounts he "
-        "holds today and the rest of the North/Central seat. Marcy Castro holds "
-        "the rest of southern Tier 8. Eduardo Ruiz holds the northeast groups "
-        "that had been Carlos's. Luis Aguilar holds Texas. Natalia Sanchez holds "
-        "South Florida, and Ricardo Castro holds north and central Florida plus "
-        "the Southeast and Mid-Atlantic, including Alejandro Solano's accounts "
-        "that move with those groups. Tatiana Montero holds Marcy's former "
-        "Missouri, Illinois, Ohio and Nebraska enterprise book.",
-    )
-    source = source.replace(
-        "Luke Mulvaney's three districts sit with Carlos Torres so Halena is not "
-        "paired with that vertical.",
-        "Luke Mulvaney's Texas district sits with Luis Aguilar; his New Jersey and "
-        "Oregon districts sit with Eduardo Ruiz.",
-    )
-    source = source.replace(
-        "County. Taylor Roman holds Benjamin Shor",
-        "County. Cedric Simpkins's Texas SAM group consolidates with Steffany "
-        "Amador, who already held San Antonio and VIA. Taylor Roman holds Benjamin "
-        "Shor",
-    )
-
-    # The coverage section is gone, so tables() must no longer write into #gaps.
-    source = re.sub(
-        r'function tables\(\)\{\n'
-        r'  const gaps=.*?\n'
-        r'    gaps\.map\(.*?\)\.join\(""\)\+`</tbody>`;\n',
-        "function tables(){\n",
-        source,
-        count=1,
-        flags=re.S,
-    )
-    # Carolina Torres was a duplicate name for Carolina Cambronero.
-    source = source.replace("Carolina Torres", "Carolina Cambronero")
-
-    # The modeling notes are working commentary, not part of the page.
-    source = re.sub(
-        r'\n  <section>\n    <h2>How this was modeled</h2>.*?</section>\n',
-        "\n",
-        source,
-        count=1,
-        flags=re.S,
-    )
-    pipeline_note = (
-        " The proposed view adds the US state logos and expansion ARR from the "
-        "visible Q3 FY2027 pipeline extract. UK pipeline stays off this map."
-    )
-    anchor = "accounts sit with Jr Wycinsky."
-    if pipeline_note not in source:
-        source = source.replace(anchor, anchor + pipeline_note)
-    return source
-
-
 def main() -> None:
     source = HTML.read_text()
     page, start, end = extract_page(source)
     result = apply_assignments(page, load_overrides(OVERRIDES))
 
     source = source[:start] + json.dumps(page, separators=(", ", ": ")) + source[end:]
-    source = update_markup(source)
     HTML.write_text(source)
 
     moved = result["moved"]
@@ -1622,11 +1389,12 @@ def main() -> None:
     outside_arr = sum(record["nnarr"] for record in pipeline["outside"])
     if pipeline["outside"]:
         print(f"  outside the US book: ${outside_arr:,.0f}")
-    print("2027 territory hypothesis:")
-    for tid in page["modelOrder"]:
-        print(f"  {page['modelLabel'][tid]} ({page['modelSeg'][tid]}): {result['model_load'].get(tid, 0)}")
-    for seat in page["hypoSeats"]:
-        print(f"  {seat['label']}: " + ", ".join(page["modelLabel"][t] for t in seat["terr"]))
+    print("Territory assignment (countable accounts):")
+    status = defaultdict(int)
+    for row in page["rows"]:
+        status[(row["book"], row["mstat"])] += 1
+    for (book, mstat), n in sorted(status.items()):
+        print(f"  {book or '(no book)'} {mstat}: {n}")
     print("Pod aligned seats (countable accounts, ignoring current owners):")
     for seat, xp, role, label, _terr in POD_ASSIGNED:
         print(f"  {label} — {xp} ({role}): {result['pod_load'].get(seat, 0)}")
