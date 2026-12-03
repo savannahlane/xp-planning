@@ -512,16 +512,10 @@ def pod_seat(row: dict) -> str:
 
 
 def assign_model_territories(page: dict, rows: list[dict]) -> dict[str, int]:
-    """Stamp book, mterr, mstat and mcand, and write the Local SMG territory records."""
-    model = territory_hypothesis.assign(rows)
+    """Stamp book, mterr, mstat and mcand from data/territories.json."""
+    territory_hypothesis.assign(rows)
     for retired in ("modelOrder", "modelLabel", "modelSeg", "hypoSeats"):
         page.pop(retired, None)
-    territory_hypothesis.LOCAL_MM_JSON.write_text(json.dumps({
-        "version": 1,
-        "source": "Written by tiering/update_whole_team_map.py from territory_hypothesis.SMG_GROUPS. "
-                  "Do not edit; change SMG_GROUPS and re-run.",
-        "territories": model["local_mm"],
-    }, indent=1, ensure_ascii=False) + "\n")
     load: dict[str, int] = defaultdict(int)
     for row in rows:
         if not row["alloc"] and row["mterr"]:

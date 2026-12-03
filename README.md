@@ -12,9 +12,8 @@ decide which territory an account belongs to, and they are never written to `ind
 index.html                      the dashboard (hand-written shell + generated, anonymous data block)
 assets/                         dashboard.css, dashboard.js, the Granicus logo (approved file only)
 data/
-  territories.json              ← THE territory model (State, Local ENT, Federal). Edit this to change a territory.
+  territories.json              ← THE territory model (every book). Edit this to change a territory.
   ca_regions.csv                ← NorCal or SoCal for each California Local ENT account (blank = unassigned)
-  territories_local_mm.json     generated: Local MM territories (SMG, SD, Edu)
   csc_coverage.json             generated: CSC seats and accounts extracted from the CS doc
   csc_xp_joined.json            generated: XP accounts joined to CSC accounts (exact or normalized name only)
   join_review.csv               generated: every near-miss and unmatched row, both sides
@@ -63,7 +62,8 @@ other requests, so nothing else needs to be served. A Railway public domain is o
 | Change the **pod-aligned** view (seats, who sits in them) | `POD_ASSIGNED`, `REGION_SHAPE`, `pod_seat()` | `update_whole_team_map.py` |
 | Change a **State, Local ENT or Federal territory** (states, name, notes) | `data/territories.json` | `scripts/build_all.py` |
 | Place a **California** Local ENT account in NorCal or SoCal | `data/ca_regions.csv` (`region` = `NorCal` or `SoCal`) | `scripts/build_all.py` |
-| Change the Local MM groups, or the SD and Edu rules | `SMG_GROUPS`, `EDU`, `SD` in `territory_hypothesis.py` | `scripts/build_all.py` |
+| Change a Local SMG territory or its seats | `data/territories.json` (`group`, `seats`) | `scripts/build_all.py` |
+| Change which accounts count as SD or Edu | `EDU`, `SD` in `territory_hypothesis.py` | `scripts/build_all.py` |
 | Load a new version of the **CS alignment doc** (CSC seats, managers, coverage) | Replace the file in `reference/` | `scripts/build_all.py` |
 | Force a **CSC join** the exact-name rule missed | `data/join_overrides.csv` with columns `xp_account,csc_account` (see `data/join_review.csv` for candidates) | `scripts/build_all.py --from join` |
 | Change an **AE's territory** (not shown on the dashboard; the script only checks that every AE has a row) | `ae_territories.csv` | `update_ae_territories.py` |
@@ -158,14 +158,16 @@ Holds in `pod_seat()` keep the same person across proposed and pod for Kent Hart
 (Cook County and the Ohio group), Allegheny County → Halena (Philadelphia stays on the Ohio seat),
 and Washington state agencies → Paige (with DC).
 
-**Territory model.** `data/territories.json` is the single source of truth for State, Local ENT and Federal territories, and
+**Territory model.** `data/territories.json` is the single source of truth for every territory, and
 the page and the Python pipeline both read it. A territory has an id, name, book (`state`, `local_ent`, `local_mm`, `federal`),
 type (`geographic` or `named_accounts`), states, and notes. `territory_hypothesis.place()` puts each account in a territory:
 a `named_accounts` territory with a `selector` (Ben's SAM overlay) takes its accounts out of the geographic territories of the same
 book first. Otherwise the account goes to the one geographic territory in its book that lists its state. No match is `none`;
 two matches is `ambiguous` and the account is **not** assigned (it shows in the Checks panel and as its own card). A territory that
-lists a California `substate` needs `data/ca_regions.csv`; a blank region is `substate_unassigned`. Nothing guesses. Local MM keeps
-the earlier algorithm (SD and Edu by name, the rest balanced k-means on geography); its records go to `data/territories_local_mm.json`.
+lists a California `substate` needs `data/ca_regions.csv`; a blank region is `substate_unassigned`. Nothing guesses. A Local MM
+account is first put in a group by name (`EDU`, `SD`, otherwise core) and then placed only among territories of that `group`.
+`seats` is how many AEs work a territory; CA (6) and FL (4) are single-state SMG core territories shared by several AEs, and the
+split of accounts between them is not modelled.
 DC is Federal. `update_whole_team_map.py` calls `territory_hypothesis.assign()` and stamps `book`, `mterr`, `mstat` and `mcand`
 on every row; it does not change `cur`, `newxp` or `podxp`.
 
@@ -185,9 +187,13 @@ Run it after any change to the XP map or the CSV. To add State, add the same CS 
 
 ---
 
-## Proposed territory plan (a guess)
+## The 2027 territory plan (a guess)
 
-`python3 scripts/propose_territories.py` writes `data/territories_proposed.json` and `data/territories_proposed.md`: 14 State AE + 5 State SAM, 13 Local ENT, 24 core + 7 SD + 2 Edu, with every state owned in each set. It is a proposal for review. The page and the pipeline do not read it, and `data/territories.json` is not changed. To adopt it, copy the State entries into `data/territories.json` after review. It is not part of `build_all.py`.
+State and Local SMG in `data/territories.json` are a guess written 2026-12-03 for review, not a plan the team supplied:
+14 State AE territories plus the 5 State SAM seats from the account data (named accounts, by `person`), and Local SMG as
+24 core, 7 SD and 2 Edu seats. Local ENT (13) and Federal are the team's. Every one of the 50 states has a territory in State,
+Local ENT and each Local SMG group; `validate_territories.py` checks that and the seat counts (`every_state_has_a_territory`,
+`headcount`), and so does `tests/test_data.py::TerritoryPlan`.
 
 ## Run order after a batch of edits
 

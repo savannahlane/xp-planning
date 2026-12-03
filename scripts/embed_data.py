@@ -8,7 +8,7 @@ the site serves. The page gets:
   GROUPS        accounts collapsed to counts. One record per distinct combination of state,
                 segment, AE, XP today, XP proposed, CSC today, CSC seat, CS manager, territory
                 and flags, with `n` accounts. No name, no dollar figure, no account id.
-  TERRITORIES   data/territories.json + data/territories_local_mm.json
+  TERRITORIES   data/territories.json
   VALIDATION    data/validation.json reduced to counts, states and territory names
   US_DATA       data/us_states.json
   DASH          open XP seats, open AE seats, SAM books, XP display order
@@ -62,14 +62,16 @@ def public_validation(v: dict) -> dict:
     return {
         "checks": v["checks"],
         "failing": v["failing"],
-        "coverage_gaps": {b: [{"state": g["state"], "accounts": g["accounts"], "countable": g["countable"]} for g in gs]
+        "coverage_gaps": {b: [{"state": g["state"], "group": g.get("group", ""), "accounts": g["accounts"], "countable": g["countable"]} for g in gs]
                           for b, gs in v["coverage_gaps"].items()},
         "known_conflicts": {key: k[key] for key in (
             "state_book_states_you_listed_as_uncovered", "state_segment_accounts", "countable", "by_state",
-            "states_in_that_list_with_no_state_accounts", "other_uncovered_state_book_states")},
+            "states_in_that_list_with_no_state_accounts", "other_uncovered_state_book_states", "still_uncovered")},
         "duplicate_states": [{key: d[key] for key in ("book", "state", "names", "accounts")} for d in v["duplicate_states"]],
         "unassigned_summary": [{"state": s, "book": b, "reason": r, "n": n} for (s, b, r), n in sorted(unassigned.items())],
         "empty_territories": v["empty_territories"],
+        "states_with_no_territory": v["states_with_no_territory"],
+        "headcount": v["headcount"],
         "join": {key: v["join"][key] for key in (
             "xp_rows", "csc_rows_in_scope", "matched", "xp_unmatched", "csc_unmatched",
             "csc_rows_canada_not_joined", "match_rate_of_xp_rows")},

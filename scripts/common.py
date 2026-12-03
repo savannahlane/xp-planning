@@ -14,7 +14,6 @@ HTML = ROOT / "index.html"
 XP_MAP = ROOT / "tiering" / "xp_map.json"
 REFERENCE = ROOT / "reference" / "local_cs_se_alignment.html"
 TERRITORIES = DATA / "territories.json"
-TERRITORIES_MM = DATA / "territories_local_mm.json"
 CSC_COVERAGE = DATA / "csc_coverage.json"
 CSC_JOINED = DATA / "csc_xp_joined.json"
 JOIN_REVIEW = DATA / "join_review.csv"
@@ -53,11 +52,7 @@ def is_open_ae(name: str) -> bool:
 
 
 def load_territories() -> list[dict]:
-    """Authored territories plus the Local MM records the pipeline writes."""
-    out = json.loads(TERRITORIES.read_text())["territories"]
-    if TERRITORIES_MM.exists():
-        out = out + json.loads(TERRITORIES_MM.read_text())["territories"]
-    return out
+    return json.loads(TERRITORIES.read_text())["territories"]
 
 
 def norm(s: str) -> str:
