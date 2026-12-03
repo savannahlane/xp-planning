@@ -1,0 +1,1005 @@
+side,account,state,arr,scope,owner,reason,candidate_account,candidate_state,candidate_arr,basis,score,note
+xp,California Department of Housing & Community Development,CA,144766.94,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Talbot County MD,MD,73339.12,Local SMG,John Meah,unmatched,,,,,,
+xp,Flagler County FL,FL,65199.13,Local SMG,Local SMG FL (Ter 4),unmatched,,,,,,
+xp,Minnesota Public Utilities Commission,MN,51463.55,State,Joe Spair,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Windham, ME",ME,46723.21,Local SMG,Corey Andrade,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Plainfield, IL",IL,45536.95,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Central Texas Regional Mobility Authority,TX,41841.18,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Aventura, FL",FL,40116.33,Local SMG,Local SMG FL (Ter 4),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Flagler County FL Elections,FL,31131.29,Local SMG,Local SMG FL (Ter 4),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"West Sacramento, CA",CA,30640.74,Local SMG,Local SMG CA (Ter 8),near miss,"Sacramento, CA",CA,116718,"similar name, same state",0.8,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Hillsborough County FL, Environmental Protection Commission",FL,28371.0,Local SMG,Prachi Patel,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Wisconsin Court System,WI,26810.58,State,Joe Spair,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Wisconsin Department of Public Instruction,WI,26733.86,State,Joe Spair,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Allegan County MI,MI,26385.03,Local SMG,Brittany Greer,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Clifton Park, NY",NY,25850.0,Local SMG,Corey Andrade,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Oklahoma Public Employees Retirement System,OK,23970.87,State,Matt Russell,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Louisiana Attorney General (Justice Department),LA,22628.95,State,Gil Roy,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Grand Traverse County MI,MI,20858.09,Local SMG,Brittany Greer,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Gahanna, OH",OH,18829.07,Local SMG,Tommy Monaghan,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,California Alcoholic Beverage Control Department,CA,76547.55,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,St. Louis Park MN,MN,48952.75,Local SMG,Jared Cummings,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Washington Military Department,WA,46846.63,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Onslow County NC,NC,46254.87,Local ENT,Joel Parris,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Dayton, TX",TX,46146.56,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Payson, AZ",AZ,43310.55,Local SMG,Jeffrey Johnson,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Pismo Beach, CA",CA,28702.11,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,California Board of State & Community Corrections,CA,27130.91,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Norridge, IL",IL,25090.1,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Arizona State Schools for the Deaf & the Blind,AZ,22991.98,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Eloy AZ,AZ,9500.0,Local SMG,Jeffrey Johnson,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Kansas Department for Children & Families,KS,188566.9,State,Matt Russell,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Florida Department of Corrections - Public Records,FL,90628.87,State,Demi Washington,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kansas Insurance Department,KS,88403.55,State,Matt Russell,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Georgia Office of the Commissioner of Insurance and Safety Fire,GA,70482.44,State,Sarah Duncan,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kansas Highway Patrol,KS,66197.8,State,Matt Russell,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Georgia Bureau of Investigation,GA,62864.56,State,Sarah Duncan,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kentucky Office of Homeland Security,KY,25761.6,State,State AE – KY/TN/AR,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Florida Department of Corrections,FL,0.0,State,Demi Washington,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Secretary of State,CA,596661.43,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Oklahoma City OK,OK,300030.96,Local ENT,Austin Goodman,near miss,Oklahoma County OK,OK,71448,"similar name, same state",0.86,
+xp,Galveston County Consolidated Drainage District,TX,261342.32,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,
+xp,"Tyler, TX",TX,234470.47,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,
+xp,"Fort Collins, CO",CO,141179.76,Local SMG,Emery Herrschel,unmatched,,,,,,
+xp,Arizona Department of Environmental Quality,AZ,110102.21,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Developmental Services,CA,89556.96,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kansas State Department of Education,KS,59686.87,State,Matt Russell,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Josephine County, OR",OR,49907.63,Local SMG,Amanda Brooks,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Connecticut Public Utilities Regulatory Authority [PURA],",CT,40636.87,State,Stephanie DelSignore,unmatched,,,,,,State accounts are not in the CS model rows
+xp,UTIMCO,TX,30188.78,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Ketchikan, AK",AK,22285.36,Local SMG,Jeffrey Johnson,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Milton, WA",WA,6800.0,Local SMG,Amanda Brooks,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Wayne County MI,MI,489446.2,Local ENT,Tyler Carlson,unmatched,,,,,,
+xp,Capital Metropolitan Transportation Authority TX,TX,274196.69,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,
+xp,Texas Department of Insurance,TX,259573.23,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Washington County OR,OR,229991.53,Local ENT,Carrie Breedlove,unmatched,,,,,,
+xp,Florida Department of Law Enforcement,FL,165620.79,State,Demi Washington,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Palm Beach County, FL",FL,138945.81,Local ENT,Bill Marshall,unmatched,,,,,,
+xp,Alabama Department of Education,AL,75086.02,State,Sarah Duncan,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Metropolitan Public Transportation Authority (MPTA),NC,71932.2,Local SMG,Andrew Collinsworth,unmatched,,,,,,
+xp,"Montgomery, AL",AL,57779.94,Local ENT,Spencer Ferrell,unmatched,,,,,,
+xp,South Coast Water District,CA,47536.2,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,San Juan Unified School District,CA,46554.9,Local SMG,Local SMG CA (Ter 8),near miss,Fontana Unified School District,CA,54942,"similar name, same state",0.86,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,San Juan Unified School District,CA,46554.9,Local SMG,Local SMG CA (Ter 8),near miss,Oakland Unified School District,CA,89382,"similar name, same state",0.83,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,San Juan Unified School District,CA,46554.9,Local SMG,Local SMG CA (Ter 8),near miss,Los Angeles Unified School District,CA,138180,"similar name, same state",0.81,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,New Mexico Environment Department,NM,45471.89,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Carlsbad, NM",NM,44055.58,Local SMG,Jeffrey Johnson,near miss,"Carlsbad, CA",CA,240753,"same name, different state",1.0,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Rohnert Park, CA",CA,39952.78,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Yuma County AZ,AZ,38369.12,Local ENT,Stephen Allen,near miss,Pima County AZ,AZ,202102,"similar name, same state",0.82,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Sonoma Marin Area Rail Transit District (SMART),CA,23426.7,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Brawley CA,CA,22876.7,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"La Puente, CA",CA,0.0,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Ontario International Airport,CA,0.0,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Orange County FL,FL,973617.97,Local ENT,Desmond Davis,near miss,Orange County CA,CA,180477,"same name, different state",1.0,
+xp,Jackson County MO,MO,521351.74,Local ENT,David Cliff,unmatched,,,,,,
+xp,"Virginia Beach, VA",VA,502421.63,Local ENT,Josh Gondwe,near miss,"Virginia Beach Planning, VA",VA,502422,same state and ARR,1.0,
+xp,Arizona Department of Transportation,AZ,140546.46,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Kansas City, MO, Police Department",MO,139405.59,Local ENT,David Cliff,unmatched,,,,,,
+xp,Health Care District of Palm Beach County - FL,FL,125000.0,Local ENT,Prachi Patel,unmatched,,,,,,
+xp,Chicago Metropolitan Agency for Planning,IL,91016.97,Local ENT,Kent Hartsfield,unmatched,,,,,,
+xp,City of Bloomington Board of Election Commissioners,IL,29789.55,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,DOTComm (Douglas Omaha Technology Commission),NE,28683.16,Local ENT,Chris Thiers,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Connecticut Department of Administrative Services,CT,605766.08,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kentucky Commonwealth Office of Technology,KY,393182.5,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,North Dakota Information Technology Department,ND,360241.9,State,Scott Mark,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Maine,ME,289386.97,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Aurora, IL",IL,278289.25,Local ENT,Kent Hartsfield,near miss,Aurora CO,CO,498840,"same name, different state",1.0,
+xp,"Glendale, AZ",AZ,184265.76,Local ENT,Conrad Taylor,unmatched,,,,,,
+xp,Housing Authority of the City of Pittsburgh,PA,121248.64,Local SMG,Prachi Patel,unmatched,,,,,,
+xp,"Outagamie County, WI",WI,74934.23,Local ENT,Tyler Carlson,unmatched,,,,,,
+xp,Connecticut Workers' Compensation Commission,CT,69192.83,State,Stephanie DelSignore,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Maine Department of Health & Human Services,ME,67000.0,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,Connecticut Department of Emergency Services and Public Protection,CT,29568.49,State,Stephanie DelSignore,unmatched,,,,,,State accounts are not in the CS model rows
+xp,North Dakota Workforce Safety & Insurance,ND,18961.02,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Health and Human Services,ND,11496.65,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Commerce,ND,4134.38,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Retirement and Investment Office,ND,3750.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of the Healthcare Advocate,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of the Chief Medical Examiner,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of the Governor,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of Lieutenant Governor,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of the Attorney General,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Criminal Justice Division,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Contracting Standards Board,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Connecticut Technical Education and Career System,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Aging and Disability Services,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Connecticut State Colleges and Universities,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Consumer Protection,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Banking,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Correction,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Agriculture,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Children and Families,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Labor,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Energy and Environmental Protection (DEEP),CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Economic & Community Development,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Housing,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Insurance Department,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Developmental Services Department,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of Early Childhood,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of Health Strategy,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of Higher Education,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut State Library,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut State Department of Education,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of the State Comptroller,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Public Health Department,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Office of the Secretary of State,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Mental Health & Addiction Services,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Social Services,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Revenue Services,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Motor Vehicles,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Connecticut Department of Transportation,CT,0.0,State,Stephanie DelSignore,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Communications Network Authority,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Energy & Environment Cabinet,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Commission on Military Affairs,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Council on Postsecondary Education,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky General Government Cabinet,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Labor Cabinet,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Office of the State Budget Director,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Justice and Public Safety Cabinet,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Fish & Wildlife,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Public Pensions Authority,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Portal (Kentucky.gov),KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Personnel Cabinet,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Kentucky Public Protection Cabinet,KY,0.0,State,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,"Kentucky Tourism, Arts and Heritage Cabinet",KY,0.0,Private Sector,State AE – KY/TN/AR,unmatched,,,,,,allocated child record; Private Sector accounts are not in the CS model rows
+xp,Maine Department of Environmental Protection,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Department of Economic & Community Development,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Bureau of Insurance,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Attorney General,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,"Maine Department of Agriculture, Conservation and Forestry",ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Department of Transportation,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Department of Inland Fisheries & Wildlife,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Department of Marine Resources,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Department of General Services,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Treasurers Office,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Public Safety Department,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,The Independent Commission to Investigate the Facts of the Lewiston Tragedy,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Office of the Governor,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Office of Professional and Occupational Regulation,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Emergency Management Agency,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine House Republicans Office,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine Office of Securities,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Maine State Police,ME,0.0,State,State SAM – Farnham seat (open),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Career and Technical Education,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Agriculture,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Emergency Services,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Public Instruction,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Department of Environmental Quality,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Ethics Commission,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Housing Finance Agency,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Securities Department,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Office of Management and Budget,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota Insurance Department,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,North Dakota State Library,ND,0.0,State,Scott Mark,unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,"Hallandale Beach, FL",FL,132682.27,Local SMG,Local SMG FL (Ter 4),unmatched,,,,,,
+xp,Arizona Department of Economic Security,AZ,87743.48,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Oregon Public Utility Commission,OR,52502.57,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Bear Valley Community Services District,CA,39738.41,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Puyallup, WA",WA,29506.72,Local SMG,Amanda Brooks,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,California Department of Healthcare Services (DHCS),CA,556584.96,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Corrections and Rehabilitation (CDCR),CA,489275.93,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Greater Los Angeles County Vector Control District CA,CA,219254.95,Local ENT,Jeff Gaisford,unmatched,,,,,,
+xp,California Department of Justice,CA,194651.69,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Judicial Council of California,CA,138774.03,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,New Mexico Department of Public Safety,NM,119725.38,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of General Services,CA,110539.87,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Forestry and Fire Protection,CA,60005.9,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Colorado Department of Labor and Employment,CO,56832.3,State,Che Bustos,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Colorado Department of Corrections,CO,50310.23,State,Che Bustos,unmatched,,,,,,State accounts are not in the CS model rows
+xp,New Mexico Regulation & Licensing Department,NM,47966.91,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"SeaTac, WA",WA,52150.19,Local SMG,Amanda Brooks,unmatched,,,,,,
+xp,Sampson County NC,NC,37836.27,Local SMG,Andrew Collinsworth,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Collier County FL,FL,199447.53,Local ENT,Bill Marshall,unmatched,,,,,,
+xp,"Fayetteville, NC",NC,156226.41,Local ENT,Joel Parris,unmatched,,,,,,
+xp,"Chapel Hill, NC",NC,130294.03,Local SMG,Andrew Collinsworth,unmatched,,,,,,
+xp,New Jersey Cybersecurity and Communications Integration Cell,NJ,105400.87,State,Stephanie DelSignore,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Sarasota County/Clerk of the Circuit Court - FL,FL,57302.25,Local SMG,Prachi Patel,unmatched,,,,,,
+xp,Calcasieu Parish LA,LA,49551.43,Local ENT,Austin Goodman,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,North Collier Fire Control and Rescue District,FL,43219.0,Local SMG,Prachi Patel,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Georgia Department of Community Affairs,GA,40228.62,State,Sarah Duncan,unmatched,,,,,,State accounts are not in the CS model rows
+xp,San Diego State University,CA,39016.5,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Rancho Santa Margarita, CA",CA,32073.04,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,St Lucie West Services District,FL,29722.0,Local SMG,Local SMG FL (Ter 4),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Tennessee General Assembly,TN,244499.75,State,State AE – KY/TN/AR,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of State Hospitals,CA,105630.03,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"South Sioux City, NE",NE,32486.93,Local SMG,Emery Herrschel,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,New York Office of the Inspector General,NY,31328.33,State,Stephanie DelSignore,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"West Chicago, IL",IL,20394.78,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Social Security Administration SSA,DC,4977994.18,Federal,Allison Hamilton,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Farm Production and Conservation,DC,1199202.6,Federal,Brenna Casey,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Food & Nutrition Service (FNS),DC,832268.8,Federal,Brenna Casey,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Census Bureau,DC,742348.22,Federal,Allison Hamilton,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,General Services Administration (GSA Main),DC,687762.47,Federal,Joe Chang,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Georgia Department of Natural Resources,GA,129709.97,State,Sarah Duncan,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Colorado Department of Regulatory Agencies,CO,114064.65,State,Che Bustos,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Lawrenceville, GA",GA,93609.63,Local SMG,Caleb Fort Jr,unmatched,,,,,,
+xp,Texas Higher Education Coordinating Board,TX,89925.24,State,Gil Roy,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Louisiana Governor's Office of Homeland Security & Emergency Preparedness,LA,86134.27,State,Gil Roy,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"New Mexico Energy, Minerals & Natural Resources Department",NM,68159.85,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Oregon Housing and Community Services,OR,64326.23,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Lafayette, CO",CO,46427.81,Local SMG,Emery Herrschel,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,New Mexico Early Childhood Education & Care Department,NM,42743.1,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Massachusetts Port Authority,MA,42092.64,Local SMG,Corey Andrade,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Texas Division of Emergency Management,TX,40762.17,State,TX State SAM (unconfirmed),unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Berwyn, IL",IL,30787.06,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Addison, IL",IL,29962.13,Local SMG,Kimberley Steelmann,near miss,"Addison, TX",TX,107898,"same name, different state",1.0,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Missouri State Treasurer,MO,28547.35,State,Bill Pintsak,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Board of Nursing,TX,25883.03,State,TX State SAM (unconfirmed),unmatched,,,,,,State accounts are not in the CS model rows
+xp,Minnesota State Auditor's Office,MN,22471.75,State,Joe Spair,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Sunset Valley, TX",TX,22247.5,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Albuquerque, NM",NM,90042.24,Local ENT,Stephen Allen,unmatched,,,,,,
+xp,"Perth Amboy, NJ",NJ,86805.95,Local SMG,Tommy Monaghan,unmatched,,,,,,
+xp,Illinois Department of Financial and Professional Regulation,IL,76183.63,State,Bill Pintsak,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Ohio Department of Natural Resources,OH,50554.39,State,Bettsy Desjarlais,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Arizona Corporation Commission,AZ,49215.0,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Westerville, OH",OH,46185.15,Local SMG,Tommy Monaghan,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Oregon Teacher Standards and Practices Commission,OR,42446.25,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Northbrook, IL",IL,42416.92,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Palmetto Bay, FL",FL,37079.24,Local SMG,Local SMG FL (Ter 4),near miss,"Palm Bay, FL",FL,150637,"similar name, same state",0.8,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Mokena, IL",IL,35230.18,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Missouri Public Service Commission,MO,26823.83,State,Bill Pintsak,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Arizona Department of Gaming,AZ,109403.15,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Fall River MA Police Department,MA,69668.04,Local SMG,Corey Andrade,unmatched,,,,,,
+xp,Charleston County School District,SC,64685.53,Local SMG,Andrew Collinsworth,unmatched,,,,,,
+xp,"Dutchess County NY, District Attorney’s Office",NY,60027.61,Local ENT,Territory 4a (open),unmatched,,,,,,
+xp,"Orion, MI",MI,53257.86,Local SMG,Brittany Greer,unmatched,,,,,,
+xp,"El Monte, CA",CA,39945.24,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Pasadena, CA",CA,39935.63,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Cypress-Fairbanks Independent School District,TX,36806.79,Local SMG,Local SMG Ter 6 (TX/OK/AR),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,St. John the Baptist Parish LA,LA,32584.47,Local SMG,Caleb Fort Jr,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Georgia Environmental Protection Division,GA,24946.5,State,Sarah Duncan,unmatched,,,,,,State accounts are not in the CS model rows
+xp,North Jersey Transportation Planning Authority,NJ,23334.06,Local SMG,Luke Mulvaney,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Washington Department of Corrections,WA,139794.28,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Energy Commission,CA,89258.56,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Missouri Department of Elementary and Secondary Education,MO,71337.62,State,Bill Pintsak,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Oklahoma Dept of Agriculture, Food and Forestry",OK,55382.73,State,Matt Russell,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Savage, MN",MN,44366.98,Local SMG,Jared Cummings,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Lawrence, KS",KS,41254.5,Local SMG,Jared Cummings,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,"Des Plaines, IL",IL,38637.78,Local SMG,Kimberley Steelmann,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Texas Ethics Commission,TX,29497.5,State,Gil Roy,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Minnesota Attorney General,MN,25748.88,State,Joe Spair,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Joplin, MO",MO,18305.0,Local SMG,Emery Herrschel,unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,Department of Veterans Affairs (VA),DC,6526703.59,Federal,Carmel Hinkle,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Department of Homeland Security (DHS),DC,2749501.31,Federal,Emily Boldt,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Office of the Assistant Secretary for Health (HHS OASH),DC,1117988.31,Federal,Allison Hamilton,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,District of Columbia,DC,725132.5,Federal,Allison Hamilton,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,Washington Department of Transportation,WA,301828.73,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Washington State Department of Health,WA,296031.42,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Washington State Patrol,WA,209512.36,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Utah Department of Corrections,UT,95340.39,State,Che Bustos,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Idaho Labor Department,ID,88765.39,State,Scott Mark,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Arizona Department of Corrections, Rehabilitation & Reentry",AZ,78444.3,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Oregon Department of Corrections,OR,72622.0,State,Todd Bowers,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Chino Valley Independent Fire District,CA,32930.63,Local SMG,Local SMG CA (Ter 8),unmatched,,,,,,ARR under $50K; the CS model lists Strategic ($50K and up) accounts
+xp,New Mexico Department of Justice,NM,22951.04,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Department of Licensing and Regulation,TX,226136.4,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Colorado Department of Natural Resources,CO,86432.01,State,Che Bustos,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Lottery Commission,TX,28897.72,State,Gil Roy,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Charitable Bingo,TX,0.0,State,TX State SAM (unconfirmed),unmatched,,,,,,allocated child record; State accounts are not in the CS model rows
+xp,Iowa Division of Information Technology,IA,511994.99,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Denver City and County, CO",CO,370850.21,Local ENT,David Cliff,unmatched,,,,,,
+xp,"Superior Court of California, County of San Francisco",CA,216759.24,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Health & Human Services Commission,TX,174839.04,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Ohio Workers' Compensation Bureau,OH,155215.0,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,Jefferson County KY,KY,72050.22,Local ENT,Carter Bradford,near miss,Jefferson County AL,AL,210798,"same name, different state",1.0,
+xp,Jefferson County KY,KY,72050.22,Local ENT,Carter Bradford,near miss,Jefferson County CO,CO,293168,"same name, different state",1.0,
+xp,Jefferson County KY,KY,72050.22,Local ENT,Carter Bradford,near miss,Jefferson County TN,TN,55277,"same name, different state",1.0,
+xp,"Minnesota Department of Children, Youth, and Families",MN,37261.94,State,Joe Spair,unmatched,,,,,,State accounts are not in the CS model rows
+xp,New Mexico Health Care Authority,NM,36674.93,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,New York State Department of Labor,NY,1601204.0,State,Benjamin Shor,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kentucky Cabinet for Health & Family Services (CHFS),KY,376479.91,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Department of Motor Vehicles,TX,330981.51,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Department of Transportation (TXDOT),TX,321374.86,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Florida Department of Health,FL,249098.5,State,Demi Washington,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Workforce Commission,TX,225902.6,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California State Teachers' Retirement System,CA,222944.53,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Massachusetts Department of Transportation,MA,214643.91,State,State SAM – Farnham seat (open),unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Public Health,CA,184370.67,State,Bill Anderson,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Kentucky Transportation Cabinet,KY,141520.44,State,State AE – KY/TN/AR,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Department of Public Safety,TX,138858.92,State,TX State SAM (unconfirmed),unmatched,,,,,,State accounts are not in the CS model rows
+xp,New Jersey Department of Children and Families,NJ,122505.28,State,Stephanie DelSignore,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Texas Commission on Law Enforcement,TX,120991.86,State,TX State SAM (unconfirmed),unmatched,,,,,,State accounts are not in the CS model rows
+xp,Nevada Department of Human Services,NV,64059.6,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Nevada Health Authority,NV,51688.96,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Louisiana Department of Health,LA,50147.46,State,Gil Roy,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Nevada Department of Motor Vehicles,NV,47919.55,State,Cameron Chadsey,unmatched,,,,,,State accounts are not in the CS model rows
+xp,"Robinhood Markets, Inc.",DC,2247327.45,Federal,Tom Gilliatt,unmatched,,,,,,Federal accounts are not in the CS model rows
+xp,California Franchise Tax Board,CA,0,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Missouri Department of Social Services,MO,0,State,Bill Pintsak,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Maryland Coordination Analysis Center,MD,0,State,Benjamin Shor,unmatched,,,,,,State accounts are not in the CS model rows
+xp,Wyoming Department of Environmental Quality,WY,0,State,Scott Mark,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Social Services,CA,0,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Transportation (Caltrans),CA,0,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+xp,California Department of Water Resources,CA,0,State,State AE – CA/HI,unmatched,,,,,,State accounts are not in the CS model rows
+csc,Pinellas County FL,FL,494365,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Charlotte NC,NC,224921,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Broward County FL,FL,220620,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Miami-Dade County - Information Technology Department,FL,189743,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Osceola County FL,FL,187582,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Winston-Salem, NC",NC,180030,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Miami Dade Sheriff's Office,FL,179334,Local ENT,Mel Soto,unmatched,,,,,,
+csc,New Hanover County NC,NC,173213,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Union County NC,NC,151943,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Port St Lucie, FL",FL,150166,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Guilford County NC,NC,134216,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Wake County NC,NC,129186,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Durham County NC,NC,120291,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Polk County FL,FL,118905,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Broward County FL, Sheriff's Office",FL,115570,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Beaufort County SC,SC,113670,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Orange County FL, Property Appraiser",FL,108756,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Sarasota County FL Sheriff’s Office,FL,100584,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"St Petersburg, FL",FL,91835,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Tampa FL,FL,90796,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Raleigh NC,NC,90001,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Lee County FL Sheriff’s Office,FL,85328,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Gaston County NC,NC,83061,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Cary NC,NC,82715,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Sarasota County FL,FL,80515,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Durham, NC",NC,79329,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Broward County State Attorney's Office,FL,76289,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Cabarrus County, NC",NC,74521,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Mecklenburg County NC,NC,68686,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Lexington County SC,SC,67716,Local ENT,Mel Soto,unmatched,,,,,,
+csc,Charlotte County FL,FL,60352,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Charleston County, SC",SC,52001,Local ENT,Mel Soto,unmatched,,,,,,
+csc,"Arlington, TX",TX,614317,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Fort Worth, TX",TX,551833,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"McKinney, TX",TX,206147,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"El Paso, TX",TX,190667,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Frisco, TX",TX,159869,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Plano TX,TX,149533,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Nueces County, TX",TX,140349,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Galveston County TX,TX,139378,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Lubbock TX,TX,123628,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Amarillo, TX",TX,120987,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Fort Bend County TX,TX,120519,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Denton County TX,TX,120471,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Hays County TX,TX,104257,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Montgomery County TX Sheriff’s Office,TX,99773,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Garland, TX",TX,98907,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Williamson County TX,TX,96886,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Brazoria County TX,TX,87981,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Brownsville, TX",TX,85288,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,El Paso TX Police Department,TX,79113,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Hidalgo County TX,TX,77297,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,"Grand Prairie, TX",TX,69537,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Bell County TX,TX,67464,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Collin County TX Sheriff's Office,TX,63518,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Workforce Solutions Gulf Coast,TX,61762,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Brazos County TX,TX,57399,Local ENT,Monica Hayden,unmatched,,,,,,
+csc,Atlanta GA,GA,286830,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Volusia County FL,FL,272066,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Fulton County GA,GA,260052,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Brevard County FL,FL,232604,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Jefferson County AL,AL,210798,Local ENT,Megan Boven,near miss,Jefferson County KY,KY,72050.22,"same name, different state",1.0,
+csc,Clayton County GA,GA,150310,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Clay County FL,FL,127113,Local ENT,Megan Boven,unmatched,,,,,,
+csc,"Birmingham, AL",AL,124382,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Shelby County AL,AL,117181,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Gwinnett County GA,GA,113617,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Marion County FL,FL,112733,Local ENT,Megan Boven,unmatched,,,,,,
+csc,"Hernando County, FL",FL,110015,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Jacksonville FL  Sheriff's Office,FL,99845,Local ENT,Megan Boven,unmatched,,,,,,
+csc,St Johns County FL,FL,97624,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Hillsborough County FL Sheriff’s Office,FL,90647,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Chatham County GA,GA,78284,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Baldwin County AL,AL,73063,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Volusia FL Sheriff’s Office,FL,70624,Local ENT,Megan Boven,unmatched,,,,,,
+csc,"Mobile, AL",AL,68349,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Montgomery County Probate Court,AL,66063,Local ENT,Megan Boven,unmatched,,,,,,
+csc,"Huntsville, AL",AL,57328,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Cherokee County GA,GA,56543,Local ENT,Megan Boven,unmatched,,,,,,
+csc,Seminole County FL Sheriff’s Office,FL,53063,Local ENT,Megan Boven,unmatched,,,,,,
+csc,"Virginia Beach Planning, VA",VA,502422,Local ENT,Mei Barahona,near miss,"Virginia Beach, VA",VA,502421.63,same state and ARR,1.0,
+csc,Prince George's County MD,MD,314514,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Baltimore MD,MD,259167,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Baltimore County MD,MD,207223,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,"Loudoun County, VA",VA,159413,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Arlington County VA,VA,149875,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Montgomery County - Police Department & Crime Lab,MD,138902,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,South Florida Water Management District,FL,132896,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,"Chesterfield County, VA",VA,129741,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Fairfax County VA,VA,128076,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Maryland-National Capital Park and Planning Commission,MD,108024,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Norfolk VA,VA,96741,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Henrico County VA,VA,90007,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,"Prince George's County, MD - Planning Dept",MD,88621,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,"Richmond, VA",VA,82349,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,"Prince George's County MD, Legislative Branch",MD,79411,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Prince George's County MD Police Department,MD,72112,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Passaic Valley Water Commission,NJ,64299,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Harford County MD,MD,62881,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Washington Suburban Sanitary Commission (WSSC),MD,54617,Local ENT,Mei Barahona,unmatched,,,,,,
+csc,Allegheny County PA,PA,481371,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Memphis TN,TN,277591,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Louisville KY,KY,274037,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,"Lexington-Fayette Urban County, KY",KY,206346,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Morris County NJ,NJ,182147,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,"Pittsburgh, PA",PA,181145,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Bergen County NJ,NJ,166549,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,"Knoxville, TN",TN,165366,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Newark NJ,NJ,145110,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Kent County DE,DE,135215,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Middlesex County NJ,NJ,131267,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,"Philadelphia PA, Water Department",PA,114913,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Passaic County NJ,NJ,98482,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Montgomery County PA,PA,92105,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,"Chattanooga, TN",TN,74507,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Camden County NJ,NJ,54899,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Somerset County NJ,NJ,52365,Local ENT,Kayla Azofeifa,unmatched,,,,,,
+csc,Houston TX,TX,981830,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,"Harris County TX, Metropolitan Transit Authority (METRO)",TX,663619,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Dallas TX,TX,640172,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Dallas County TX,TX,267507,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Harris County TX Sheriff's Office,TX,126240,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,"Harris County, TX",TX,92516,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Electric Reliability Council of Texas,TX,90019,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,St. Tammany Parish LA Sheriff’s Office,LA,72904,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Oklahoma County OK,OK,71448,Local ENT,Natalia Rodriguez,near miss,Oklahoma City OK,OK,300030.96,"similar name, same state",0.86,
+csc,Harris Center for Mental Health & IDD,TX,66219,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,"Harris County TX, Engineering Department",TX,65808,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Cleveland County OK,OK,64383,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Tulsa OK Police Department,OK,56038,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,San Antonio Water System,TX,53592,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,Jefferson Parish LA Sheriff’s Office,LA,51555,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,"Shreveport, LA",LA,50225,Local ENT,Natalia Rodriguez,unmatched,,,,,,
+csc,"Austin, TX",TX,762775,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Bexar County TX,TX,162735,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Westchester County NY BOL,NY,155075,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Westchester County NY Executive Branch,NY,134889,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Oneida County NY,NY,123519,Local ENT,Jose Moya,unmatched,,,,,,
+csc,"Nassau County, NY",NY,122811,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Rockland County NY,NY,117384,Local ENT,Jose Moya,unmatched,,,,,,
+csc,"Providence, RI",RI,103365,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Ulster County NY,NY,90816,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Erie County NY,NY,86031,Local ENT,Jose Moya,unmatched,,,,,,
+csc,"Buffalo, NY",NY,84042,Local ENT,Jose Moya,unmatched,,,,,,
+csc,"Albany County, NY",NY,69996,Local ENT,Jose Moya,unmatched,,,,,,
+csc,"Huntington, NY",NY,65747,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Austin Transit Partnership,TX,56552,Local ENT,Jose Moya,unmatched,,,,,,
+csc,Aurora CO,CO,498840,Local ENT,Cesar Gonzalez,near miss,"Aurora, IL",IL,278289.25,"same name, different state",1.0,
+csc,"St Louis, MO",MO,326765,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Hennepin County MN,MN,320284,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Jefferson County CO,CO,293168,Local ENT,Cesar Gonzalez,near miss,Jefferson County KY,KY,72050.22,"same name, different state",1.0,
+csc,Oakland County MI,MI,292138,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Clark County NV,NV,230589,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Kansas City, MO",MO,224234,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Las Vegas NV,NV,222613,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Phoenix, AZ",AZ,203566,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Maricopa County AZ,AZ,188441,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Grand Rapids, MI",MI,168201,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Lincoln, NE",NE,154436,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Detroit MI,MI,138909,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Colorado Springs CO,CO,129594,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Wichita, KS",KS,126738,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Weld County CO,CO,125792,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Las Vegas NV Police Department,NV,111801,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Boulder County CO,CO,103378,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Macomb County MI,MI,97499,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Dakota County MN,MN,97108,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Madison, WI",WI,91515,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Adams County CO,CO,88676,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Sioux Falls SD,SD,83879,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Douglas County CO,CO,78448,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Anoka County MN,MN,77679,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Dane County WI,WI,57568,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,"Genesee County, MI",MI,56342,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Polk County IA,IA,55047,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,St. Louis County MN,MN,51942,Local ENT,Cesar Gonzalez,unmatched,,,,,,
+csc,Fresno County CA,CA,426449,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Long Beach, CA",CA,313699,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Kern County CA,CA,267937,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,San Bernardino County CA,CA,235094,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Santa Barbara County CA,CA,231222,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Orange County CA,CA,180477,Local ENT,Mariana Jimenez,near miss,Orange County FL,FL,973617.97,"same name, different state",1.0,
+csc,Orange County Clerk Recorder,CA,176315,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Orange County CA Clerk of the Board,CA,143336,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Riverside, CA",CA,137354,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Fresno County CA, Department of Public Health",CA,129960,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Irvine, CA",CA,123440,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Stockton, CA",CA,122384,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Fresno, CA",CA,122098,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Sacramento, CA",CA,116718,Local ENT,Mariana Jimenez,near miss,"West Sacramento, CA",CA,30640.74,"similar name, same state",0.8,
+csc,Riverside County CA Sheriff’s Office,CA,110513,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Huntington Beach, CA",CA,108302,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Ventura County CA,CA,104115,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Sacramento County CA,CA,103083,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Monterey County CA,CA,102450,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"San Bernardino, CA",CA,98298,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Yolo County, CA",CA,78234,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Tulare County CA,CA,75655,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Fontana, CA",CA,72777,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,Santa Cruz County CA,CA,68590,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,East Bay Regional Park District,CA,57277,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Bakersfield, CA",CA,57273,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Modesto, CA",CA,54742,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,"Santa Ana, CA",CA,54636,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,San Luis Obispo County CA,CA,51435,Local ENT,Mariana Jimenez,unmatched,,,,,,
+csc,San Jose CA,CA,568403,Local ENT,German Rosales,unmatched,,,,,,
+csc,San Diego County CA,CA,479913,Local ENT,German Rosales,unmatched,,,,,,
+csc,San Mateo County CA,CA,362705,Local ENT,German Rosales,unmatched,,,,,,
+csc,Fremont CA,CA,268706,Local ENT,German Rosales,unmatched,,,,,,
+csc,Merced County CA,CA,256357,Local ENT,German Rosales,unmatched,,,,,,
+csc,San Joaquin County CA,CA,256013,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Alameda County, CA",CA,233871,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Contra Costa County, CA",CA,210372,Local ENT,German Rosales,unmatched,,,,,,
+csc,Solano County CA,CA,207490,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Contra Costa County CA, Recorder",CA,205825,Local ENT,German Rosales,unmatched,,,,,,
+csc,Stanislaus County CA,CA,204809,Local ENT,German Rosales,unmatched,,,,,,
+csc,"San Diego County CA, Live Well",CA,182670,Local ENT,German Rosales,unmatched,,,,,,
+csc,Santa Clara Valley Transportation Authority (VTA),CA,170743,Local ENT,German Rosales,unmatched,,,,,,
+csc,"El Dorado County, CA",CA,160353,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Marin County, CA",CA,159306,Local ENT,German Rosales,unmatched,,,,,,
+csc,"San Diego County CA, Treasurer Tax Collector",CA,145716,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Contra Costa County CA, Fire Protection Districts",CA,112693,Local ENT,German Rosales,unmatched,,,,,,
+csc,"San Diego, CA",CA,108101,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Contra Costa County CA, Health Services Department",CA,89155,Local ENT,German Rosales,unmatched,,,,,,
+csc,"San Mateo County CA, Assessor-County Clerk-Recorder-Elections Department (ACRE)",CA,85071,Local ENT,German Rosales,unmatched,,,,,,
+csc,"Alameda County CA, Sheriff's Office",CA,75970,Local ENT,German Rosales,unmatched,,,,,,
+csc,Solano County CA Sheriff’s Office,CA,60474,Local ENT,German Rosales,unmatched,,,,,,
+csc,"San Diego County CA, Employees Retirement Association",CA,53390,Local ENT,German Rosales,unmatched,,,,,,
+csc,"San Jose CA, Police Department",CA,53020,Local ENT,German Rosales,unmatched,,,,,,
+csc,Los Angeles County CA,CA,422976,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Mesa, AZ",AZ,396911,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Peoria, AZ",AZ,250695,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Los Angeles County - Office of County Counsel,CA,234517,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Pima County AZ,AZ,202102,Local ENT,Zury Molina,near miss,Yuma County AZ,AZ,38369.12,"similar name, same state",0.82,
+csc,Washoe County NV,NV,164042,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Los Angeles CA, Department of Water & Power",CA,161817,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Tempe, AZ",AZ,145812,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Tucson AZ,AZ,145194,Local ENT,Zury Molina,unmatched,,,,,,
+csc,North Las Vegas NV,NV,142467,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Los Angeles Unified School District,CA,138180,Local ENT,Zury Molina,near miss,San Juan Unified School District,CA,46554.9,"similar name, same state",0.81,
+csc,The Commission at the Los Angeles Airports (LAWA),CA,127008,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Reno, NV",NV,121231,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"San Francisco, CA",CA,106365,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Los Angeles CA, Department of Public Works",CA,90846,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"San Francisco City & County CA, Police Department",CA,90448,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"San Francisco City & County CA, Sheriff’s Office",CA,81877,Local ENT,Zury Molina,unmatched,,,,,,
+csc,"Los Angeles County CA, Department of Regional Planning",CA,77734,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Mohave County AZ,AZ,69613,Local ENT,Zury Molina,unmatched,,,,,,
+csc,San Francisco City & County CA,CA,66926,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Pinal County AZ,AZ,61801,Local ENT,Zury Molina,unmatched,,,,,,
+csc,Sound Transit WA,WA,903461,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Regional Transportation Commission of Southern Nevada (RTC),NV,642735,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,"Chicago IL, Transit Authority",IL,282897,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Los Angeles County Metropolitan Transportation Authority (Metro),CA,206129,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Orange County Transportation Authority,CA,179396,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Utah Transit Authority (UTA),UT,178575,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Alameda-Contra Costa Transit District,CA,136662,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,"Snohomish County WA, Public Transportation (CommTrans)",WA,132455,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,"Oregon Metro Council, OR",OR,113453,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Metropolitan Transportation Commission (MTC),CA,111313,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,"San Francisco Bay Area Rapid Transit District, CA (Transit District)",CA,98023,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Greater Orlando Aviation Authority,FL,92646,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Northern Indiana Commuter Transportation District,IN,84923,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Port of Oakland CA,CA,84165,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Trinity Metro Transit,TX,82176,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,North Texas Tollway Authority,TX,81997,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Pierce Transit WA,WA,67446,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,New Orleans Regional Transit Authority (RTA),LA,65451,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Pittsburgh Public Parking Authority,PA,64491,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Port of Long Beach CA,CA,62102,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Regional Transportation District CO,CO,60395,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Ada County ID Highway District,ID,56687,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Houston Galveston Area Council,TX,53416,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,Metropolitan Airports Commission,MN,52150,Local ENT,Ashley Wolfe,unmatched,,,,,,
+csc,"Portland, OR",OR,652213,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Snohomish County WA,WA,360137,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Multnomah County OR,OR,346291,Local ENT,Luis Odio,unmatched,,,,,,
+csc,"Anchorage, AK",AK,242149,Local ENT,Luis Odio,unmatched,,,,,,
+csc,"Spokane County, WA",WA,194242,Local ENT,Luis Odio,unmatched,,,,,,
+csc,"Kitsap County, WA",WA,190834,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Tacoma WA,WA,181961,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Thurston County WA,WA,180671,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Whatcom County WA,WA,138992,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Orange County Sanitation District,CA,120689,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Santa Clara Valley Water District,CA,116301,Local ENT,Luis Odio,unmatched,,,,,,
+csc,"Spokane, WA",WA,110644,Local ENT,Luis Odio,unmatched,,,,,,
+csc,California Electronic Recording Transaction Network Authority,CA,89911,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Marin Clean Energy (MCE),CA,85119,Local ENT,Luis Odio,unmatched,,,,,,
+csc,San Diego Community Power,CA,84434,Local ENT,Luis Odio,unmatched,,,,,,
+csc,WaterOne - KS,KS,73357,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Pioneer Community Energy,CA,62562,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Pierce County WA,WA,62402,Local ENT,Luis Odio,unmatched,,,,,,
+csc,Hawaii County HI,HI,60109,Local ENT,Luis Odio,unmatched,,,,,,
+csc,"Snohomish County WA, South Snohomish County Fire and Rescue RFA",WA,58033,Local ENT,Luis Odio,unmatched,,,,,,
+csc,"Chelan-Douglas Health District, WA",WA,51795,Local ENT,Luis Odio,unmatched,,,,,,
+csc,San Diego County Air Pollution Control District,CA,50530,Local ENT,Luis Odio,unmatched,,,,,,
+csc,King County WA,WA,1415037,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Chicago, IL",IL,795804,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Seattle, WA",WA,351718,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,Cook County IL Sheriff’s Office,IL,237434,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Cook County IL, Assessor",IL,167111,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,Indianapolis and Marion County,IN,145002,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,Cincinnati OH Police Department,OH,116920,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Indianapolis, IN",IN,101350,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Will County, IL",IL,91523,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"New York NY, City Council",NY,87074,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,DuPage County IL,IL,77956,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,McHenry County. IL,IL,76182,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,Cincinnati OH,OH,66187,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Cook County IL, Board of Review",IL,55613,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,"Cook County IL, Department of Public Health",IL,52894,Local ENT,Gar Haywood,unmatched,,,,,,
+csc,Hochatown,OK,274234,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Lewisville, TX",TX,239854,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Denton, TX",TX,156107,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Carrollton, TX",TX,154823,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Richardson, TX",TX,113842,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Broken Arrow, OK",OK,108924,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Addison, TX",TX,107898,Local SMG,Daniela Hernandez,near miss,"Addison, IL",IL,29962.13,"same name, different state",1.0,
+csc,"Anna, TX",TX,106707,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Sachse, TX",TX,105077,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Farmers Branch, TX",TX,102337,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Keller, TX",TX,92929,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Duncanville, TX",TX,91694,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Coppell, TX",TX,90065,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Princeton, TX",TX,85220,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Bedford, TX",TX,82860,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Burleson TX,TX,82178,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"University Park, TX",TX,81829,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Parker County TX,TX,72929,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Rockwall County TX,TX,72346,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Little Elm, TX",TX,67169,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Sunnyvale, TX",TX,66755,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Lancaster, TX",TX,66324,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Cherokee Nation Tribal Council,OK,64842,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Celina, TX",TX,63531,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"North Richland Hills, TX",TX,63340,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Weatherford, TX",TX,61727,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Mesquite, TX",TX,61514,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Aubrey, TX",TX,59296,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Rowlett TX,TX,56354,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"DeSoto, TX",TX,56224,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Seagoville, TX",TX,55775,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Glenn Heights, TX",TX,54408,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,"Prosper, TX",TX,53684,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Ellis County TX,TX,53429,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Allen TX,TX,52631,Local SMG,Daniela Hernandez,unmatched,,,,,,
+csc,Charleston SC,SC,112074,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,St. Charles Parish LA,LA,102717,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Chamblee, GA",GA,96050,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Brookhaven, GA",GA,92342,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Dorchester County SC,SC,88353,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Auburn AL,AL,87490,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Marietta, GA",GA,86611,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Rock Hill, SC",SC,82218,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Burlington, NC",NC,78983,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Chatham County, NC",NC,76808,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Smyrna, GA",GA,75764,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Jackson MS,MS,75592,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"South Fulton, GA",GA,73947,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"East Point, GA",GA,71889,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Troup County GA,GA,71359,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Savannah GA,GA,70804,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Martinsburg, WV",WV,70646,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Decatur, GA",GA,68797,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Wilson County NC,NC,68017,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Wake Forest, NC",NC,67443,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Pinehurst, NC",NC,66254,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Holly Springs, NC",NC,65964,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Haywood County, NC",NC,65175,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Henderson County,NC,60361,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Conyers, GA",GA,60178,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Greenville NC,NC,56706,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Mooresville, NC",NC,54490,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,Glynn County GA,GA,51389,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Goose Creek, SC",SC,50075,Local SMG,Luisana Durán,unmatched,,,,,,
+csc,"Cambridge, MA",MA,176733,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Columbia County NY,NY,173208,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"New Bedford, MA",MA,111788,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Hartford, CT",CT,97552,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Lansing MI,MI,95695,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Cheektowaga, NY",NY,91784,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Lynn, MA",MA,90172,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Saratoga Springs, NY",NY,80773,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Ann Arbor MI,MI,78039,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Dedham, MA",MA,74863,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Waukesha, WI",WI,71438,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Syracuse NY,NY,70746,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Tompkins County NY,NY,70506,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Steuben County NY,NY,69726,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Manitowoc, WI",WI,68164,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Cranston, RI",RI,67492,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,District of Columbia Water & Sewer Authority,DC,66496,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Danbury, CT",CT,65408,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Racine, WI",WI,63636,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Kenosha, WI",WI,63075,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Stamford, CT",CT,62243,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Janesville, WI",WI,61520,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Appleton, WI",WI,61189,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Kalamazoo, MI",MI,60326,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Council Bluffs, IA",IA,58532,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Wauwatosa, WI",WI,56292,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Pleasant Prairie, WI",WI,54720,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Somerville, MA",MA,54369,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,Manchester CT,CT,53406,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Johnson County, IA",IA,52120,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Scio, MI",MI,51017,Local SMG,Matt Pesek,unmatched,,,,,,
+csc,"Hollywood, FL",FL,297303,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Guadalupe County TX,TX,173808,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Punta Gorda, FL",FL,143452,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Odessa TX,TX,128252,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Plantation, FL",FL,127402,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Miami Beach FL,FL,121744,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Boerne, TX",TX,117935,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Round Rock, TX",TX,117703,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Georgetown, TX",TX,110712,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Midland, TX",TX,100618,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Killeen, TX",TX,95306,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Sunny Isles Beach FL,FL,89514,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Fort Myers FL,FL,89489,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Wellington, FL",FL,87818,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Leander, TX",TX,86730,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Liberty Hill, TX",TX,84426,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Davie, FL",FL,84101,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"San Marcos, TX",TX,81084,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Kyle, TX",TX,76829,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Sanibel, FL",FL,75863,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Boynton Beach, FL",FL,71772,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Lago Vista, TX",TX,71037,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Hutto TX,TX,70283,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Pompano Beach, FL",FL,65935,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Abilene, TX",TX,65458,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Coral Springs, FL",FL,65426,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Lighthouse Point FL,FL,60463,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Naples, FL",FL,59529,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Universal City, TX",TX,59512,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"South Miami, FL",FL,59495,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Converse, TX",TX,58512,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Pflugerville, TX",TX,57124,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Comal County TX,TX,50485,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Lauderhill, FL",FL,50224,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,"Edinburg, TX",TX,50019,Local SMG,Josef Vargas,unmatched,,,,,,
+csc,Alexandria VA,VA,172132,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Fairfax, VA",VA,143322,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Coastal Mississippi CVB,MS,141257,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Charles County MD,MD,112951,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Fort Smith, AR",AR,108514,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Albemarle County VA,VA,106109,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Winchester, VA",VA,103513,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Blount County TN,TN,102318,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Leesburg VA,VA,100342,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Beaumont, TX",TX,98177,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Rockville MD,MD,96964,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Frederick County VA,VA,94035,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"The Woodlands, TX",TX,91647,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"League City, TX",TX,79291,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Collierville, TN",TN,79243,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Annapolis, MD",MD,77813,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Galveston, TX",TX,77070,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Vienna, VA",VA,70633,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Worcester County MD,MD,69284,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Bellaire, TX",TX,64215,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Frederick, MD",MD,60882,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Pearland, TX",TX,59995,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Calvert County MD,MD,59106,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Loudoun County VA Sheriff’s Office,VA,58947,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Hampton, VA",VA,57242,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Gaithersburg, MD",MD,55739,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Jefferson County TN,TN,55277,Local SMG,Daniel Alpizar,near miss,Jefferson County KY,KY,72050.22,"same name, different state",1.0,
+csc,"Blacksburg, VA",VA,53907,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Hernando County School District,FL,52014,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,"Nacogdoches, TX",TX,50569,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Chapel Hill-Carrboro Schools,NC,50387,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Prince George County VA,VA,50250,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Cabarrus County Schools,NC,50231,Local SMG,Daniel Alpizar,unmatched,,,,,,
+csc,Minnetonka MN,MN,141312,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Dublin OH,OH,125061,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Rochester MN,MN,119087,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Allentown, PA",PA,108791,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Olmsted County MN,MN,105694,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Lower Merion, PA",PA,90816,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Bloomington MN,MN,88701,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Stearns County MN,MN,84466,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Lenexa, KS",KS,73890,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Lima OH,OH,72543,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Franklin Township (Somerset County), NJ",AR,71683,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Powell, OH",OH,61940,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Duluth, MN",MN,60325,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Schaumburg, IL",IL,57172,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,Radnor PA,PA,56419,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Hudson, OH",OH,55113,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Plymouth, MN",MN,52534,Local SMG,Daniela Castro,unmatched,,,,,,
+csc,"Palm Bay, FL",FL,150637,Local SMG,Rafael Sequeira,near miss,"Palmetto Bay, FL",FL,37079.24,"similar name, same state",0.8,
+csc,"Gainesville, FL",FL,127161,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Fort Pierce, FL",FL,121412,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"North Port, FL",FL,105738,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Fernandina Beach, FL",FL,103041,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"St Augustine, FL",FL,92869,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Deltona, FL",FL,89426,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Gulfport, FL",FL,88144,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"New Port Richey, FL",FL,83049,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Bradenton, FL",FL,76271,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Edgewater, FL",FL,71053,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Port Orange, FL",FL,65119,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Melbourne, FL",FL,56610,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,Gadsden County FL,FL,56107,Local SMG,Rafael Sequeira,unmatched,,,,,,
+csc,"Steamboat Springs, CO",CO,262382,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Centennial CO,CO,164530,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Summit County, CO",CO,156432,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Fairfax County Public Schools,VA,122191,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Laramie County, WY",WY,121800,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Westminster, CO",CO,92454,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Lakewood, CO",CO,91842,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Idaho Falls, ID",ID,88945,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Commerce City, CO",CO,86881,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Castle Pines, CO",CO,84688,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Fort Bend TX Independent School District,TX,82638,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Superior, CO",CO,81152,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Gillette WY,WY,80123,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Cheyenne, WY",WY,76691,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Montrose County, CO",CO,66053,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Durango, CO",CO,64482,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Garland Independent School District,TX,64455,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Englewood, CO",CO,64168,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Lee's Summit, MO",MO,63375,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Loudoun County Public Schools,VA,62667,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Dallas Independent School District,TX,60592,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Helena MT,MT,58420,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Brighton, CO",CO,57595,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Boulder CO,CO,57315,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Wentzville, MO",MO,57081,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Springfield MO,MO,55479,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Gunnison County CO,CO,54580,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Prince William County Public Schools,VA,53999,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Cody, WY",WY,52984,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Vail, CO",CO,52114,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,Teton County WY,WY,50467,Local SMG,Geklor Herrera,unmatched,,,,,,
+csc,"Bellevue, WA",WA,336714,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Renton WA,WA,275011,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Skagit County WA,WA,148238,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Olympia, WA",WA,133669,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Redmond WA,WA,119582,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Island County WA,WA,116589,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Auburn WA,WA,106721,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Wenatchee, WA",WA,105887,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Woodinville, WA",WA,103826,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"San Juan County, WA",WA,102416,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Lynnwood, WA",WA,102285,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Spokane Valley, WA",WA,100736,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Mason County, WA",WA,99152,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Richland, WA",WA,90180,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Federal Way WA,WA,89733,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Kittitas County, WA",WA,89636,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Hillsboro OR,OR,88174,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Yakima, WA",WA,86080,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Shoreline, WA",WA,82490,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Chelan County, WA",WA,81709,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Pasco, WA",WA,78513,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Grant County, WA",WA,74477,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Bremerton, WA",WA,72291,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Douglas County, WA",WA,71084,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Mount Vernon, WA",WA,69677,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Bellingham, WA",WA,66903,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Grays Harbor County, WA",WA,63785,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Mukilteo WA,WA,61774,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,"Port Townsend, WA",WA,60273,Local SMG,Jeremy Mendoza,unmatched,,,,,,
+csc,Roseville CA,CA,339450,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Imperial County CA,CA,165883,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Humboldt County CA,CA,146787,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Elk Grove, CA",CA,107982,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"City of Tracy, CA",CA,107866,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Murrieta, CA",CA,97101,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Jurupa Valley CA,CA,96486,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Placentia, CA",CA,95343,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Shasta County CA,CA,92065,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Nevada County CA,CA,87517,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Santa Rosa CA,CA,85538,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Redding, CA",CA,84298,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Dixon, CA",CA,84110,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Oceanside, CA",CA,84106,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Manteca, CA",CA,83249,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Banning, CA",CA,79243,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,San Benito County CA,CA,74751,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Temecula, CA",CA,72004,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Novato, CA",CA,71444,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Corona, CA",CA,68584,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Windsor, CA",CA,67512,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Eureka, CA",CA,67408,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Petaluma, CA",CA,64631,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Palm Desert, CA",CA,64459,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Folsom, CA",CA,60830,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Cathedral City, CA",CA,60439,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Lodi, CA",CA,57182,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,Glenn County CA,CA,56215,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"National City, CA",CA,56089,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Lassen County, CA",CA,55774,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Sausalito, CA",CA,53016,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Lake County, CA",CA,52370,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Chico, CA",CA,50779,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Costa Mesa, CA",CA,50117,Local SMG,Charlene Bustos,unmatched,,,,,,
+csc,"Carlsbad, CA",CA,240753,Local SMG,Cameron Pfeiffer,near miss,"Carlsbad, NM",NM,44055.58,"same name, different state",1.0,
+csc,"Beverly Hills, CA",CA,186078,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Santa Monica, CA",CA,164679,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"West Hollywood, CA",CA,162720,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Torrance, CA",CA,130933,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,Inglewood CA,CA,122391,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Calabasas, CA",CA,112484,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Claremont, CA",CA,99551,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"San Marcos, CA",CA,86343,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Pomona, CA",CA,86238,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Palmdale, CA",CA,82199,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,South Gate CA,CA,78826,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Lancaster, CA",CA,73698,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Commerce, CA",CA,71203,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Rosemead, CA",CA,67613,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,Cerritos CA,CA,65774,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Palos Verdes Estates, CA",CA,58162,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Malibu, CA",CA,56748,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"El Segundo, CA",CA,56288,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Glendora, CA",CA,55127,Local SMG,Cameron Pfeiffer,unmatched,,,,,,
+csc,"Santa Clara, CA",CA,189716,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Berkeley CA,CA,187688,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Walnut Creek CA,CA,179003,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"South San Francisco, CA",CA,136496,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Palo Alto CA,CA,136069,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Sunnyvale, CA",CA,133162,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Suisun City, CA",CA,100909,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"San Leandro, CA",CA,90653,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Oxnard Union High School District,CA,90089,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Oakland Unified School District,CA,89382,Local SMG,Alejandro Jimenez,near miss,San Juan Unified School District,CA,46554.9,"similar name, same state",0.83,
+csc,"Alameda, CA",CA,84848,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Martinez, CA",CA,83158,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Albany, CA",CA,80197,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Union City CA,CA,76064,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Redwood City, CA",CA,74231,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Hayward, CA",CA,72585,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"American Canyon, CA",CA,70323,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Burlingame, CA",CA,67341,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"San Mateo, CA",CA,64515,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Menlo Park, CA",CA,63274,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Hercules, CA",CA,63012,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Las Cruces Public Schools,NM,62138,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Danville, CA",CA,57941,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Coronado Unified School District,CA,57751,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Bellflower Unified School District,CA,57408,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Boulder Valley School District RE-2,CO,56982,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Nez Perce Tribe,ID,54969,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Fontana Unified School District,CA,54942,Local SMG,Alejandro Jimenez,near miss,San Juan Unified School District,CA,46554.9,"similar name, same state",0.86,
+csc,"Salt River Pima-Maricopa Indian Community, AZ",AZ,53447,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,"Piedmont, CA",CA,51524,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Los Angeles Unified School District Ethics Office,CA,50917,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Victor Valley Union High School District,CA,50010,Local SMG,Alejandro Jimenez,unmatched,,,,,,
+csc,Kauai County HI,HI,178373,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Santa Fe County NM,NM,170676,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Oro Valley AZ,AZ,143947,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Maui County HI,HI,126158,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Surprise, AZ",AZ,118238,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"West Jordan, UT",UT,111304,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Rio Rancho, NM",NM,97146,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Taos County NM,NM,88908,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Lehi City, UT",UT,85729,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Los Alamos County, NM",NM,79881,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Marana, AZ",AZ,79709,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Sedona, AZ",AZ,79210,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Sitka, AK",AK,75557,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Kingman, AZ",AZ,75465,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Queen Creek AZ,AZ,73924,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Sandoval County NM,NM,73637,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Douglas County NV,NV,70334,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Las Cruces, NM",NM,64099,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Angel Fire, NM",NM,59613,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"El Mirage, AZ",AZ,57903,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Cochise County AZ,AZ,57471,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Coconino County, AZ",AZ,57364,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Kenai Peninsula Borough, AK",AK,54788,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Taos, NM",NM,51895,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Carson City, NV",NV,51493,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Elko County NV,NV,51243,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,"Avondale, AZ",AZ,50686,Local SMG,Jose Munoz,unmatched,,,,,,
+csc,Ontario,CA,134410,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,Goleta CA,CA,113429,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Santa Barbara, CA",CA,95957,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Rialto, CA",CA,79587,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Vacaville, CA",CA,67631,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Solvang, CA",CA,66590,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Visalia, CA",CA,66360,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Barstow, CA",CA,60939,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Thousand Oaks, CA",CA,57123,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Delano, CA",CA,56793,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Chino, CA",CA,55266,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,Rancho Cucamonga CA,CA,53307,Local SMG,Alonso Solis,unmatched,,,,,,
+csc,"Camarillo, CA",CA,52825,Local SMG,Alonso Solis,unmatched,,,,,,
