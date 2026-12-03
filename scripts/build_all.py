@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STEPS = [
     ("pipeline", ["tiering/update_whole_team_map.py"]),
+    ("salesforce", ["scripts/sync_salesforce.py"]),
     ("extract", ["scripts/extract_csc.py"]),
     ("join", ["scripts/join_csc_xp.py"]),
     ("validate", ["scripts/validate_territories.py"]),

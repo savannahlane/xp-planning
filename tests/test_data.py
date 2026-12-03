@@ -84,6 +84,8 @@ class NoCustomerData(unittest.TestCase):
         rows = common.read_page()["rows"]
         csc = json.loads((ROOT / "data" / "csc_coverage.json").read_text())["accounts"]
         names = {r["acct"] for r in rows} | {a["account"] for a in csc if isinstance(a, dict) and a.get("account")}
+        if common.SALESFORCE.exists():
+            names |= {a["acct"] for a in json.loads(common.SALESFORCE.read_text())["accounts"]}
         allowed = {n.lower() for n in json.loads((ROOT / "data" / "us_states.json").read_text())["names"].values()}
         allowed |= {t["name"].lower() for t in common.load_territories()}
         leaked = sorted(n for n in names if len(n) >= 4 and n.lower() not in allowed and n.lower() in self.low)
@@ -94,6 +96,8 @@ class NoCustomerData(unittest.TestCase):
         self.assertIsNone(re.search(r"\bARR\b", self.text), "the word ARR appears in served files")
         self.assertIsNone(re.search(r"\$\s?\d", self.text), "a dollar figure appears in served files")
         arrs = {str(int(round(r["arr"]))) for r in common.read_page()["rows"] if r["arr"] >= 10000}
+        if common.SALESFORCE.exists():
+            arrs |= {str(int(round(a["arr"]))) for a in json.loads(common.SALESFORCE.read_text())["accounts"] if a["arr"] >= 10000}
         hits = sorted(a for a in arrs if re.search(r"(?<![\d.])" + a + r"(?![\d.])", self.text))
         self.assertEqual(hits, [], "an account's ARR value appears in served files")
 
@@ -126,6 +130,21 @@ class Validation(unittest.TestCase):
         for r in common.read_page()["rows"]:
             if r["state"] == "DC":
                 self.assertEqual(r["book"], "federal", r["acct"])
+
+
+class Salesforce(unittest.TestCase):
+    def test_sync_is_one_to_one_and_current_follows_it(self):
+        if not common.SALESFORCE.exists():
+            self.skipTest("no Salesforce import")
+        rows = common.read_page()["rows"]
+        ids = [r["sfid"] for r in rows if r.get("sfid")]
+        self.assertEqual(len(ids), len(set(ids)), "one Salesforce account matched to two model rows")
+        self.assertGreater(len(ids), 400)
+        for r in rows:
+            if r.get("sfxp"):
+                self.assertEqual(common.current_xp(r), r["sfxp"], r["acct"])
+            else:
+                self.assertEqual(common.current_xp(r), r["cur"], r["acct"])
 
 
 class AssetVersions(unittest.TestCase):

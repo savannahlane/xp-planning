@@ -28,7 +28,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    CSC_JOINED, DATA, HTML, SAM_AE, VALIDATION_JSON, is_open_ae, is_open_xp, load_territories, read_page,
+    CSC_JOINED, DATA, HTML, SALESFORCE, SAM_AE, VALIDATION_JSON, current_csc, current_xp, is_open_ae, is_open_xp,
+    load_territories, read_page,
 )
 
 BEGIN, END = "/*DATA-BEGIN*/", "/*DATA-END*/"
@@ -45,10 +46,10 @@ def build_groups(rows: list[dict]) -> list[dict]:
     for r in rows:
         m = match.get((r["acct"], r["state"]))
         key = (
-            r["state"] or "", r["segment"] or "", r["side"] or "", r["person"] or "", r["cur"] or "",
+            r["state"] or "", r["segment"] or "", r["side"] or "", r["person"] or "", current_xp(r) or "",
             r["newxp"] or "", r["book"] or "", r["mterr"] or "", r["mstat"] or "",
             1 if r.get("alloc") else 0, 1 if r.get("pipe") else 0,
-            1 if m else 0, (m or {}).get("csc_today", "") or "", (m or {}).get("csc_seat", "") or "",
+            1 if (m or r.get("sfcsc")) else 0, current_csc(r, m), (m or {}).get("csc_seat", "") or "",
             (m or {}).get("manager", "") or "",
         )
         groups[key] += 1
@@ -84,11 +85,12 @@ def public_validation(v: dict) -> dict:
 def build_blocks(page: dict) -> str:
     rows = page["rows"]
     dash = {
-        "open_xp": sorted({r[k] for r in rows for k in ("cur", "newxp") if r[k] and is_open_xp(r[k])}),
+        "open_xp": sorted({x for r in rows for x in (current_xp(r), r["newxp"]) if x and is_open_xp(x)}),
         "open_ae": sorted({r["person"] for r in rows if is_open_ae(r["person"])}),
         "sam_ae": sorted({r["person"] for r in rows if SAM_AE.search(r["terr"] or "")}),
         "xp_order": page.get("order", []),
         "as_of": json.loads((DATA / "territories.json").read_text())["as_of"],
+        "salesforce_as_of": json.loads(SALESFORCE.read_text())["source"]["xp_as_of"][:10] if SALESFORCE.exists() else "",
     }
     return "\n".join([
         f"const GROUPS = {compact(build_groups(rows))};",

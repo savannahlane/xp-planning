@@ -595,7 +595,7 @@ function wire() {
 }
 
 readUrl();
-$("#asof").innerHTML = `Territory model as of ${esc(DASH.as_of)} | CS alignment doc joined by account name | <a href="#checks" id="dqlink"></a>`;
+$("#asof").innerHTML = `Territory model as of ${esc(DASH.as_of)} | ${DASH.salesforce_as_of ? `Current XP and CSC from Salesforce, ${esc(DASH.salesforce_as_of)}` : "CS alignment doc joined by account name"} | <a href="#checks" id="dqlink"></a>`;
 renderQuality();
 render();
 wire();

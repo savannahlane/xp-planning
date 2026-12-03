@@ -19,8 +19,12 @@
 | Accounts whose segment has no book | FAIL | 1 | KY, segment 'Private Sector' |
 | Territories with zero accounts | FAIL | 1 | local_ent: NorCal, HI |
 | Accounts with a blank state | PASS | 0 |  |
-| XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted) | INFO | 383 | both 28, XP only 348, CSC only 0, neither 0; 227 have no row in the CS model |
+| XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted) | INFO | 383 | both 72, XP only 304, CSC only 0, neither 0; 182 have no row in the CS model and no CSC on the Salesforce roster |
 | CS model has_XP flag disagrees with our XP assignment (matched accounts) | PASS | 0 | plus 6 CS model rows flagged has_XP=1 that match no XP account (see data/join_review.csv) |
+| Current XP and CSC come from Salesforce | INFO | 456 | 456 of 465 accounts matched the XP report of 2026-12-03 14:19; XP differs from the model's own current XP on 43; 73 have a CSC on the roster of 2026-12-03 14:19 |
+| US accounts with an XP in Salesforce that the model does not have | FAIL | 28 | Federal 2, Local ENT 10, Local SMG 10, State 6 |
+| Model accounts not found in the Salesforce XP report | INFO | 9 | Local ENT 1, Local SMG 1, Private Sector 1, State 6 |
+| Market segment differs from Salesforce (the model's segment is kept) | INFO | 9 | model Local SMG, Salesforce Local ENT 9 |
 | CSC to XP join | INFO | 156 | 156 matched of 465 XP accounts (33.6%); 309 XP and 691 CS rows unmatched; 286 Canada rows left out |
 
 ## Conflicts you already knew about
@@ -60,25 +64,25 @@
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | AK, WA | state | 3 | $396K | 0 | 3 | 0 | 0 | $0K | 3 |
 | OR, ID, NV | state | 8 | $484K | 0 | 8 | 0 | 0 | $0K | 8 |
-| CA, HI | state | 14 | $1.51M | 0 | 10 | 0 | 0 | $0K | 14 |
-| AZ, UT | state | 8 | $694K | 0 | 8 | 0 | 0 | $0K | 8 |
-| NM, TX | state | 7 | $384K | 0 | 7 | 0 | 0 | $0K | 7 |
-| CO, WY, MT | state | 5 | $308K | 0 | 4 | 0 | 0 | $0K | 5 |
-| KS, NE, OK, ND, SD | state | 7 | $842K | 0 | 7 | 0 | 0 | $0K | 7 |
+| CA, HI | state | 14 | $1.51M | 4 | 6 | 0 | 0 | $0K | 9 |
+| AZ, UT | state | 8 | $694K | 1 | 7 | 0 | 0 | $0K | 7 |
+| NM, TX | state | 7 | $384K | 2 | 5 | 0 | 0 | $0K | 5 |
+| CO, WY, MT | state | 5 | $308K | 1 | 3 | 0 | 0 | $0K | 4 |
+| KS, NE, OK, ND, SD | state | 7 | $842K | 1 | 6 | 0 | 0 | $0K | 6 |
 | MN, WI, IA | state | 6 | $190K | 0 | 6 | 0 | 0 | $0K | 6 |
 | MO, IL, AR | state | 5 | $203K | 0 | 4 | 0 | 0 | $0K | 5 |
-| GA, AL, TN, MS, NC, SC | state | 7 | $648K | 0 | 7 | 0 | 0 | $0K | 7 |
-| FL, LA | state | 4 | $505K | 0 | 4 | 0 | 0 | $0K | 4 |
+| GA, AL, TN, MS, NC, SC | state | 7 | $648K | 2 | 5 | 0 | 0 | $0K | 5 |
+| FL, LA | state | 4 | $505K | 1 | 3 | 0 | 0 | $0K | 3 |
 | KY, MI, OH, IN, WV, VA, MD, DE, PA | state | 3 | $218K | 0 | 3 | 0 | 0 | $0K | 3 |
-| NY, NJ | state | 3 | $259K | 0 | 3 | 0 | 0 | $0K | 3 |
+| NY, NJ | state | 3 | $259K | 1 | 2 | 0 | 0 | $0K | 2 |
 | CT, MA, RI, VT, NH, ME | state | 3 | $139K | 0 | 3 | 0 | 0 | $0K | 3 |
 | Ben Shor (SAM) | state | 2 | $1.60M | 0 | 1 | 0 | 0 | $0K | 2 |
-| Bill Anderson (SAM) | state | 14 | $3.94M | 0 | 14 | 0 | 0 | $0K | 14 |
+| Bill Anderson (SAM) | state | 14 | $3.94M | 4 | 10 | 0 | 0 | $0K | 10 |
 | Gil Roy (SAM) | state | 6 | $307K | 0 | 6 | 0 | 0 | $0K | 6 |
 | Open SAM seat (Farnham list) | state | 8 | $2.61M | 0 | 8 | 0 | 0 | $0K | 8 |
 | TX State SAM (unconfirmed) | state | 4 | $326K | 0 | 4 | 0 | 0 | $0K | 4 |
 | AK, WA, OR | local_ent | 1 | $230K | 0 | 1 | 0 | 0 | $0K | 1 |
-| SoCal, AZ, NV, NM | local_ent | 4 | $456K | 0 | 4 | 0 | 0 | $0K | 3 |
+| SoCal, AZ, NV, NM | local_ent | 4 | $456K | 1 | 3 | 0 | 0 | $0K | 2 |
 | CO, UT, ID, MT, WY | local_ent | 2 | $702K | 0 | 2 | 0 | 0 | $0K | 1 |
 | ND, SD, NE, KS, OK | local_ent | 2 | $329K | 0 | 2 | 0 | 0 | $0K | 2 |
 | MN, WI, IA | local_ent | 6 | $923K | 0 | 6 | 0 | 0 | $0K | 1 |
@@ -86,25 +90,25 @@
 | OH, WV, VA, DE, MD, KY | local_ent | 8 | $2.94M | 1 | 7 | 0 | 0 | $0K | 2 |
 | NY, NJ, PA, CT, RI, MA, VT, NH, ME | local_ent | 5 | $391K | 1 | 4 | 0 | 0 | $0K | 1 |
 | FL, GA | local_ent | 12 | $2.85M | 1 | 11 | 0 | 0 | $0K | 4 |
-| NC, SC | local_ent | 3 | $440K | 0 | 3 | 0 | 0 | $0K | 2 |
-| LA, MO, MS, AL, TN, AR | local_ent | 8 | $1.96M | 1 | 7 | 0 | 0 | $0K | 4 |
+| NC, SC | local_ent | 3 | $440K | 1 | 2 | 0 | 0 | $0K | 1 |
+| LA, MO, MS, AL, TN, AR | local_ent | 8 | $1.96M | 2 | 6 | 0 | 0 | $0K | 3 |
 | TX | local_ent | 8 | $2.61M | 3 | 5 | 0 | 0 | $0K | 0 |
-| Federal | federal | 10 | $21.81M | 0 | 10 | 0 | 0 | $0K | 10 |
-| CA | local_mm | 36 | $3.72M | 4 | 32 | 0 | 0 | $0K | 7 |
-| WA, AK | local_mm | 7 | $760K | 2 | 5 | 0 | 0 | $0K | 4 |
+| Federal | federal | 10 | $21.81M | 10 | 0 | 0 | 0 | $0K | 0 |
+| CA | local_mm | 36 | $3.72M | 6 | 30 | 0 | 0 | $0K | 5 |
+| WA, AK | local_mm | 7 | $760K | 3 | 4 | 0 | 0 | $0K | 3 |
 | OR, ID, NV, HI | local_mm | 4 | $528K | 0 | 4 | 0 | 0 | $0K | 1 |
-| AZ, UT | local_mm | 7 | $556K | 0 | 7 | 0 | 0 | $0K | 2 |
-| CO, WY, MT, NM | local_mm | 7 | $602K | 2 | 5 | 0 | 0 | $0K | 3 |
-| TX, OK, AR, LA | local_mm | 10 | $961K | 1 | 9 | 0 | 0 | $0K | 5 |
-| KS, NE, SD, ND | local_mm | 5 | $712K | 0 | 5 | 0 | 0 | $0K | 2 |
+| AZ, UT | local_mm | 7 | $556K | 1 | 6 | 0 | 0 | $0K | 1 |
+| CO, WY, MT, NM | local_mm | 7 | $602K | 3 | 4 | 0 | 0 | $0K | 2 |
+| TX, OK, AR, LA | local_mm | 10 | $961K | 2 | 8 | 0 | 0 | $0K | 4 |
+| KS, NE, SD, ND | local_mm | 5 | $712K | 1 | 4 | 0 | 0 | $0K | 1 |
 | MN, IA, WI | local_mm | 6 | $563K | 0 | 6 | 0 | 0 | $0K | 1 |
-| IL, MO, IN | local_mm | 17 | $1.06M | 1 | 16 | 0 | 0 | $0K | 10 |
-| MI, OH | local_mm | 7 | $367K | 0 | 7 | 0 | 0 | $0K | 5 |
+| IL, MO, IN | local_mm | 17 | $1.06M | 4 | 13 | 0 | 0 | $0K | 7 |
+| MI, OH | local_mm | 7 | $367K | 2 | 5 | 0 | 0 | $0K | 3 |
 | GA, AL, MS | local_mm | 9 | $687K | 2 | 7 | 0 | 0 | $0K | 1 |
-| FL | local_mm | 23 | $2.31M | 5 | 18 | 0 | 0 | $0K | 7 |
+| FL | local_mm | 23 | $2.31M | 6 | 17 | 0 | 0 | $0K | 6 |
 | NC, SC, KY, WV, VA, TN | local_mm | 5 | $438K | 0 | 5 | 0 | 0 | $0K | 2 |
 | Northeast | local_mm | 6 | $595K | 1 | 5 | 0 | 0 | $0K | 4 |
-| CA, HI | local_mm | 9 | $468K | 2 | 7 | 0 | 0 | $0K | 6 |
+| CA, HI | local_mm | 9 | $468K | 3 | 6 | 0 | 0 | $0K | 5 |
 | West | local_mm | 1 | $181K | 0 | 1 | 0 | 0 | $0K | 0 |
 | South Central | local_mm | 3 | $577K | 0 | 3 | 0 | 0 | $0K | 3 |
 | Midwest | local_mm | 4 | $347K | 0 | 4 | 0 | 0 | $0K | 1 |
@@ -112,7 +116,7 @@
 | Northeast | local_mm | 4 | $213K | 0 | 4 | 0 | 0 | $0K | 4 |
 | Edu West | local_mm | 6 | $366K | 0 | 6 | 0 | 0 | $0K | 3 |
 | Edu East | local_mm | 2 | $120K | 1 | 1 | 0 | 0 | $0K | 1 |
-| **All countable** | | 383 | $73.74M | 28 | 348 | 0 | 0 | $0K | 227 |
+| **All countable** | | 383 | $73.74M | 72 | 304 | 0 | 0 | $0K | 182 |
 
 ## CSC join
 

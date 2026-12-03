@@ -187,6 +187,28 @@ Run it after any change to the XP map or the CSV. To add State, add the same CS 
 
 ---
 
+## Salesforce: today's XP and CSC
+
+Two Salesforce report exports set the page's **Current** view:
+
+- *Account Team-Experience Partners*: each account's XP team member, segment, state and Account ID.
+- *Acct Roster-For Updating Territories*: each account's CSC and CSC territory, by Account ID.
+
+When there are new exports:
+
+    pip install openpyxl     # once; only this step needs it
+    python3 scripts/import_salesforce.py "<Account Team-Experience Partners.xlsx>" "<Acct Roster-For Updating Territories.xlsx>"
+    python3 scripts/build_all.py
+
+`import_salesforce.py` keeps only the accounts in the XP report, joined to the roster on Account ID, in `data/salesforce.json`
+(names and ARR; never served). `sync_salesforce.py` (a `build_all.py` step) matches them to the model one to one, on name and
+state (Federal on name only, because the model puts Federal in DC), and stamps `sfid`, `sfxp`, `sfcsc`, `sfcterr`, `sfseg` on
+each matched row. Current XP is `sfxp` where present, else `cur`; Current CSC is `sfcsc` where present, else the CS doc's CSC
+(`common.current_xp`, `common.current_csc`). The model's `cur`, `newxp`, AE, segment and ARR are not changed, and Proposed is
+not changed. Every difference is in `data/salesforce_reconcile.md`: XP moves, segment differences, model accounts Salesforce
+does not have, and Salesforce XP accounts the model does not have (these are not added, because the model has no AE for them).
+`XP_ALIAS` in `sync_salesforce.py` maps Salesforce spellings to the model's (Andrew OBrien is Andy O'Brien).
+
 ## The 2027 territory plan (a guess)
 
 State and Local SMG in `data/territories.json` are a guess written 2026-12-03 for review, not a plan the team supplied:
