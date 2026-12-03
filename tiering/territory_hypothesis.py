@@ -1,89 +1,57 @@
-"""The 2027 territory hypothesis: today's accounts grouped into the territories the team proposed.
+"""Assign every account to a territory, from data/territories.json.
 
-State and Local ENT territories are the regions in the hypothesis. State AE territories
-are the state pods, each owning the AE accounts in its states. Ben's SAM accounts are the
-one State SAM territory. Local ENT regions split California into northern and southern
-by county or city. SMG is grouped by geography into the planned counts.
+State, Local ENT and Federal territories are data: data/territories.json is the one
+source of truth, read here and by the page. Local MM (Local SMG) territories are not part
+of that hypothesis and keep the definition they had: accounts split into core, special
+district (SD) and education (Edu) by name, then grouped by balanced k-means on the state
+each account sits in, into the planned counts in SMG_GROUPS. Their records are written to
+data/territories_local_mm.json so every consumer reads territories from files.
 
-update_whole_team_map.py calls assign() to stamp `mterr` on each account, to pack the
-territories into XP seats, and to name the CSC manager on each account from the Local CS
-capacity model.
+Each account row gets
+  book    state | local_ent | local_mm | federal, from its segment ("" for a segment with
+          no book, which is reported rather than guessed)
+  mterr   the territory id, or "" when the account has no single territory
+  mstat   ok | none | ambiguous | substate_unassigned | no_state | no_book
+  mcand   the territory ids it could sit in, set only when mstat is ambiguous or
+          substate_unassigned
 
-Method
-  1. State AE: an account takes the territory whose state list holds its state. A state
-     listed by a named AE's pod goes to that pod even where another row lists it too (OH
-     goes to the OH, IN, PA pod, not the IA, KY, MI row). A state no row lists goes to the
-     nearest row. The other State SAM lists (Anderson, Farnham, Roy, TX unconfirmed) are not
-     in the hypothesis, so their accounts are grouped by state like any AE account.
-  2. State SAM: Benjamin Shor's accounts, the one SAM territory in the hypothesis.
-  3. Local ENT: an account takes the region that holds its state. California splits into
-     northern and southern by county or city name.
-  4. SMG accounts split three ways first. Edu is a school district, college or university.
-     SD is a special district (water, transit, fire, housing, port and similar). Core is the
-     rest. This reading of SD and Edu is an assumption. Core, SD and Edu are grouped by
-     balanced k-means on the state each account sits in, starting at a current seat, and
-     numbered west to east.
-  5. A territory with no accounts on the XP map is not built.
-  6. Enterprise territories (State and Local ENT) are packed into 12 XP seats and
-     midmarket territories into 12, by balanced grouping on where the territories sit.
-  7. An account on the map takes the CS leader of the CS roster account it matches: the
-     same name, or failing that the same state and the same ARR to the dollar. A Local
-     account under $50K ARR that is not on the roster is on an open Select seat, whose
-     leader is named.
+Rules, applied in order
+  1. A named_accounts territory takes the accounts its selector names (Ben's SAM accounts)
+     out of the geographic territories in the same book.
+  2. Otherwise a geographic territory takes an account whose state it lists. A state listed
+     by two territories in one book is ambiguous and is not resolved here. A state no
+     territory in the book lists is "none".
+  3. A state split below state level (California in Local ENT) needs the account's region
+     from data/ca_regions.csv. A blank region leaves the account substate_unassigned.
+  4. Allocated child records follow the same rules as any account.
 
-Accounts under one state are split among territories by count only; where to draw the
-line inside a state is not decided.
+Nothing here picks a winner between overlapping territories or guesses a region.
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import math
 import re
-import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA = ROOT / "data"
+TERRITORIES_JSON = DATA / "territories.json"
+LOCAL_MM_JSON = DATA / "territories_local_mm.json"
+CA_REGIONS_CSV = DATA / "ca_regions.csv"
 AE_CSV = HERE / "ae_territories.csv"
-CS_CSV = HERE / "local_cs_accounts.csv"
 
-# State AE rows: (name, states, named AE or None). A named AE's row claims its states
-# first, so it keeps a state another row also lists.
-STATE_TERRITORIES = [
-    ("AK, WA, OR", ["AK", "WA", "OR"], None),
-    ("CA, HI", ["CA", "HI"], None),
-    ("AZ, NM, NV", ["AZ", "NM", "NV"], None),
-    ("CO, UT", ["CO", "UT"], None),
-    ("KS, NE, OK", ["KS", "NE", "OK"], None),
-    ("WI, MN", ["WI", "MN"], None),
-    ("IA, KY, MI", ["IA", "KY", "MI"], None),
-    ("TX", ["TX"], None),
-    ("OH, IN, PA", ["OH", "IN", "PA"], "Bettsy Desjarlais"),
-    ("FL, LA", ["FL", "LA"], "Demi Washington"),
-    ("VA, MD, WV, NC, SC", ["VA", "MD", "WV", "NC", "SC"], "Grant Samson"),
-    ("NY, NJ, DE, MA, RI, VT, CT, NH", ["NY", "NJ", "DE", "MA", "RI", "VT", "CT", "NH"], "Stephanie DelSignore"),
-]
-SAM_TERRITORY = ("NY, VA, MD (Ben's SAM accounts)", ["NY", "VA", "MD"], "Benjamin Shor")
-
-LOCAL_ENT_TERRITORIES = [
-    ("AK, WA, OR", ["AK", "WA", "OR"]),
-    ("Northern California, HI", ["CA-N", "HI"]),
-    ("Southern California, AZ, NV, NM", ["CA-S", "AZ", "NV", "NM"]),
-    ("CO, UT, ID, MT, WY", ["CO", "UT", "ID", "MT", "WY"]),
-    ("ND, SD, NE, KS, OK", ["ND", "SD", "NE", "KS", "OK"]),
-    ("MN, WI, IA", ["MN", "WI", "IA"]),
-    ("IL, IN, MI", ["IL", "IN", "MI"]),
-    ("OH, WV, VA, DE, MD, KY", ["OH", "WV", "VA", "DE", "MD", "KY"]),
-    ("NY, NJ, PA, CT, RI, MA, VT, NH, ME", ["NY", "NJ", "PA", "CT", "RI", "MA", "VT", "NH", "ME"]),
-    ("FL, GA", ["FL", "GA"]),
-    ("NC, SC", ["NC", "SC"]),
-    ("LA, MO, MS, AL, TN, AR", ["LA", "MO", "MS", "AL", "TN", "AR"]),
-    ("TX", ["TX"]),
-]
-SOUTH_CA = re.compile(
-    r"Los Angeles|Glendale|Riverside|Orange|San Diego|Long Beach|Pasadena|Santa Ana|Anaheim|"
-    r"Irvine|Newport Beach|Ventura|Santa Barbara|San Bernardino|Imperial|Burbank", re.I)
+BOOK_OF_SEGMENT = {
+    "State": "state",
+    "Local ENT": "local_ent",
+    "Local SMG": "local_mm",
+    "Federal": "federal",
+}
+BOOKS = ("state", "local_ent", "local_mm", "federal")
 
 # SMG groups: (group, planned count, id prefix, label)
 SMG_GROUPS = [
@@ -91,17 +59,9 @@ SMG_GROUPS = [
     ("SMG SD", 7, "sd", "SD"),
     ("SMG Edu", 2, "edu", "Edu"),
 ]
-SEATS = {"ent": 12, "smg": 12}
-SEAT_LABEL = {"ent": "Enterprise", "smg": "Midmarket"}
 
-SAM_PERSONS = {
-    "Bill Anderson", "State SAM – Farnham seat (open)", "Gil Roy",
-    "Benjamin Shor", "TX State SAM (unconfirmed)",
-}
 SEAT_COUNTS = {"Local SMG CA (Ter 8)": 4, "Local SMG Ter 6 (TX/OK/AR)": 3, "Local SMG FL (Ter 4)": 2}
 NOT_A_SEAT = {"Not on maps provided"}
-STRATEGIC_FLOOR = 50_000
-SELECT_LEADER = {"Local ENT": "Jessica Hurst", "Local SMG": "Michelle Middleton"}
 
 EDU = re.compile(r"school|universit|college|\bisd\b|independent school|unified|education|campus", re.I)
 SD = re.compile(
@@ -186,41 +146,6 @@ def extra_seeds(points, seeds, n):
     return seeds
 
 
-def norm(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
-
-
-def attach_cs_leaders(rows: list[dict]) -> None:
-    """Set row["csl"] to the CS leader of the account, or "" when there is none."""
-    with CS_CSV.open(newline="") as f:
-        cs = [dict(r, arr=float(r["arr"])) for r in csv.DictReader(f)]
-    by_name = {norm(c["account"]): c for c in cs if c["segment"] != "Canada"}
-    by_state_arr = defaultdict(list)
-    for c in cs:
-        if c["segment"] != "Canada":
-            by_state_arr[(c["state"], round(c["arr"]))].append(c)
-    used: set[int] = set()
-    pending = []
-    for r in rows:
-        r["csl"] = ""
-        if r["segment"] not in ("State", "Local ENT", "Local SMG") or r.get("alloc"):
-            continue
-        c = by_name.get(norm(r["acct"]))
-        if c is not None and id(c) not in used:
-            used.add(id(c))
-            r["csl"] = c["leader"]
-        else:
-            pending.append(r)
-    for r in pending:
-        hits = [c for c in by_state_arr.get((r["state"], round(r["arr"])), []) if id(c) not in used]
-        if len(hits) == 1:
-            used.add(id(hits[0]))
-            r["csl"] = hits[0]["leader"]
-        elif r["segment"] in SELECT_LEADER and r["arr"] < STRATEGIC_FLOOR:
-            r["csl"] = SELECT_LEADER[r["segment"]]
-
-
 def seat_seeds(rs, assigned):
     by_person = defaultdict(list)
     for r in rs:
@@ -235,85 +160,82 @@ def seat_seeds(rs, assigned):
     return out
 
 
-def local_key(r: dict) -> str:
-    if r["state"] == "CA":
-        return "CA-S" if SOUTH_CA.search(r["acct"]) else "CA-N"
-    return r["state"]
+
+def load_territories(path: Path = TERRITORIES_JSON) -> list[dict]:
+    """Read and check the authored territories. Raises on a malformed file."""
+    data = json.loads(path.read_text())
+    seen = set()
+    for t in data["territories"]:
+        for key in ("id", "name", "book", "type", "states"):
+            if key not in t:
+                raise RuntimeError(f"{path.name}: territory {t.get('id', t)!r} has no {key}")
+        if t["id"] in seen:
+            raise RuntimeError(f"{path.name}: duplicate territory id {t['id']!r}")
+        seen.add(t["id"])
+        if t["book"] not in BOOKS:
+            raise RuntimeError(f"{path.name}: {t['id']} has unknown book {t['book']!r}")
+        if t["type"] not in ("geographic", "named_accounts"):
+            raise RuntimeError(f"{path.name}: {t['id']} has unknown type {t['type']!r}")
+        if t["type"] == "named_accounts" and "selector" not in t:
+            raise RuntimeError(f"{path.name}: {t['id']} is named_accounts and has no selector")
+    return data["territories"]
 
 
-def state_ae_index(rows_ae: list[dict]) -> list[str]:
-    claim = {}
-    for name, states, owner in sorted(STATE_TERRITORIES, key=lambda t: t[2] is None):
-        for st in states:
-            claim.setdefault(st, name)
-    centroid = {name: wmean([CENTER[s] for s in states]) for name, states, _ in STATE_TERRITORIES}
-    out = []
-    for r in rows_ae:
-        name = claim.get(r["state"])
-        if name is None:
-            name = min(centroid, key=lambda n: dist(centroid[n], CENTER[r["state"]]))
-        out.append(name)
-    return out
+def load_ca_regions(path: Path = CA_REGIONS_CSV) -> dict[str, str]:
+    """account -> NorCal or SoCal. Blank regions are left out."""
+    if not path.exists():
+        return {}
+    with path.open(newline="") as f:
+        rows = csv.DictReader(l for l in f if not l.startswith("#"))
+        out = {}
+        for r in rows:
+            region = (r["region"] or "").strip()
+            if region and region not in ("NorCal", "SoCal"):
+                raise RuntimeError(f"{path.name}: {r['account']!r} has region {region!r}; use NorCal or SoCal")
+            if region:
+                out[r["account"]] = region
+        return out
 
 
-def assign(rows: list[dict]) -> dict:
-    """Stamp `mterr` on every row and return the territory list and the XP seats."""
+def place(row: dict, book_terrs: list[dict], ca_regions: dict[str, str]) -> tuple[str, str, list[str]]:
+    """(mterr, mstat, mcand) for one row in a non-MM book."""
+    overlay = [t["id"] for t in book_terrs
+               if t["type"] == "named_accounts"
+               and row.get(t["selector"]["field"]) == t["selector"]["equals"]]
+    if len(overlay) == 1:
+        return overlay[0], "ok", []
+    if len(overlay) > 1:
+        return "", "ambiguous", overlay
+    if not row.get("state"):
+        return "", "no_state", []
+    geo = [t for t in book_terrs if t["type"] == "geographic"]
+    hits = [t["id"] for t in geo if row["state"] in t["states"]]
+    if not hits:
+        split = [t for t in geo if any(s["state"] == row["state"] for s in t.get("substates", []))]
+        if split:
+            region = ca_regions.get(row["acct"])
+            if not region:
+                return "", "substate_unassigned", [t["id"] for t in split]
+            hits = [t["id"] for t in split
+                    if any(s["state"] == row["state"] and s["region"] == region for s in t["substates"])]
+    if len(hits) == 1:
+        return hits[0], "ok", []
+    if not hits:
+        return "", "none", []
+    return "", "ambiguous", hits
+
+
+def assign_local_mm(rows: list[dict]) -> list[dict]:
+    """Group Local SMG accounts into the planned SMG territories and return their records."""
     assigned = load_assigned()
+    mm = {g[0]: [] for g in SMG_GROUPS}
     for r in rows:
-        r["mterr"] = "fed" if r["segment"] == "Federal" else ""
-    attach_cs_leaders(rows)
+        if r["book"] == "local_mm" and not r.get("alloc") and r["state"] in CENTER:
+            mm["SMG Edu" if EDU.search(r["acct"]) else "SMG SD" if SD.search(r["acct"]) else "SMG Core"].append(r)
 
-    state_ae, state_sam, local, smg = [], [], [], {g[0]: [] for g in SMG_GROUPS}
-    for r in rows:
-        if r.get("alloc") or r["segment"] == "Federal" or r["state"] not in CENTER:
-            continue
-        r["pt"] = CENTER[r["state"]]
-        if r["segment"] == "State":
-            (state_sam if r["person"] == SAM_TERRITORY[2] else state_ae).append(r)
-        elif r["segment"] == "Local ENT":
-            local.append(r)
-        elif r["segment"] == "Local SMG":
-            smg["SMG Edu" if EDU.search(r["acct"]) else "SMG SD" if SD.search(r["acct"]) else "SMG Core"].append(r)
-
-    order, label, seg, group_of = [], {}, {}, {}
-    built_count = {}
-
-    def adopt(tid, rs, text, model_seg, group):
-        if not rs:
-            return
-        order.append(tid)
-        label[tid] = text
-        seg[tid] = model_seg
-        group_of[tid] = group
-        for r in rs:
-            r["mterr"] = tid
-
-    names = [t[0] for t in STATE_TERRITORIES]
-    by_state_name = defaultdict(list)
-    for r, n in zip(state_ae, state_ae_index(state_ae)):
-        by_state_name[n].append(r)
-    for i, name in enumerate(names):
-        adopt(f"st-{i + 1}", by_state_name.get(name, []), f"State · {name}", "State", "State AE")
-    built_count["State AE"] = (sum(1 for n in names if by_state_name.get(n)), len(names))
-    adopt("st-sam", state_sam, f"State SAM · {SAM_TERRITORY[0]}", "State", "State SAM")
-    built_count["State SAM"] = (1 if state_sam else 0, 1)
-
-    claim = {}
-    for name, states in LOCAL_ENT_TERRITORIES:
-        for k in states:
-            claim[k] = name
-    by_local = defaultdict(list)
-    for r in local:
-        key = local_key(r)
-        if key not in claim:
-            raise RuntimeError(f"No Local ENT region for {r['acct']!r} ({key})")
-        by_local[claim[key]].append(r)
-    for i, (name, _) in enumerate(LOCAL_ENT_TERRITORIES):
-        adopt(f"lent-{i + 1}", by_local.get(name, []), f"Local ENT · {name}", "Local enterprise", "Local ENT")
-    built_count["Local ENT"] = (sum(1 for n, _ in LOCAL_ENT_TERRITORIES if by_local.get(n)), len(LOCAL_ENT_TERRITORIES))
-
+    records, mm_ids = [], {}
     for g, n, prefix, text in SMG_GROUPS:
-        rs = smg[g]
+        rs = mm[g]
         pts = [r["pt"] for r in rs]
         seats = sorted(seat_seeds(rs, assigned), key=lambda s: -s[0])
         seeds = extra_seeds(pts, [pt for _, pt in seats[:n]], n)
@@ -323,48 +245,53 @@ def assign(rows: list[dict]) -> dict:
         built = sorted({rank[j] for j in labels})
         if len(built) != n:
             raise RuntimeError(f"{g}: planned {n} territories, built {len(built)}")
-        built_count[g] = (len(built), n)
         for i in built:
-            tid = f"{prefix}-{i + 1}"
+            tid = f"{prefix}-{i + 1:02d}"
             mine = [r for r, j in zip(rs, labels) if rank[j] == i]
-            adopt(tid, mine, f"{text} {i + 1}", "Midmarket", g)
-    order.append("fed")
-    label["fed"] = "Federal"
-    seg["fed"] = "Federal"
+            for r in mine:
+                r["mterr"], r["mstat"] = tid, "ok"
+            mm_ids[tid] = mine
+            records.append({
+                "id": tid, "name": f"{text} {i + 1}", "book": "local_mm", "type": "named_accounts",
+                "states": sorted({r["state"] for r in mine}), "group": g,
+                "managed_by": "tiering/territory_hypothesis.py",
+                "notes": f"Accounts grouped by balanced k-means on state, west to east. {g}: {n} planned.",
+            })
 
     by_state = defaultdict(Counter)
     for r in rows:
-        if not r.get("alloc") and r["mterr"] and r["mterr"] != "fed":
-            by_state[(r["segment"], r["state"])][r["mterr"]] += 1
+        if r["book"] == "local_mm" and not r.get("alloc") and r["mterr"]:
+            by_state[r["state"]][r["mterr"]] += 1
     for r in rows:
-        if r.get("alloc") and r["segment"] != "Federal" and not r["mterr"]:
-            hits = by_state.get((r["segment"], r["state"]))
+        if r["book"] == "local_mm" and r.get("alloc") and not r["mterr"]:
+            hits = by_state.get(r["state"])
             if hits:
-                r["mterr"] = hits.most_common(1)[0][0]
+                r["mterr"], r["mstat"] = hits.most_common(1)[0][0], "ok"
+    return records
 
-    info = {}
-    for tid in order:
-        if tid == "fed":
-            continue
-        mine = [r for r in rows if r["mterr"] == tid and not r.get("alloc")]
-        states = Counter(r["state"] for r in mine)
-        # A SAM list is not a place, so it sits where most of its accounts do.
-        pt = CENTER[states.most_common(1)[0][0]] if group_of[tid] == "State SAM" else wmean([r["pt"] for r in mine])
-        info[tid] = {"n": len(mine), "band": "smg" if seg[tid] == "Midmarket" else "ent", "states": states, "pt": pt}
 
-    seats = []
-    for band, k in SEATS.items():
-        ids = [t for t in order if t in info and info[t]["band"] == band]
-        items = [(info[t]["n"], info[t]["pt"]) for t in ids]
-        seeds = extra_seeds([p for _, p in items], [max(items)[1]], k)
-        labels, centers = balanced_groups(items, seeds, slack=1.05)
-        members = defaultdict(list)
-        for t, j in zip(ids, labels):
-            members[j].append(t)
-        used = sorted((j for j in range(k) if members[j]), key=lambda j: centers[j][1])
-        if len(used) != k:
-            raise RuntimeError(f"{band}: planned {k} seats, built {len(used)}")
-        for pos, j in enumerate(used):
-            seats.append({"id": f"{band}{pos + 1}", "band": band, "label": f"{SEAT_LABEL[band]} {pos + 1}",
-                          "terr": sorted(members[j], key=order.index)})
-    return {"order": order, "label": label, "seg": seg, "seats": seats, "built": built_count}
+def assign(rows: list[dict]) -> dict:
+    """Stamp book, mterr, mstat and mcand on every row. Return the Local MM records."""
+    territories = load_territories()
+    ca_regions = load_ca_regions()
+    by_book = {b: [t for t in territories if t["book"] == b] for b in BOOKS}
+
+    for r in rows:
+        r.pop("csl", None)
+        r["book"] = BOOK_OF_SEGMENT.get(r["segment"], "")
+        r["mterr"], r["mstat"] = "", "ok"
+        r.pop("mcand", None)
+        if r["state"] in CENTER and not r.get("alloc") and r["book"] != "federal":
+            r["pt"] = CENTER[r["state"]]
+        if not r["book"]:
+            r["mstat"] = "no_book"
+        elif r["book"] != "local_mm":
+            r["mterr"], r["mstat"], cand = place(r, by_book[r["book"]], ca_regions)
+            if cand:
+                r["mcand"] = cand
+
+    records = assign_local_mm(rows)
+    for r in rows:
+        if r["book"] == "local_mm" and not r["mterr"]:
+            r["mstat"] = "no_state" if not r["state"] else "none"
+    return {"local_mm": records}

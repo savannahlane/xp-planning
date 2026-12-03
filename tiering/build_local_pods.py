@@ -79,10 +79,11 @@ def norm(s: str) -> str:
 
 def load_page() -> dict:
     src = INDEX.read_text()
-    m = re.search(r"const PAGE = (\{.*?\});\nconst ROWS_ALL", src, re.S)
-    if not m:
+    i = src.find("const PAGE = ")
+    if i < 0:
         sys.exit("Could not find the PAGE literal in index.html")
-    return json.loads(m.group(1))
+    page, _ = json.JSONDecoder().raw_decode(src, i + len("const PAGE = "))
+    return page
 
 
 def extract_cs_doc(doc_path: Path) -> None:

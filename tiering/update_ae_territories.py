@@ -65,7 +65,8 @@ def load_territories(path: Path) -> dict[str, dict]:
 
 def extract_page(source: str) -> dict:
     start = source.index("const PAGE = ") + len("const PAGE = ")
-    return json.loads(source[start : source.index(";\nconst ROWS_ALL", start)])
+    page, _ = json.JSONDecoder().raw_decode(source, start)
+    return page
 
 
 def render_block(territories: dict[str, dict]) -> str:
@@ -99,16 +100,17 @@ def main() -> None:
             "AEs on the map with no row in ae_territories.csv: " + ", ".join(missing)
         )
 
-    if BEGIN not in source or END not in source:
-        raise RuntimeError(f"index.html is missing the {BEGIN} / {END} markers")
-    source = re.sub(
-        re.escape(BEGIN) + r".*?" + re.escape(END),
-        lambda _: render_block(territories),
-        source,
-        count=1,
-        flags=re.S,
-    )
-    HTML.write_text(source)
+    if BEGIN in source and END in source:
+        source = re.sub(
+            re.escape(BEGIN) + r".*?" + re.escape(END),
+            lambda _: render_block(territories),
+            source,
+            count=1,
+            flags=re.S,
+        )
+        HTML.write_text(source)
+    else:
+        print("index.html has no AE_TERRITORY block (the coverage dashboard does not show it); checked the CSV only.")
 
     mapped = [ae for ae, t in territories.items() if t["states"]]
     print(

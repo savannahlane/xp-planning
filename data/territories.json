@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "as_of": "2026-12-03",
+  "source": "Territory hypothesis supplied by the team for State and Local ENT. Edit this file to change a territory; every script and the page read it from here.",
+  "scope": "State, Local ENT and Federal. Local MM (Local SMG) territories are not part of this hypothesis and are unchanged; the pipeline writes them to data/territories_local_mm.json.",
+  "fields": {
+    "id": "Stable key stamped on each account as mterr.",
+    "book": "state | local_ent | local_mm | federal",
+    "type": "geographic: every account in the listed states (and substates) belongs. named_accounts: only the accounts the selector names, taken out of the geographic territories.",
+    "states": "Two-letter state codes. A named_accounts territory lists the states the team gave, for reference; its accounts are chosen by the selector, not by state.",
+    "substates": "Optional. A state split below state level: {state, region}. Which region an account sits in comes from data/ca_regions.csv.",
+    "selector": "Optional, named_accounts only: {field, equals} matched against the account row."
+  },
+  "territories": [
+    {"id": "st-01", "name": "AK, WA, OR", "book": "state", "type": "geographic", "states": ["AK", "WA", "OR"], "notes": ""},
+    {"id": "st-02", "name": "CA, HI", "book": "state", "type": "geographic", "states": ["CA", "HI"], "notes": ""},
+    {"id": "st-03", "name": "AZ, NM, NV", "book": "state", "type": "geographic", "states": ["AZ", "NM", "NV"], "notes": ""},
+    {"id": "st-04", "name": "CO, UT", "book": "state", "type": "geographic", "states": ["CO", "UT"], "notes": ""},
+    {"id": "st-05", "name": "KS, NE, OK", "book": "state", "type": "geographic", "states": ["KS", "NE", "OK"], "notes": ""},
+    {"id": "st-06", "name": "WI, MN", "book": "state", "type": "geographic", "states": ["WI", "MN"], "notes": ""},
+    {"id": "st-07", "name": "IA, KY, MI, OH", "book": "state", "type": "geographic", "states": ["IA", "KY", "MI", "OH"], "notes": "OH is also listed in OH, IN, PA (st-09), as supplied."},
+    {"id": "st-08", "name": "TX", "book": "state", "type": "geographic", "states": ["TX"], "notes": ""},
+    {"id": "st-09", "name": "OH, IN, PA", "book": "state", "type": "geographic", "states": ["OH", "IN", "PA"], "notes": "OH is also listed in IA, KY, MI, OH (st-07), as supplied."},
+    {"id": "st-10", "name": "FL, LA", "book": "state", "type": "geographic", "states": ["FL", "LA"], "notes": ""},
+    {"id": "st-11", "name": "VA, MD, WV, NC, SC", "book": "state", "type": "geographic", "states": ["VA", "MD", "WV", "NC", "SC"], "notes": ""},
+    {"id": "st-12", "name": "NY, VA, MD (Ben's SAM accounts)", "book": "state", "type": "named_accounts", "states": ["NY", "VA", "MD"], "selector": {"field": "person", "equals": "Benjamin Shor"}, "notes": "Named-account overlay, not a geographic territory. 'Ben' is read as Benjamin Shor, the only SAM row for a Ben in the account data."},
+    {"id": "st-13", "name": "NY, NJ, DE, MA, RI, VT, CT, NH", "book": "state", "type": "geographic", "states": ["NY", "NJ", "DE", "MA", "RI", "VT", "CT", "NH"], "notes": ""},
+
+    {"id": "lent-01", "name": "AK, WA, OR", "book": "local_ent", "type": "geographic", "states": ["AK", "WA", "OR"], "notes": ""},
+    {"id": "lent-02", "name": "NorCal, HI", "book": "local_ent", "type": "geographic", "states": ["HI"], "substates": [{"state": "CA", "region": "NorCal"}], "notes": "California accounts join NorCal or SoCal only through data/ca_regions.csv."},
+    {"id": "lent-03", "name": "SoCal, AZ, NV, NM", "book": "local_ent", "type": "geographic", "states": ["AZ", "NV", "NM"], "substates": [{"state": "CA", "region": "SoCal"}], "notes": "California accounts join NorCal or SoCal only through data/ca_regions.csv."},
+    {"id": "lent-04", "name": "CO, UT, ID, MT, WY", "book": "local_ent", "type": "geographic", "states": ["CO", "UT", "ID", "MT", "WY"], "notes": ""},
+    {"id": "lent-05", "name": "ND, SD, NE, KS, OK", "book": "local_ent", "type": "geographic", "states": ["ND", "SD", "NE", "KS", "OK"], "notes": ""},
+    {"id": "lent-06", "name": "MN, WI, IA", "book": "local_ent", "type": "geographic", "states": ["MN", "WI", "IA"], "notes": ""},
+    {"id": "lent-07", "name": "IL, IN, MI", "book": "local_ent", "type": "geographic", "states": ["IL", "IN", "MI"], "notes": ""},
+    {"id": "lent-08", "name": "OH, WV, VA, DE, MD, KY", "book": "local_ent", "type": "geographic", "states": ["OH", "WV", "VA", "DE", "MD", "KY"], "notes": ""},
+    {"id": "lent-09", "name": "NY, NJ, PA, CT, RI, MA, VT, NH, ME", "book": "local_ent", "type": "geographic", "states": ["NY", "NJ", "PA", "CT", "RI", "MA", "VT", "NH", "ME"], "notes": ""},
+    {"id": "lent-10", "name": "FL, GA", "book": "local_ent", "type": "geographic", "states": ["FL", "GA"], "notes": ""},
+    {"id": "lent-11", "name": "NC, SC", "book": "local_ent", "type": "geographic", "states": ["NC", "SC"], "notes": ""},
+    {"id": "lent-12", "name": "LA, MO, MS, AL, TN, AR", "book": "local_ent", "type": "geographic", "states": ["LA", "MO", "MS", "AL", "TN", "AR"], "notes": ""},
+    {"id": "lent-13", "name": "TX", "book": "local_ent", "type": "geographic", "states": ["TX"], "notes": ""},
+
+    {"id": "fed", "name": "Federal", "book": "federal", "type": "geographic", "states": ["DC"], "notes": "DC is Federal. The Federal book is unchanged by this update."}
+  ]
+}

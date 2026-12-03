@@ -1,0 +1,13 @@
+# Which half of California each Local ENT account sits in.
+# region is NorCal or SoCal. Leave it blank and the account stays in the CA unassigned bucket.
+# The repo has no county or city field for these accounts, so no region is filled in.
+account,state,region
+"Glendale, CA",CA,
+Greater Los Angeles County Vector Control District CA,CA,
+"Los Angeles County CA, Board of Supervisors",CA,
+Los Angeles County Sanitation District,CA,
+"Los Angeles, CA",CA,
+"Oakland, CA",CA,
+Placer County CA,CA,
+Riverside County CA,CA,
+Sonoma County CA,CA,
