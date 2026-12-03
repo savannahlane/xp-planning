@@ -185,6 +185,10 @@ Run it after any change to the XP map or the CSV. To add State, add the same CS 
 
 ---
 
+## Proposed territory plan (a guess)
+
+`python3 scripts/propose_territories.py` writes `data/territories_proposed.json` and `data/territories_proposed.md`: 14 State AE + 5 State SAM, 13 Local ENT, 24 core + 7 SD + 2 Edu, with every state owned in each set. It is a proposal for review. The page and the pipeline do not read it, and `data/territories.json` is not changed. To adopt it, copy the State entries into `data/territories.json` after review. It is not part of `build_all.py`.
+
 ## Run order after a batch of edits
 
 ```

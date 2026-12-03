@@ -126,5 +126,43 @@ class Validation(unittest.TestCase):
                 self.assertEqual(r["book"], "federal", r["acct"])
 
 
+class ProposedTerritories(unittest.TestCase):
+    """data/territories_proposed.json is a guess for review; these keep it honest."""
+
+    def setUp(self):
+        self.p = load("territories_proposed.json")
+        self.t = self.p["territories"]
+        self.states = sorted(s for s in load("us_states.json")["names"] if s != "DC")
+
+    def count(self, book, role):
+        return sum(1 for t in self.t if t["book"] == book and t["role"] == role)
+
+    def test_headcount(self):
+        self.assertEqual(self.count("state", "AE"), 14)
+        self.assertEqual(self.count("state", "SAM"), 5)
+        self.assertEqual(self.count("local_ent", "AE"), 13)
+        self.assertEqual(self.count("local_mm", "AE"), 24)
+        self.assertEqual(self.count("local_mm", "SD"), 7)
+        self.assertEqual(self.count("local_mm", "Edu"), 2)
+
+    def test_every_state_has_an_owner_in_each_set(self):
+        sets = {"state AE": ("state", "AE"), "local ENT": ("local_ent", "AE"), "SMG core": ("local_mm", "AE"),
+                "SMG SD": ("local_mm", "SD"), "SMG Edu": ("local_mm", "Edu")}
+        for label, (book, role) in sets.items():
+            covered = set()
+            for t in self.t:
+                if t["book"] == book and t["role"] == role and not t.get("selector"):
+                    covered |= set(t["states"]) | {x["state"] for x in t.get("substates", [])}
+            self.assertEqual([s for s in self.states if s not in covered], [], label)
+
+    def test_state_ae_territories_do_not_overlap(self):
+        seen = [s for t in self.t if t["book"] == "state" and t["role"] == "AE" for s in t["states"]]
+        self.assertEqual(sorted(seen), self.states)
+
+    def test_labelled_as_a_proposal_and_real_file_untouched(self):
+        self.assertTrue(self.p["status"].startswith("PROPOSAL"))
+        self.assertEqual(len([t for t in load("territories.json")["territories"] if t["book"] == "state"]), 13)
+
+
 if __name__ == "__main__":
     unittest.main()
