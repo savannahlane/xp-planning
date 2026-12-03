@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the account data against the territory model and the CSC join.
 
-Inputs   index.html PAGE.rows, data/territories.json (+ territories_local_mm.json),
+Inputs   tiering/xp_map.json rows, data/territories.json,
          data/csc_xp_joined.json
 Outputs  data/validation.json   what the page's Data quality panel shows
          data/validation.md     the same, readable
@@ -32,6 +32,10 @@ from common import (  # noqa: E402
 )
 
 KNOWN_STATE_GAP = "ID MT WY ND SD MO AR MS AL TN GA ME".split()
+FIFTY = sorted(set(json.loads((Path(__file__).resolve().parent.parent / "data" / "us_states.json").read_text())["names"]) - {"DC"})
+# (label, book, Local MM group or None): each set should give every one of the 50 states an owner.
+SETS = [("State", "state", None), ("Local ENT", "local_ent", None), ("SMG core", "local_mm", "SMG Core"),
+        ("SMG SD", "local_mm", "SMG SD"), ("SMG Edu", "local_mm", "SMG Edu")]
 SCENARIOS = ("current", "proposed")
 
 
@@ -107,6 +111,36 @@ def main() -> int:
             "fail" if seen else "pass", len(seen),
             (f"{total} accounts in {', '.join(sorted(seen))}" if seen else "Every state with accounts is listed in a territory"))
 
+    for label, book, group in SETS:
+        if group is None:
+            continue
+        listed = {x for t in territories if t["book"] == book and t.get("group") == group for x in t["states"]}
+        seen = Counter(r["state"] for r in rows if r["book"] == book and r.get("smg") == group and r["state"] and r["state"] not in listed)
+        gaps.setdefault(book, []).extend({"state": st, "group": group, "accounts": n, "countable": n, "arr": 0.0} for st, n in sorted(seen.items()))
+        add(f"coverage_gap_{group.lower().replace(' ', '_')}", f"States in the data with no {label} territory",
+            "fail" if seen else "pass", len(seen),
+            (f"{sum(seen.values())} accounts in {', '.join(sorted(seen))}" if seen else "Every state with accounts is listed in a territory"))
+
+    def owned(book, group):
+        out = set()
+        for t in territories:
+            if t["book"] == book and t["type"] == "geographic" and t.get("group") == group:
+                out |= set(t["states"]) | {x["state"] for x in t.get("substates", [])}
+        return out
+    no_owner = {label: [st for st in FIFTY if st not in owned(book, group)] for label, book, group in SETS}
+    add("every_state_has_a_territory", "Each of the 50 states has a territory in State, Local ENT, SMG core, SMG SD and SMG Edu",
+        "fail" if any(no_owner.values()) else "pass", sum(len(v) for v in no_owner.values()),
+        "; ".join(f"{k}: {', '.join(v)}" for k, v in no_owner.items() if v) or "No state is without a territory (DC is Federal)")
+
+    def seats(book, kind, group=None):
+        return sum(t.get("seats", 1) for t in territories
+                   if t["book"] == book and t["type"] == kind and t.get("group") == group)
+    heads = {"State AE": seats("state", "geographic"), "State SAM": seats("state", "named_accounts"),
+             "Local ENT AE": seats("local_ent", "geographic"), "SMG core": seats("local_mm", "geographic", "SMG Core"),
+             "SMG SD": seats("local_mm", "geographic", "SMG SD"), "SMG Edu": seats("local_mm", "geographic", "SMG Edu")}
+    add("headcount", "AE seats the territories plan for", "info", sum(heads.values()),
+        ", ".join(f"{k} {v}" for k, v in heads.items()))
+
     state_known = [r for r in rows if r["book"] == "state" and r["state"] in KNOWN_STATE_GAP]
     known = {
         "state_book_states_you_listed_as_uncovered": KNOWN_STATE_GAP,
@@ -117,18 +151,20 @@ def main() -> int:
                      if any(r["state"] == s for r in state_known)},
         "states_in_that_list_with_no_state_accounts": [s for s in KNOWN_STATE_GAP if not any(r["state"] == s for r in state_known)],
         "other_uncovered_state_book_states": [g["state"] for g in gaps["state"] if g["state"] not in KNOWN_STATE_GAP],
+        "still_uncovered": [g["state"] for g in gaps["state"] if g["state"] in KNOWN_STATE_GAP],
     }
 
     # 2. States listed by more than one territory in a book.
     dup, overlay_overlap = [], []
-    for book in ("state", "local_ent", "federal"):
+    for book, group in (("state", None), ("local_ent", None), ("federal", None),
+                        ("local_mm", "SMG Core"), ("local_mm", "SMG SD"), ("local_mm", "SMG Edu")):
         listing = defaultdict(list)
         for t in territories:
-            if t["book"] == book and t["type"] == "geographic":
+            if t["book"] == book and t["type"] == "geographic" and t.get("group") == group:
                 for s in t["states"]:
                     listing[s].append(t["id"])
         dup += [{"book": book, "state": s, "territories": ids, "names": [by_id[i]["name"] for i in ids],
-                 "accounts": sum(1 for r in rows if r["book"] == book and r["state"] == s)}
+                 "accounts": sum(1 for r in rows if r["book"] == book and r["state"] == s and r.get("smg") == group)}
                 for s, ids in sorted(listing.items()) if len(ids) > 1]
         for t in territories:
             if t["book"] == book and t["type"] == "named_accounts":
@@ -232,6 +268,8 @@ def main() -> int:
         "unassigned": orphan_rows,
         "segment_book_mismatch": mismatch,
         "empty_territories": empty,
+        "states_with_no_territory": no_owner,
+        "headcount": heads,
         "blank_state": [r["acct"] for r in blank],
         "coverage": {"total": total, "by_territory": by_terr, "unassigned_by_status": buckets},
         "join": {**{k: st[k] for k in ("xp_rows", "csc_rows_in_scope", "matched", "matched_by_type", "xp_unmatched",
@@ -257,11 +295,12 @@ def render_md(v: dict, by_id: dict) -> str:
         L.append(f"| {c['title']} | {c['status'].upper()} | {c['count']} | {c['detail']} |")
     k = v["known_conflicts"]
     L += ["", "## Conflicts you already knew about", "",
-          f"- STATE book does not list {', '.join(k['state_book_states_you_listed_as_uncovered'])}. "
+          f"- The team's State lists left out {', '.join(k['state_book_states_you_listed_as_uncovered'])}. "
           f"State-segment accounts there: {k['state_segment_accounts']} ({k['countable']} countable), {money(k['arr'])} ARR. "
           f"By state: {', '.join(f'{s} {n}' for s, n in k['by_state'].items())}. "
           f"No State accounts in: {', '.join(k['states_in_that_list_with_no_state_accounts']) or 'none'}. "
-          f"Also uncovered and not on your list: {', '.join(k['other_uncovered_state_book_states']) or 'none'}."]
+          f"Still without a State territory: {', '.join(k['still_uncovered']) or 'none'}. "
+          f"Also uncovered and not on that list: {', '.join(k['other_uncovered_state_book_states']) or 'none'}."]
     for d in v["duplicate_states"]:
         L.append(f"- {d['state']} is listed in {' and in '.join('[' + n + ']' for n in d['names'])} ({d['book']} book): {d['accounts']} accounts, not assigned to either.")
     for o in v["overlay"]:

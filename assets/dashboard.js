@@ -14,6 +14,11 @@ const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 const BOOKS = {state: "State", local_ent: "Local ENT", local_mm: "Local SMG", federal: "Federal"};
 const ENT = ["state", "local_ent", "federal"];
 const ALL_BOOKS = ["state", "local_ent", "local_mm", "federal"];
+/* Local SMG has three sets of territories over the same states; the map shows one at a time. */
+const LAYER_GROUP = {local_mm: "SMG Core", mm_sd: "SMG SD", mm_edu: "SMG Edu"};
+const LAYER_LABEL = {state: "State", local_ent: "Local ENT", local_mm: "SMG core", mm_sd: "SMG SD", mm_edu: "SMG Edu", federal: "Federal"};
+const layerBook = l => LAYER_GROUP[l] ? "local_mm" : l;
+const groupOf = r => r.mterr && TBY[r.mterr] ? TBY[r.mterr].group || "" : "";
 const ALLOWED = {
   book: ["all", "mm", "ent", "fed"], sub: ["all", "state", "local_ent", "federal"],
   role: ["both", "xp", "csc"], scn: ["cur", "prop"], shade: ["terr", "unc"],
@@ -86,7 +91,8 @@ function writeUrl() {
 function normalize() {
   if (S.book !== "ent") S.sub = "all";
   SB = scopeBooks();
-  if (S.mb && !SB.includes(S.mb)) S.mb = "";
+  if (S.mb && !mapLayers().includes(S.mb)) S.mb = "";
+  if (!mapBook()) S.st = "";
   if (S.terr && !TBY[S.terr] && !S.terr.startsWith("b:")) S.terr = "";
 }
 function set(patch, scroll) {
@@ -148,10 +154,10 @@ function renderQuality() {
       `<summary><span>Checks</span><span class="${fails.length ? "count-fail" : ""}">${fails.length ? `\u2715 ${plural(fails.length, "check")} failing` : "\u2713 All checks pass"}</span>` +
       `<span style="font-weight:400;color:var(--text-muted)">Computed by scripts/validate_territories.py</span></summary>` +
       `<div class="body"><table class="checks"><thead><tr><th>Result</th><th>Check</th><th class="n">Count</th><th>Detail</th></tr></thead><tbody>${V.checks.map(row).join("")}</tbody></table>` +
-      `<p>Conflicts already known: the State book does not list ${esc(k.state_book_states_you_listed_as_uncovered.join(", "))}. ` +
-      `${k.state_segment_accounts} State accounts sit in those states` +
-      `${k.other_uncovered_state_book_states.length ? `, plus uncovered ${esc(k.other_uncovered_state_book_states.join(", "))}` : ""}. ` +
-      `${V.duplicate_states.map(d => esc(d.state) + " is listed in " + d.names.map(esc).join(" and ") + " (" + plural(d.accounts, "account") + ")").join("; ")}.</p>` +
+      `<p>The team's earlier State lists left out ${esc(k.state_book_states_you_listed_as_uncovered.join(", "))} (${plural(k.state_segment_accounts, "State account")}). ` +
+      `${(k.still_uncovered || []).length ? `Still without a State territory: ${esc(k.still_uncovered.join(", "))}.` : "Each now has a State territory."}` +
+      `${k.other_uncovered_state_book_states.length ? ` Also uncovered: ${esc(k.other_uncovered_state_book_states.join(", "))}.` : ""}` +
+      `${V.duplicate_states.length ? " " + V.duplicate_states.map(d => esc(d.state) + " is listed in " + d.names.map(esc).join(" and ") + " (" + plural(d.accounts, "account") + ")").join("; ") + "." : ""}</p>` +
       list("States with accounts but no territory", gaps, "<th>Book</th><th>State</th><th class=\"r\">Accounts</th>",
         x => `<tr><td>${BOOKS[x.b]}</td><td>${esc(x.state)}</td><td class="r">${x.accounts}</td></tr>`) +
       list("Accounts in no single territory, by state and reason", V.unassigned_summary, "<th>State</th><th>Book</th><th>Why</th><th class=\"r\">Accounts</th>",
@@ -250,9 +256,14 @@ const UNC_BINS = [
   {max: 75, f: "#E0616F", t: "#1C1C1C", label: "51 to 75%"},
   {max: 100, f: "#C42D3D", t: "#FFFFFF", label: "76 to 100%"},
 ];
+/* Federal is DC alone, so it has no map layer. */
+function mapLayers() {
+  return SB.flatMap(b => b === "local_mm" ? ["local_mm", "mm_sd", "mm_edu"] : b === "federal" ? [] : [b]);
+}
 function mapBook() {
-  if (S.mb && SB.includes(S.mb)) return S.mb;
-  return SB.includes("state") ? "state" : SB[0];
+  const layers = mapLayers();
+  if (S.mb && layers.includes(S.mb)) return S.mb;
+  return layers[0] || "";
 }
 function terrColors(defs) {
   const palette = defs.length && defs[0].book === "local_mm" ? MM_FILLS : ENT_FILLS;
@@ -269,14 +280,18 @@ function terrColors(defs) {
 }
 function renderMap() {
   const mb = mapBook();
-  const books = SB;
-  $("#mapbook").innerHTML = books.length > 1 ?
+  const layers = mapLayers();
+  $("#map").hidden = !mb;
+  const tab = document.querySelector('.tabs a[href="#map"]'); if (tab) tab.hidden = !mb;
+  if (!mb) { MAPINFO = null; return; }
+  const book = layerBook(mb), grp = LAYER_GROUP[mb] || "";
+  $("#mapbook").innerHTML = layers.length > 1 ?
     `<span class="flabel" id="l-mb">Map shows</span><div class="seg" role="group" aria-labelledby="l-mb">` +
-    books.map(b => `<button type="button" data-mb="${b}" aria-pressed="${mb === b}">${BOOKS[b]}</button>`).join("") + `</div>` : "";
+    layers.map(b => `<button type="button" data-mb="${b}" aria-pressed="${mb === b}">${LAYER_LABEL[b]}</button>`).join("") + `</div>` : "";
   $$("#shadectl button").forEach(b => b.setAttribute("aria-pressed", String(S.shade === b.dataset.v)));
 
-  const defs = TERRITORIES.filter(t => t.book === mb);
-  const geo = defs.filter(t => t.type === "geographic" || t.book === "local_mm");
+  const defs = TERRITORIES.filter(t => t.book === book && (t.group || "") === grp);
+  const geo = defs.filter(t => t.type === "geographic");
   const num = {}; defs.forEach((t, i) => { num[t.id] = i + 1; });
   const {color, palette} = terrColors(geo);
   const st2t = {}, split = {};
@@ -284,7 +299,7 @@ function renderMap() {
     for (const s of t.states) (st2t[s] = st2t[s] || []).push(t.id);
     for (const ss of (t.substates || [])) { (st2t[ss.state] = st2t[ss.state] || []).push(t.id); split[ss.state] = true; }
   }
-  const rows = ROWS.filter(r => inScope(r) && r.book === mb);
+  const rows = ROWS.filter(r => inScope(r) && r.book === book && (!grp || (groupOf(r) || "SMG Core") === grp));
   const byState = {};
   for (const r of rows) (byState[r.state] = byState[r.state] || []).push(r);
   const mst = Object.fromEntries(Object.keys(US_DATA.paths).map(s => [s, metrics(byState[s] || [])]));
@@ -315,7 +330,7 @@ function renderMap() {
       const pa = palette[color[ids[0]]], pb = palette[color[ids[1]]], gid = "g-" + st;
       defsSvg += `<linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0"><stop offset="0.5" stop-color="${pa.f}"/><stop offset="0.5" stop-color="${pb.f}"/></linearGradient>`;
       fill = `url(#${gid})`; cls += " multi"; nMulti++; kind = "multi";
-      text = mb === "local_mm" ? "\u00d7" + ids.length : ids.map(i => num[i]).join("/");
+      text = ids.map(i => num[i]).join("/");
     }
     info[st] = {ids, m, kind};
     const name = US_DATA.names[st] || st;
@@ -331,7 +346,7 @@ function renderMap() {
     if (showLabel && text) labels.push(`<text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="${tcol}">${esc(text)}</text>`);
   }
   defsSvg += `</defs>`;
-  $("#maphost").innerHTML = `<svg viewBox="0 0 ${US_DATA.viewBox[0]} ${US_DATA.viewBox[1]}" role="group" aria-label="Map of the United States by ${BOOKS[mb]} territory">${defsSvg}${shapes.join("")}${labels.join("")}</svg>`;
+  $("#maphost").innerHTML = `<svg viewBox="0 0 ${US_DATA.viewBox[0]} ${US_DATA.viewBox[1]}" role="group" aria-label="Map of the United States by ${LAYER_LABEL[mb]} territory">${defsSvg}${shapes.join("")}${labels.join("")}</svg>`;
   MAPINFO = {info, num, mb};
 
   /* legend */
@@ -341,8 +356,9 @@ function renderMap() {
     const draw = geo.includes(t);
     const p = draw ? palette[color[t.id]] : null;
     const sw = draw ? `<span class="sw" style="background:${p.f};color:${p.t}">${num[t.id]}</span>` : `<span class="sw">\u2014</span>`;
+    const seats = (t.seats || 1) > 1 ? `, ${t.seats} AE seats` : "";
     return `<li>${sw}<button type="button" class="linkbtn" data-terr="${t.id}">${esc(t.name)}</button>` +
-      `<span class="cnt">${plural(mt.n, "acct")}${draw ? "" : ", not drawn"}</span></li>`;
+      `<span class="cnt">${plural(mt.n, "acct")}${seats}${draw ? "" : ", not drawn"}</span></li>`;
   });
   let leg = "";
   if (S.shade === "unc") {
@@ -351,11 +367,10 @@ function renderMap() {
       `<li><span class="sw" style="background:radial-gradient(circle,#767676 1px,#F7F7F7 1.5px) 0 0/6px 6px"></span>No accounts in this book</li></ul>` +
       `<p class="cnt">The number on a state is its uncovered accounts.</p>`;
   } else {
-    leg = `<h3>${BOOKS[mb]} territories</h3><ul>${terrRows.join("")}</ul>`;
-    if (mb === "local_mm") leg += `<p class="cnt">Local SMG territories are not drawn by state. A state with several shows \u00d7 and the count.</p>`;
+    leg = `<h3>${LAYER_LABEL[mb]} territories</h3><ul>${terrRows.join("")}</ul>`;
   }
   leg += `<h3>Not covered</h3><ul>` +
-    `<li><span class="sw" style="background:repeating-linear-gradient(45deg,#FBE3E6 0 3px,#D41F37 3px 6px)"></span><span>No ${BOOKS[mb]} territory, has accounts<br><span class="cnt">${plural(nUncAcc, "state")}, ${plural(uncAccts, "account")}. The number is accounts.</span></span></li>` +
+    `<li><span class="sw" style="background:repeating-linear-gradient(45deg,#FBE3E6 0 3px,#D41F37 3px 6px)"></span><span>No ${LAYER_LABEL[mb]} territory, has accounts<br><span class="cnt">${plural(nUncAcc, "state")}, ${plural(uncAccts, "account")}. The number is accounts.</span></span></li>` +
     `<li><span class="sw" style="background:radial-gradient(circle,#767676 1px,#F7F7F7 1.5px) 0 0/6px 6px"></span><span>No territory, no accounts<br><span class="cnt">${plural(nUncNone, "state")}</span></span></li>` +
     `<li><span class="sw" style="background:linear-gradient(135deg,${palette[0].f} 50%,${palette[1].f} 50%);border-style:dashed"></span><span>Split or listed in two territories<br><span class="cnt">${plural(nMulti, "state")}, dashed outline. Numbers are the territories.${split.CA ? " CA is split NorCal and SoCal and is unresolved." : ""}</span></span></li></ul>`;
   $("#maplegend").innerHTML = leg;
@@ -417,7 +432,8 @@ function cardHtml(g, max, avg) {
   if (bucket) tags.push(`<span class="tag warn">\u26A0 Needs a territory</span>`);
   else {
     tags.push(`<span class="tag ${mm ? "mm" : "ent"}">${BOOKS[t.book]}</span>`);
-    if (t.type === "named_accounts" && t.book !== "local_mm") tags.push(`<span class="tag plain">Named accounts, not geographic</span>`);
+    if (t.type === "named_accounts") tags.push(`<span class="tag plain">Named accounts, not geographic</span>`);
+    if ((t.seats || 1) > 1) tags.push(`<span class="tag plain">${t.seats} AE seats share it</span>`);
     if (m.n === 0) tags.push(`<span class="tag warn">\u26A0 No accounts</span>`);
     if (open && m.xp === 0) tags.push(`<span class="tag openseat">Open: no XP assigned</span>`);
     if (m.openAe > 0) tags.push(`<span class="tag openseat">${plural(m.openAe, "account")} on an unconfirmed AE seat</span>`);
@@ -475,10 +491,10 @@ function renderCards() {
     else add(keyOf(r), {bucket: true, book: r.book, mstat: r.mstat}, r);
   }
   let list = [...groups.values()];
-  if (S.st) {
-    const mbk = mapBook();
-    const keys = new Set(rows.filter(r => r.state === S.st && r.book === mbk).map(keyOf));
-    for (const t of TERRITORIES) if (t.book === mbk && (t.states.includes(S.st) || (t.substates || []).some(x => x.state === S.st))) keys.add(t.id);
+  if (S.st && mapBook()) {
+    const ml = mapBook(), mbk = layerBook(ml), grp = LAYER_GROUP[ml] || "";
+    const keys = new Set(rows.filter(r => r.state === S.st && r.book === mbk && (!grp || (groupOf(r) || "SMG Core") === grp)).map(keyOf));
+    for (const t of TERRITORIES) if (t.book === mbk && (t.group || "") === grp && (t.states.includes(S.st) || (t.substates || []).some(x => x.state === S.st))) keys.add(t.id);
     list = list.filter(g => keys.has(g.key));
   }
   if (S.terr) list = list.filter(g => g.key === S.terr);

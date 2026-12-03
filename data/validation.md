@@ -4,15 +4,20 @@
 
 | Check | Result | Count | Detail |
 |---|---|---:|---|
-| States in the data with no state territory | FAIL | 9 | 50 accounts in AL, GA, ID, IL, ME, MO, ND, TN, WY |
+| States in the data with no state territory | PASS | 0 | Every state with accounts is listed in a territory |
 | States in the data with no local ent territory | PASS | 0 | Every state with accounts is listed in a territory |
 | States in the data with no federal territory | PASS | 0 | Every state with accounts is listed in a territory |
-| States assigned to more than one territory in the same book | FAIL | 1 | OH is listed in [IA, KY, MI, OH] and in [OH, IN, PA] (2 accounts) |
-| Named-account overlay resolves by account, not by state | INFO | 1 | NY, VA, MD (Ben's SAM accounts): 2 accounts (NY, MD); declared VA state(s) with no overlay account |
-| Accounts that fall into no single territory | FAIL | 62 | ambiguous 2, no_book 1, none 50, substate_unassigned 9 |
+| States in the data with no SMG core territory | PASS | 0 | Every state with accounts is listed in a territory |
+| States in the data with no SMG SD territory | PASS | 0 | Every state with accounts is listed in a territory |
+| States in the data with no SMG Edu territory | PASS | 0 | Every state with accounts is listed in a territory |
+| Each of the 50 states has a territory in State, Local ENT, SMG core, SMG SD and SMG Edu | PASS | 0 | No state is without a territory (DC is Federal) |
+| AE seats the territories plan for | INFO | 65 | State AE 14, State SAM 5, Local ENT AE 13, SMG core 24, SMG SD 7, SMG Edu 2 |
+| States assigned to more than one territory in the same book | PASS | 0 |  |
+| Named-account overlay resolves by account, not by state | INFO | 5 | Ben Shor (SAM): 2 accounts (NY, MD); declared VA state(s) with no overlay account; Bill Anderson (SAM): 14 accounts (CA, TX, CA, CA, CA, WA, WA, TX, TX, TX, TX, TX, CA, CA); declared no state(s) with no overlay account; Gil Roy (SAM): 6 accounts (LA, TX, LA, TX, TX, LA); declared AR state(s) with no overlay account; Open SAM seat (Farnham list): 26 accounts (CT, KY, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, IA, OH, KY, MA); declared MI state(s) with no overlay account; TX State SAM (unconfirmed): 5 accounts (TX, TX, TX, TX, TX); declared no state(s) with no overlay account |
+| Accounts that fall into no single territory | FAIL | 10 | no_book 1, substate_unassigned 9 |
 | Accounts whose segment does not match the book of their territory | PASS | 0 |  |
 | Accounts whose segment has no book | FAIL | 1 | KY, segment 'Private Sector' |
-| Territories with zero accounts | FAIL | 3 | state: OH, IN, PA; state: VA, MD, WV, NC, SC; local_ent: NorCal, HI |
+| Territories with zero accounts | FAIL | 1 | local_ent: NorCal, HI |
 | Accounts with a blank state | PASS | 0 |  |
 | XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted) | INFO | 383 | both 28, XP only 348, CSC only 0, neither 0; 227 have no row in the CS model |
 | CS model has_XP flag disagrees with our XP assignment (matched accounts) | PASS | 0 | plus 6 CS model rows flagged has_XP=1 that match no XP account (see data/join_review.csv) |
@@ -20,98 +25,58 @@
 
 ## Conflicts you already knew about
 
-- STATE book does not list ID, MT, WY, ND, SD, MO, AR, MS, AL, TN, GA, ME. State-segment accounts there: 49 (16 countable), $1.62M ARR. By state: ID 1, WY 1, ND 16, MO 4, AL 1, TN 1, GA 5, ME 20. No State accounts in: MT, SD, AR, MS. Also uncovered and not on your list: IL.
-- OH is listed in [IA, KY, MI, OH] and in [OH, IN, PA] (state book): 2 accounts, not assigned to either.
-- Overlay NY, VA, MD (Ben's SAM accounts) takes accounts by selector person = 'Benjamin Shor': New York State Department of Labor (NY) would otherwise be st-13; Maryland Coordination Analysis Center (MD) would otherwise be st-11. Resolved by named account: True.
+- The team's State lists left out ID, MT, WY, ND, SD, MO, AR, MS, AL, TN, GA, ME. State-segment accounts there: 49 (16 countable), $1.62M ARR. By state: ID 1, WY 1, ND 16, MO 4, AL 1, TN 1, GA 5, ME 20. No State accounts in: MT, SD, AR, MS. Still without a State territory: none. Also uncovered and not on that list: none.
+- Overlay Ben Shor (SAM) takes accounts by selector person = 'Benjamin Shor': New York State Department of Labor (NY) would otherwise be st-13; Maryland Coordination Analysis Center (MD) would otherwise be st-12. Resolved by named account: True.
+- Overlay Bill Anderson (SAM) takes accounts by selector person = 'Bill Anderson': California Secretary of State (CA) would otherwise be st-03; Texas Department of Insurance (TX) would otherwise be st-05; California Department of Corrections and Rehabilitation (CDCR) (CA) would otherwise be st-03; California Department of Justice (CA) would otherwise be st-03; California Department of General Services (CA) would otherwise be st-03; Washington Department of Transportation (WA) would otherwise be st-01; Washington State Department of Health (WA) would otherwise be st-01; Texas Department of Licensing and Regulation (TX) would otherwise be st-05; Texas Health & Human Services Commission (TX) would otherwise be st-05; Texas Department of Motor Vehicles (TX) would otherwise be st-05; Texas Department of Transportation (TXDOT) (TX) would otherwise be st-05; Texas Workforce Commission (TX) would otherwise be st-05; California State Teachers' Retirement System (CA) would otherwise be st-03; California Department of Public Health (CA) would otherwise be st-03. Resolved by named account: True.
+- Overlay Gil Roy (SAM) takes accounts by selector person = 'Gil Roy': Louisiana Attorney General (Justice Department) (LA) would otherwise be st-11; Texas Higher Education Coordinating Board (TX) would otherwise be st-05; Louisiana Governor's Office of Homeland Security & Emergency Preparedness (LA) would otherwise be st-11; Texas Ethics Commission (TX) would otherwise be st-05; Texas Lottery Commission (TX) would otherwise be st-05; Louisiana Department of Health (LA) would otherwise be st-11. Resolved by named account: True.
+- Overlay Open SAM seat (Farnham list) takes accounts by selector person = 'State SAM – Farnham seat (open)': Connecticut Department of Administrative Services (CT) would otherwise be st-14; Kentucky Commonwealth Office of Technology (KY) would otherwise be st-12; Maine (ME) would otherwise be st-14; Maine Department of Health & Human Services (ME) would otherwise be st-14; Maine Department of Environmental Protection (ME) would otherwise be st-14; Maine Department of Economic & Community Development (ME) would otherwise be st-14; Maine Bureau of Insurance (ME) would otherwise be st-14; Maine Attorney General (ME) would otherwise be st-14; Maine Department of Agriculture, Conservation and Forestry (ME) would otherwise be st-14; Maine Department of Transportation (ME) would otherwise be st-14; Maine Department of Inland Fisheries & Wildlife (ME) would otherwise be st-14; Maine Department of Marine Resources (ME) would otherwise be st-14; Maine Department of General Services (ME) would otherwise be st-14; Maine Treasurers Office (ME) would otherwise be st-14; Maine Public Safety Department (ME) would otherwise be st-14; The Independent Commission to Investigate the Facts of the Lewiston Tragedy (ME) would otherwise be st-14; Maine Office of the Governor (ME) would otherwise be st-14; Maine Office of Professional and Occupational Regulation (ME) would otherwise be st-14; Maine Emergency Management Agency (ME) would otherwise be st-14; Maine House Republicans Office (ME) would otherwise be st-14; Maine Office of Securities (ME) would otherwise be st-14; Maine State Police (ME) would otherwise be st-14; Iowa Division of Information Technology (IA) would otherwise be st-08; Ohio Workers' Compensation Bureau (OH) would otherwise be st-12; Kentucky Cabinet for Health & Family Services (CHFS) (KY) would otherwise be st-12; Massachusetts Department of Transportation (MA) would otherwise be st-14. Resolved by named account: True.
+- Overlay TX State SAM (unconfirmed) takes accounts by selector person = 'TX State SAM (unconfirmed)': Texas Division of Emergency Management (TX) would otherwise be st-05; Texas Board of Nursing (TX) would otherwise be st-05; Texas Charitable Bingo (TX) would otherwise be st-05; Texas Department of Public Safety (TX) would otherwise be st-05; Texas Commission on Law Enforcement (TX) would otherwise be st-05. Resolved by named account: True.
 
 ## Coverage gaps by book
 
-- state: AL (1, $75K), GA (5, $328K), ID (1, $89K), IL (1, $76K), ME (20, $356K), MO (4, $127K), ND (16, $399K), TN (1, $244K), WY (1, $0K)
+- state: none
 - local_ent: none
 - federal: none
+- local_mm: none
 
 ## Unassigned accounts
 
 | Account | State | Book | ARR | Why |
 |---|---|---|---:|---|
 | Sonoma County CA | CA | local_ent | $353K | substate_unassigned (lent-02, lent-03) |
-| Georgia Office of the Commissioner of Insurance and Safety Fire | GA | state | $70K | none |
-| Georgia Bureau of Investigation | GA | state | $63K | none |
-| Alabama Department of Education | AL | state | $75K | none |
 | Oakland, CA | CA | local_ent | $417K | substate_unassigned (lent-02, lent-03) |
-| North Dakota Information Technology Department | ND | state | $360K | none |
-| Maine | ME | state | $289K | none |
-| Maine Department of Health & Human Services | ME | state | $67K | none |
-| North Dakota Workforce Safety & Insurance | ND | state | $19K | none |
-| North Dakota Department of Health and Human Services | ND | state | $11K | none |
-| North Dakota Department of Commerce | ND | state | $4K | none |
-| North Dakota Retirement and Investment Office | ND | state | $4K | none |
 | Kentucky Tourism, Arts and Heritage Cabinet | KY | (none) | $0K | no_book |
-| Maine Department of Environmental Protection | ME | state | $0K | none |
-| Maine Department of Economic & Community Development | ME | state | $0K | none |
-| Maine Bureau of Insurance | ME | state | $0K | none |
-| Maine Attorney General | ME | state | $0K | none |
-| Maine Department of Agriculture, Conservation and Forestry | ME | state | $0K | none |
-| Maine Department of Transportation | ME | state | $0K | none |
-| Maine Department of Inland Fisheries & Wildlife | ME | state | $0K | none |
-| Maine Department of Marine Resources | ME | state | $0K | none |
-| Maine Department of General Services | ME | state | $0K | none |
-| Maine Treasurers Office | ME | state | $0K | none |
-| Maine Public Safety Department | ME | state | $0K | none |
-| The Independent Commission to Investigate the Facts of the Lewiston Tragedy | ME | state | $0K | none |
-| Maine Office of the Governor | ME | state | $0K | none |
-| Maine Office of Professional and Occupational Regulation | ME | state | $0K | none |
-| Maine Emergency Management Agency | ME | state | $0K | none |
-| Maine House Republicans Office | ME | state | $0K | none |
-| Maine Office of Securities | ME | state | $0K | none |
-| Maine State Police | ME | state | $0K | none |
-| North Dakota Department of Career and Technical Education | ND | state | $0K | none |
-| North Dakota Department of Agriculture | ND | state | $0K | none |
-| North Dakota Department of Emergency Services | ND | state | $0K | none |
-| North Dakota Department of Public Instruction | ND | state | $0K | none |
-| North Dakota Department of Environmental Quality | ND | state | $0K | none |
-| North Dakota Ethics Commission | ND | state | $0K | none |
-| North Dakota Housing Finance Agency | ND | state | $0K | none |
-| North Dakota Securities Department | ND | state | $0K | none |
-| North Dakota Office of Management and Budget | ND | state | $0K | none |
-| North Dakota Insurance Department | ND | state | $0K | none |
-| North Dakota State Library | ND | state | $0K | none |
 | Glendale, CA | CA | local_ent | $171K | substate_unassigned (lent-02, lent-03) |
 | Los Angeles County CA, Board of Supervisors | CA | local_ent | $305K | substate_unassigned (lent-02, lent-03) |
 | Greater Los Angeles County Vector Control District CA | CA | local_ent | $219K | substate_unassigned (lent-02, lent-03) |
 | Los Angeles County Sanitation District | CA | local_ent | $101K | substate_unassigned (lent-02, lent-03) |
-| Georgia Department of Community Affairs | GA | state | $40K | none |
-| Tennessee General Assembly | TN | state | $244K | none |
-| Georgia Department of Natural Resources | GA | state | $130K | none |
-| Missouri State Treasurer | MO | state | $29K | none |
-| Illinois Department of Financial and Professional Regulation | IL | state | $76K | none |
-| Ohio Department of Natural Resources | OH | state | $51K | ambiguous (st-07, st-09) |
-| Missouri Public Service Commission | MO | state | $27K | none |
-| Georgia Environmental Protection Division | GA | state | $25K | none |
 | Placer County CA | CA | local_ent | $151K | substate_unassigned (lent-02, lent-03) |
-| Missouri Department of Elementary and Secondary Education | MO | state | $71K | none |
-| Idaho Labor Department | ID | state | $89K | none |
 | Los Angeles, CA | CA | local_ent | $1.77M | substate_unassigned (lent-02, lent-03) |
 | Riverside County CA | CA | local_ent | $217K | substate_unassigned (lent-02, lent-03) |
-| Ohio Workers' Compensation Bureau | OH | state | $155K | ambiguous (st-07, st-09) |
-| Missouri Department of Social Services | MO | state | $0K | none |
-| Wyoming Department of Environmental Quality | WY | state | $0K | none |
 
 ## Coverage by territory (current: XP today, CSC today)
 
 | Territory | Book | Accts | ARR | Both | XP only | CSC only | Neither | Neither ARR | No CS row |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| AK, WA, OR | state | 9 | $1.23M | 0 | 9 | 0 | 0 | $0K | 9 |
-| CA, HI | state | 20 | $3.30M | 0 | 16 | 0 | 0 | $0K | 20 |
-| AZ, NM, NV | state | 17 | $1.15M | 0 | 17 | 0 | 0 | $0K | 17 |
-| CO, UT | state | 5 | $403K | 0 | 5 | 0 | 0 | $0K | 5 |
-| KS, NE, OK | state | 6 | $482K | 0 | 6 | 0 | 0 | $0K | 6 |
-| WI, MN | state | 6 | $190K | 0 | 6 | 0 | 0 | $0K | 6 |
-| IA, KY, MI, OH | state | 5 | $1.45M | 0 | 5 | 0 | 0 | $0K | 5 |
-| TX | state | 13 | $2.01M | 0 | 13 | 0 | 0 | $0K | 13 |
-| FL, LA | state | 7 | $664K | 0 | 7 | 0 | 0 | $0K | 7 |
-| NY, VA, MD (Ben's SAM accounts) | state | 2 | $1.60M | 0 | 1 | 0 | 0 | $0K | 2 |
-| NY, NJ, DE, MA, RI, VT, CT, NH | state | 8 | $1.22M | 0 | 8 | 0 | 0 | $0K | 8 |
+| AK, WA | state | 3 | $396K | 0 | 3 | 0 | 0 | $0K | 3 |
+| OR, ID, NV | state | 8 | $484K | 0 | 8 | 0 | 0 | $0K | 8 |
+| CA, HI | state | 14 | $1.51M | 0 | 10 | 0 | 0 | $0K | 14 |
+| AZ, UT | state | 8 | $694K | 0 | 8 | 0 | 0 | $0K | 8 |
+| NM, TX | state | 7 | $384K | 0 | 7 | 0 | 0 | $0K | 7 |
+| CO, WY, MT | state | 5 | $308K | 0 | 4 | 0 | 0 | $0K | 5 |
+| KS, NE, OK, ND, SD | state | 7 | $842K | 0 | 7 | 0 | 0 | $0K | 7 |
+| MN, WI, IA | state | 6 | $190K | 0 | 6 | 0 | 0 | $0K | 6 |
+| MO, IL, AR | state | 5 | $203K | 0 | 4 | 0 | 0 | $0K | 5 |
+| GA, AL, TN, MS, NC, SC | state | 7 | $648K | 0 | 7 | 0 | 0 | $0K | 7 |
+| FL, LA | state | 4 | $505K | 0 | 4 | 0 | 0 | $0K | 4 |
+| KY, MI, OH, IN, WV, VA, MD, DE, PA | state | 3 | $218K | 0 | 3 | 0 | 0 | $0K | 3 |
+| NY, NJ | state | 3 | $259K | 0 | 3 | 0 | 0 | $0K | 3 |
+| CT, MA, RI, VT, NH, ME | state | 3 | $139K | 0 | 3 | 0 | 0 | $0K | 3 |
+| Ben Shor (SAM) | state | 2 | $1.60M | 0 | 1 | 0 | 0 | $0K | 2 |
+| Bill Anderson (SAM) | state | 14 | $3.94M | 0 | 14 | 0 | 0 | $0K | 14 |
+| Gil Roy (SAM) | state | 6 | $307K | 0 | 6 | 0 | 0 | $0K | 6 |
+| Open SAM seat (Farnham list) | state | 8 | $2.61M | 0 | 8 | 0 | 0 | $0K | 8 |
+| TX State SAM (unconfirmed) | state | 4 | $326K | 0 | 4 | 0 | 0 | $0K | 4 |
 | AK, WA, OR | local_ent | 1 | $230K | 0 | 1 | 0 | 0 | $0K | 1 |
 | SoCal, AZ, NV, NM | local_ent | 4 | $456K | 0 | 4 | 0 | 0 | $0K | 3 |
 | CO, UT, ID, MT, WY | local_ent | 2 | $702K | 0 | 2 | 0 | 0 | $0K | 1 |
@@ -125,39 +90,28 @@
 | LA, MO, MS, AL, TN, AR | local_ent | 8 | $1.96M | 1 | 7 | 0 | 0 | $0K | 4 |
 | TX | local_ent | 8 | $2.61M | 3 | 5 | 0 | 0 | $0K | 0 |
 | Federal | federal | 10 | $21.81M | 0 | 10 | 0 | 0 | $0K | 10 |
-| SMG 1 | local_mm | 7 | $760K | 2 | 5 | 0 | 0 | $0K | 4 |
-| SMG 2 | local_mm | 4 | $528K | 0 | 4 | 0 | 0 | $0K | 1 |
-| SMG 3 | local_mm | 7 | $728K | 2 | 5 | 0 | 0 | $0K | 1 |
-| SMG 4 | local_mm | 7 | $772K | 1 | 6 | 0 | 0 | $0K | 1 |
-| SMG 5 | local_mm | 7 | $661K | 0 | 7 | 0 | 0 | $0K | 1 |
-| SMG 6 | local_mm | 7 | $858K | 0 | 7 | 0 | 0 | $0K | 1 |
-| SMG 7 | local_mm | 7 | $599K | 1 | 6 | 0 | 0 | $0K | 3 |
-| SMG 8 | local_mm | 3 | $326K | 0 | 3 | 0 | 0 | $0K | 0 |
-| SMG 9 | local_mm | 7 | $522K | 1 | 6 | 0 | 0 | $0K | 4 |
-| SMG 10 | local_mm | 7 | $500K | 1 | 6 | 0 | 0 | $0K | 2 |
-| SMG 11 | local_mm | 7 | $837K | 1 | 6 | 0 | 0 | $0K | 3 |
-| SMG 12 | local_mm | 5 | $661K | 0 | 5 | 0 | 0 | $0K | 3 |
-| SMG 13 | local_mm | 6 | $552K | 0 | 6 | 0 | 0 | $0K | 1 |
-| SMG 14 | local_mm | 7 | $615K | 1 | 6 | 0 | 0 | $0K | 3 |
-| SMG 15 | local_mm | 7 | $326K | 0 | 7 | 0 | 0 | $0K | 5 |
-| SMG 16 | local_mm | 5 | $310K | 0 | 5 | 0 | 0 | $0K | 3 |
-| SMG 17 | local_mm | 3 | $396K | 0 | 3 | 0 | 0 | $0K | 1 |
-| SMG 18 | local_mm | 6 | $289K | 0 | 6 | 0 | 0 | $0K | 3 |
-| SMG 19 | local_mm | 7 | $572K | 2 | 5 | 0 | 0 | $0K | 1 |
-| SMG 20 | local_mm | 7 | $626K | 0 | 7 | 0 | 0 | $0K | 5 |
-| SMG 21 | local_mm | 7 | $608K | 0 | 7 | 0 | 0 | $0K | 1 |
-| SMG 22 | local_mm | 7 | $713K | 5 | 2 | 0 | 0 | $0K | 1 |
-| SMG 23 | local_mm | 6 | $498K | 0 | 6 | 0 | 0 | $0K | 2 |
-| SMG 24 | local_mm | 6 | $595K | 1 | 5 | 0 | 0 | $0K | 4 |
-| SD 1 | local_mm | 2 | $214K | 0 | 2 | 0 | 0 | $0K | 1 |
-| SD 2 | local_mm | 4 | $111K | 0 | 4 | 0 | 0 | $0K | 4 |
-| SD 3 | local_mm | 4 | $324K | 2 | 2 | 0 | 0 | $0K | 1 |
-| SD 4 | local_mm | 3 | $577K | 0 | 3 | 0 | 0 | $0K | 3 |
-| SD 5 | local_mm | 4 | $347K | 0 | 4 | 0 | 0 | $0K | 1 |
-| SD 6 | local_mm | 4 | $500K | 0 | 4 | 0 | 0 | $0K | 3 |
-| SD 7 | local_mm | 4 | $213K | 0 | 4 | 0 | 0 | $0K | 4 |
-| Edu 1 | local_mm | 4 | $206K | 1 | 3 | 0 | 0 | $0K | 3 |
-| Edu 2 | local_mm | 4 | $281K | 0 | 4 | 0 | 0 | $0K | 1 |
+| CA | local_mm | 36 | $3.72M | 4 | 32 | 0 | 0 | $0K | 7 |
+| WA, AK | local_mm | 7 | $760K | 2 | 5 | 0 | 0 | $0K | 4 |
+| OR, ID, NV, HI | local_mm | 4 | $528K | 0 | 4 | 0 | 0 | $0K | 1 |
+| AZ, UT | local_mm | 7 | $556K | 0 | 7 | 0 | 0 | $0K | 2 |
+| CO, WY, MT, NM | local_mm | 7 | $602K | 2 | 5 | 0 | 0 | $0K | 3 |
+| TX, OK, AR, LA | local_mm | 10 | $961K | 1 | 9 | 0 | 0 | $0K | 5 |
+| KS, NE, SD, ND | local_mm | 5 | $712K | 0 | 5 | 0 | 0 | $0K | 2 |
+| MN, IA, WI | local_mm | 6 | $563K | 0 | 6 | 0 | 0 | $0K | 1 |
+| IL, MO, IN | local_mm | 17 | $1.06M | 1 | 16 | 0 | 0 | $0K | 10 |
+| MI, OH | local_mm | 7 | $367K | 0 | 7 | 0 | 0 | $0K | 5 |
+| GA, AL, MS | local_mm | 9 | $687K | 2 | 7 | 0 | 0 | $0K | 1 |
+| FL | local_mm | 23 | $2.31M | 5 | 18 | 0 | 0 | $0K | 7 |
+| NC, SC, KY, WV, VA, TN | local_mm | 5 | $438K | 0 | 5 | 0 | 0 | $0K | 2 |
+| Northeast | local_mm | 6 | $595K | 1 | 5 | 0 | 0 | $0K | 4 |
+| CA, HI | local_mm | 9 | $468K | 2 | 7 | 0 | 0 | $0K | 6 |
+| West | local_mm | 1 | $181K | 0 | 1 | 0 | 0 | $0K | 0 |
+| South Central | local_mm | 3 | $577K | 0 | 3 | 0 | 0 | $0K | 3 |
+| Midwest | local_mm | 4 | $347K | 0 | 4 | 0 | 0 | $0K | 1 |
+| Southeast | local_mm | 4 | $500K | 0 | 4 | 0 | 0 | $0K | 3 |
+| Northeast | local_mm | 4 | $213K | 0 | 4 | 0 | 0 | $0K | 4 |
+| Edu West | local_mm | 6 | $366K | 0 | 6 | 0 | 0 | $0K | 3 |
+| Edu East | local_mm | 2 | $120K | 1 | 1 | 0 | 0 | $0K | 1 |
 | **All countable** | | 383 | $73.74M | 28 | 348 | 0 | 0 | $0K | 227 |
 
 ## CSC join

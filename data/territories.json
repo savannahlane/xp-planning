@@ -1,45 +1,875 @@
 {
-  "version": 1,
-  "as_of": "2026-12-03",
-  "source": "Territory hypothesis supplied by the team for State and Local ENT. Edit this file to change a territory; every script and the page read it from here.",
-  "scope": "State, Local ENT and Federal. Local MM (Local SMG) territories are not part of this hypothesis and are unchanged; the pipeline writes them to data/territories_local_mm.json.",
-  "fields": {
-    "id": "Stable key stamped on each account as mterr.",
-    "book": "state | local_ent | local_mm | federal",
-    "type": "geographic: every account in the listed states (and substates) belongs. named_accounts: only the accounts the selector names, taken out of the geographic territories.",
-    "states": "Two-letter state codes. A named_accounts territory lists the states the team gave, for reference; its accounts are chosen by the selector, not by state.",
-    "substates": "Optional. A state split below state level: {state, region}. Which region an account sits in comes from data/ca_regions.csv.",
-    "selector": "Optional, named_accounts only: {field, equals} matched against the account row."
+ "version": 1,
+ "as_of": "2026-12-03",
+ "source": "Local ENT and Federal: the team's hypothesis. State and Local SMG: a guess written 2026-12-03 to reach 14 State AEs + 5 SAMs, 24 SMG core + 7 SD + 2 Edu, with no state left out. Edit this file to change a territory; every script and the page read it from here.",
+ "scope": "State, Local ENT, Local SMG (core, SD, Edu) and Federal. Every state has a territory in State, Local ENT and each Local SMG group.",
+ "fields": {
+  "id": "Stable key stamped on each account as mterr.",
+  "book": "state | local_ent | local_mm | federal",
+  "type": "geographic: every account in the listed states (and substates) belongs. named_accounts: only the accounts the selector names, taken out of the geographic territories.",
+  "states": "Two-letter state codes. A named_accounts territory lists the states the team gave, for reference; its accounts are chosen by the selector, not by state.",
+  "substates": "Optional. A state split below state level: {state, region}. Which region an account sits in comes from data/ca_regions.csv.",
+  "selector": "Optional, named_accounts only: {field, equals} matched against the account row.",
+  "seats": "How many AEs work the territory. A territory with more than one seat shares its accounts between them; the split is not modelled.",
+  "group": "local_mm only: SMG Core, SMG SD or SMG Edu. An account is placed in its group by name (school, college and similar are Edu; water, transit, fire, housing and similar are SD)."
+ },
+ "territories": [
+  {
+   "id": "st-01",
+   "name": "AK, WA",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "AK",
+    "WA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
   },
-  "territories": [
-    {"id": "st-01", "name": "AK, WA, OR", "book": "state", "type": "geographic", "states": ["AK", "WA", "OR"], "notes": ""},
-    {"id": "st-02", "name": "CA, HI", "book": "state", "type": "geographic", "states": ["CA", "HI"], "notes": ""},
-    {"id": "st-03", "name": "AZ, NM, NV", "book": "state", "type": "geographic", "states": ["AZ", "NM", "NV"], "notes": ""},
-    {"id": "st-04", "name": "CO, UT", "book": "state", "type": "geographic", "states": ["CO", "UT"], "notes": ""},
-    {"id": "st-05", "name": "KS, NE, OK", "book": "state", "type": "geographic", "states": ["KS", "NE", "OK"], "notes": ""},
-    {"id": "st-06", "name": "WI, MN", "book": "state", "type": "geographic", "states": ["WI", "MN"], "notes": ""},
-    {"id": "st-07", "name": "IA, KY, MI, OH", "book": "state", "type": "geographic", "states": ["IA", "KY", "MI", "OH"], "notes": "OH is also listed in OH, IN, PA (st-09), as supplied."},
-    {"id": "st-08", "name": "TX", "book": "state", "type": "geographic", "states": ["TX"], "notes": ""},
-    {"id": "st-09", "name": "OH, IN, PA", "book": "state", "type": "geographic", "states": ["OH", "IN", "PA"], "notes": "OH is also listed in IA, KY, MI, OH (st-07), as supplied."},
-    {"id": "st-10", "name": "FL, LA", "book": "state", "type": "geographic", "states": ["FL", "LA"], "notes": ""},
-    {"id": "st-11", "name": "VA, MD, WV, NC, SC", "book": "state", "type": "geographic", "states": ["VA", "MD", "WV", "NC", "SC"], "notes": ""},
-    {"id": "st-12", "name": "NY, VA, MD (Ben's SAM accounts)", "book": "state", "type": "named_accounts", "states": ["NY", "VA", "MD"], "selector": {"field": "person", "equals": "Benjamin Shor"}, "notes": "Named-account overlay, not a geographic territory. 'Ben' is read as Benjamin Shor, the only SAM row for a Ben in the account data."},
-    {"id": "st-13", "name": "NY, NJ, DE, MA, RI, VT, CT, NH", "book": "state", "type": "geographic", "states": ["NY", "NJ", "DE", "MA", "RI", "VT", "CT", "NH"], "notes": ""},
-
-    {"id": "lent-01", "name": "AK, WA, OR", "book": "local_ent", "type": "geographic", "states": ["AK", "WA", "OR"], "notes": ""},
-    {"id": "lent-02", "name": "NorCal, HI", "book": "local_ent", "type": "geographic", "states": ["HI"], "substates": [{"state": "CA", "region": "NorCal"}], "notes": "California accounts join NorCal or SoCal only through data/ca_regions.csv."},
-    {"id": "lent-03", "name": "SoCal, AZ, NV, NM", "book": "local_ent", "type": "geographic", "states": ["AZ", "NV", "NM"], "substates": [{"state": "CA", "region": "SoCal"}], "notes": "California accounts join NorCal or SoCal only through data/ca_regions.csv."},
-    {"id": "lent-04", "name": "CO, UT, ID, MT, WY", "book": "local_ent", "type": "geographic", "states": ["CO", "UT", "ID", "MT", "WY"], "notes": ""},
-    {"id": "lent-05", "name": "ND, SD, NE, KS, OK", "book": "local_ent", "type": "geographic", "states": ["ND", "SD", "NE", "KS", "OK"], "notes": ""},
-    {"id": "lent-06", "name": "MN, WI, IA", "book": "local_ent", "type": "geographic", "states": ["MN", "WI", "IA"], "notes": ""},
-    {"id": "lent-07", "name": "IL, IN, MI", "book": "local_ent", "type": "geographic", "states": ["IL", "IN", "MI"], "notes": ""},
-    {"id": "lent-08", "name": "OH, WV, VA, DE, MD, KY", "book": "local_ent", "type": "geographic", "states": ["OH", "WV", "VA", "DE", "MD", "KY"], "notes": ""},
-    {"id": "lent-09", "name": "NY, NJ, PA, CT, RI, MA, VT, NH, ME", "book": "local_ent", "type": "geographic", "states": ["NY", "NJ", "PA", "CT", "RI", "MA", "VT", "NH", "ME"], "notes": ""},
-    {"id": "lent-10", "name": "FL, GA", "book": "local_ent", "type": "geographic", "states": ["FL", "GA"], "notes": ""},
-    {"id": "lent-11", "name": "NC, SC", "book": "local_ent", "type": "geographic", "states": ["NC", "SC"], "notes": ""},
-    {"id": "lent-12", "name": "LA, MO, MS, AL, TN, AR", "book": "local_ent", "type": "geographic", "states": ["LA", "MO", "MS", "AL", "TN", "AR"], "notes": ""},
-    {"id": "lent-13", "name": "TX", "book": "local_ent", "type": "geographic", "states": ["TX"], "notes": ""},
-
-    {"id": "fed", "name": "Federal", "book": "federal", "type": "geographic", "states": ["DC"], "notes": "DC is Federal. The Federal book is unchanged by this update."}
-  ]
+  {
+   "id": "st-02",
+   "name": "OR, ID, NV",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "OR",
+    "ID",
+    "NV"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-03",
+   "name": "CA, HI",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "CA",
+    "HI"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-04",
+   "name": "AZ, UT",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "AZ",
+    "UT"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-05",
+   "name": "NM, TX",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "NM",
+    "TX"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-06",
+   "name": "CO, WY, MT",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "CO",
+    "WY",
+    "MT"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-07",
+   "name": "KS, NE, OK, ND, SD",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "KS",
+    "NE",
+    "OK",
+    "ND",
+    "SD"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-08",
+   "name": "MN, WI, IA",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "MN",
+    "WI",
+    "IA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-09",
+   "name": "MO, IL, AR",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "MO",
+    "IL",
+    "AR"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-10",
+   "name": "GA, AL, TN, MS, NC, SC",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "GA",
+    "AL",
+    "TN",
+    "MS",
+    "NC",
+    "SC"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-11",
+   "name": "FL, LA",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "FL",
+    "LA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-12",
+   "name": "KY, MI, OH, IN, WV, VA, MD, DE, PA",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "KY",
+    "MI",
+    "OH",
+    "IN",
+    "WV",
+    "VA",
+    "MD",
+    "DE",
+    "PA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-13",
+   "name": "NY, NJ",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "NY",
+    "NJ"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "st-14",
+   "name": "CT, MA, RI, VT, NH, ME",
+   "book": "state",
+   "type": "geographic",
+   "seats": 1,
+   "states": [
+    "CT",
+    "MA",
+    "RI",
+    "VT",
+    "NH",
+    "ME"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "sam-01",
+   "name": "Ben Shor (SAM)",
+   "book": "state",
+   "type": "named_accounts",
+   "seats": 1,
+   "states": [
+    "MD",
+    "NY",
+    "VA"
+   ],
+   "selector": {
+    "field": "person",
+    "equals": "Benjamin Shor"
+   },
+   "notes": "Named accounts from the account data."
+  },
+  {
+   "id": "sam-02",
+   "name": "Bill Anderson (SAM)",
+   "book": "state",
+   "type": "named_accounts",
+   "seats": 1,
+   "states": [
+    "CA",
+    "TX",
+    "WA"
+   ],
+   "selector": {
+    "field": "person",
+    "equals": "Bill Anderson"
+   },
+   "notes": "Named accounts from the account data."
+  },
+  {
+   "id": "sam-03",
+   "name": "Gil Roy (SAM)",
+   "book": "state",
+   "type": "named_accounts",
+   "seats": 1,
+   "states": [
+    "AR",
+    "LA",
+    "TX"
+   ],
+   "selector": {
+    "field": "person",
+    "equals": "Gil Roy"
+   },
+   "notes": "Named accounts from the account data."
+  },
+  {
+   "id": "sam-04",
+   "name": "Open SAM seat (Farnham list)",
+   "book": "state",
+   "type": "named_accounts",
+   "seats": 1,
+   "states": [
+    "CT",
+    "IA",
+    "KY",
+    "ME",
+    "MA",
+    "MI",
+    "OH"
+   ],
+   "selector": {
+    "field": "person",
+    "equals": "State SAM – Farnham seat (open)"
+   },
+   "notes": "Named accounts from the account data. Matthew Farnham termed 4/29/26; the seat is open."
+  },
+  {
+   "id": "sam-05",
+   "name": "TX State SAM (unconfirmed)",
+   "book": "state",
+   "type": "named_accounts",
+   "seats": 1,
+   "states": [
+    "TX"
+   ],
+   "selector": {
+    "field": "person",
+    "equals": "TX State SAM (unconfirmed)"
+   },
+   "notes": "Named accounts from the account data. Unconfirmed seat; the data says it splits the Anderson and Roy lists."
+  },
+  {
+   "id": "lent-01",
+   "name": "AK, WA, OR",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "AK",
+    "WA",
+    "OR"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-02",
+   "name": "NorCal, HI",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "HI"
+   ],
+   "substates": [
+    {
+     "state": "CA",
+     "region": "NorCal"
+    }
+   ],
+   "notes": "California accounts join NorCal or SoCal only through data/ca_regions.csv."
+  },
+  {
+   "id": "lent-03",
+   "name": "SoCal, AZ, NV, NM",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "AZ",
+    "NV",
+    "NM"
+   ],
+   "substates": [
+    {
+     "state": "CA",
+     "region": "SoCal"
+    }
+   ],
+   "notes": "California accounts join NorCal or SoCal only through data/ca_regions.csv."
+  },
+  {
+   "id": "lent-04",
+   "name": "CO, UT, ID, MT, WY",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "CO",
+    "UT",
+    "ID",
+    "MT",
+    "WY"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-05",
+   "name": "ND, SD, NE, KS, OK",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "ND",
+    "SD",
+    "NE",
+    "KS",
+    "OK"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-06",
+   "name": "MN, WI, IA",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "MN",
+    "WI",
+    "IA"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-07",
+   "name": "IL, IN, MI",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "IL",
+    "IN",
+    "MI"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-08",
+   "name": "OH, WV, VA, DE, MD, KY",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "OH",
+    "WV",
+    "VA",
+    "DE",
+    "MD",
+    "KY"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-09",
+   "name": "NY, NJ, PA, CT, RI, MA, VT, NH, ME",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "NY",
+    "NJ",
+    "PA",
+    "CT",
+    "RI",
+    "MA",
+    "VT",
+    "NH",
+    "ME"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-10",
+   "name": "FL, GA",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "FL",
+    "GA"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-11",
+   "name": "NC, SC",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "NC",
+    "SC"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-12",
+   "name": "LA, MO, MS, AL, TN, AR",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "LA",
+    "MO",
+    "MS",
+    "AL",
+    "TN",
+    "AR"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lent-13",
+   "name": "TX",
+   "book": "local_ent",
+   "type": "geographic",
+   "states": [
+    "TX"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "fed",
+   "name": "Federal",
+   "book": "federal",
+   "type": "geographic",
+   "states": [
+    "DC"
+   ],
+   "notes": "DC is Federal. The Federal book is unchanged by this update."
+  },
+  {
+   "id": "smg-01",
+   "name": "CA",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 6,
+   "states": [
+    "CA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team. 6 AEs share this territory; how its accounts are split between them is not decided."
+  },
+  {
+   "id": "smg-02",
+   "name": "WA, AK",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "WA",
+    "AK"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-03",
+   "name": "OR, ID, NV, HI",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "OR",
+    "ID",
+    "NV",
+    "HI"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-04",
+   "name": "AZ, UT",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "AZ",
+    "UT"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-05",
+   "name": "CO, WY, MT, NM",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "CO",
+    "WY",
+    "MT",
+    "NM"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-06",
+   "name": "TX, OK, AR, LA",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 2,
+   "states": [
+    "TX",
+    "OK",
+    "AR",
+    "LA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team. 2 AEs share this territory; how its accounts are split between them is not decided."
+  },
+  {
+   "id": "smg-07",
+   "name": "KS, NE, SD, ND",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "KS",
+    "NE",
+    "SD",
+    "ND"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-08",
+   "name": "MN, IA, WI",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "MN",
+    "IA",
+    "WI"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-09",
+   "name": "IL, MO, IN",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 2,
+   "states": [
+    "IL",
+    "MO",
+    "IN"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team. 2 AEs share this territory; how its accounts are split between them is not decided."
+  },
+  {
+   "id": "smg-10",
+   "name": "MI, OH",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "MI",
+    "OH"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-11",
+   "name": "GA, AL, MS",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "GA",
+    "AL",
+    "MS"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-12",
+   "name": "FL",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 4,
+   "states": [
+    "FL"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team. 4 AEs share this territory; how its accounts are split between them is not decided."
+  },
+  {
+   "id": "smg-13",
+   "name": "NC, SC, KY, WV, VA, TN",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "NC",
+    "SC",
+    "KY",
+    "WV",
+    "VA",
+    "TN"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "smg-14",
+   "name": "Northeast",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Core",
+   "seats": 1,
+   "states": [
+    "NY",
+    "NJ",
+    "PA",
+    "DE",
+    "MD",
+    "CT",
+    "MA",
+    "RI",
+    "VT",
+    "NH",
+    "ME"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "sd-01",
+   "name": "CA, HI",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG SD",
+   "seats": 2,
+   "states": [
+    "CA",
+    "HI"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team. 2 AEs share this territory; how its accounts are split between them is not decided."
+  },
+  {
+   "id": "sd-02",
+   "name": "West",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG SD",
+   "seats": 1,
+   "states": [
+    "WA",
+    "OR",
+    "AK",
+    "ID",
+    "MT",
+    "WY",
+    "NV",
+    "UT",
+    "CO",
+    "AZ",
+    "NM"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "sd-03",
+   "name": "South Central",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG SD",
+   "seats": 1,
+   "states": [
+    "TX",
+    "OK",
+    "AR",
+    "LA",
+    "KS",
+    "NE",
+    "ND",
+    "SD"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "sd-04",
+   "name": "Midwest",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG SD",
+   "seats": 1,
+   "states": [
+    "IL",
+    "MN",
+    "MI",
+    "WI",
+    "IA",
+    "MO",
+    "IN",
+    "OH"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "sd-05",
+   "name": "Southeast",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG SD",
+   "seats": 1,
+   "states": [
+    "FL",
+    "GA",
+    "AL",
+    "MS",
+    "TN",
+    "SC",
+    "NC",
+    "KY"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "sd-06",
+   "name": "Northeast",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG SD",
+   "seats": 1,
+   "states": [
+    "NY",
+    "NJ",
+    "PA",
+    "MA",
+    "CT",
+    "RI",
+    "VT",
+    "NH",
+    "ME",
+    "DE",
+    "MD",
+    "VA",
+    "WV"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "edu-01",
+   "name": "Edu West",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Edu",
+   "seats": 1,
+   "states": [
+    "WA",
+    "OR",
+    "CA",
+    "AK",
+    "HI",
+    "ID",
+    "NV",
+    "AZ",
+    "UT",
+    "MT",
+    "WY",
+    "CO",
+    "NM",
+    "ND",
+    "SD",
+    "NE",
+    "KS",
+    "OK",
+    "TX",
+    "MN",
+    "IA",
+    "MO",
+    "AR",
+    "LA"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  },
+  {
+   "id": "edu-02",
+   "name": "Edu East",
+   "book": "local_mm",
+   "type": "geographic",
+   "group": "SMG Edu",
+   "seats": 1,
+   "states": [
+    "WI",
+    "IL",
+    "MI",
+    "IN",
+    "OH",
+    "KY",
+    "TN",
+    "MS",
+    "AL",
+    "GA",
+    "FL",
+    "SC",
+    "NC",
+    "VA",
+    "WV",
+    "MD",
+    "DE",
+    "PA",
+    "NJ",
+    "NY",
+    "CT",
+    "RI",
+    "MA",
+    "VT",
+    "NH",
+    "ME"
+   ],
+   "notes": "Guess, 2026-12-03, for review: not supplied by the team."
+  }
+ ]
 }

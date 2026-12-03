@@ -116,8 +116,10 @@ class Validation(unittest.TestCase):
     def test_validation_report_lists_the_known_conflicts(self):
         v = load("validation.json")
         by_id = {c["id"]: c for c in v["checks"]}
-        self.assertEqual(by_id["coverage_gap_state"]["status"], "fail")
-        self.assertIn("OH", json.dumps(v["duplicate_states"]))
+        self.assertEqual(by_id["coverage_gap_state"]["status"], "pass")
+        self.assertEqual(by_id["every_state_has_a_territory"]["status"], "pass")
+        self.assertEqual(v["duplicate_states"], [])
+        self.assertEqual(v["known_conflicts"]["still_uncovered"], [])
         self.assertEqual(len(v["failing"]), sum(c["status"] == "fail" for c in v["checks"]))
 
     def test_federal_and_dc(self):
@@ -135,42 +137,36 @@ class AssetVersions(unittest.TestCase):
             self.assertIn(f'{name}?v={digest}"', html, f"run scripts/embed_data.py after editing {name}")
 
 
-class ProposedTerritories(unittest.TestCase):
-    """data/territories_proposed.json is a guess for review; these keep it honest."""
+class TerritoryPlan(unittest.TestCase):
+    """data/territories.json plans 14 State AEs + 5 SAMs, 13 Local ENT, 24 SMG core + 7 SD + 2 Edu."""
 
     def setUp(self):
-        self.p = load("territories_proposed.json")
-        self.t = self.p["territories"]
+        self.t = load("territories.json")["territories"]
         self.states = sorted(s for s in load("us_states.json")["names"] if s != "DC")
 
-    def count(self, book, role):
-        return sum(1 for t in self.t if t["book"] == book and t["role"] == role)
+    def seats(self, book, kind, group=None):
+        return sum(t.get("seats", 1) for t in self.t if t["book"] == book and t["type"] == kind and t.get("group") == group)
 
     def test_headcount(self):
-        self.assertEqual(self.count("state", "AE"), 14)
-        self.assertEqual(self.count("state", "SAM"), 5)
-        self.assertEqual(self.count("local_ent", "AE"), 13)
-        self.assertEqual(self.count("local_mm", "AE"), 24)
-        self.assertEqual(self.count("local_mm", "SD"), 7)
-        self.assertEqual(self.count("local_mm", "Edu"), 2)
+        self.assertEqual(self.seats("state", "geographic"), 14)
+        self.assertEqual(self.seats("state", "named_accounts"), 5)
+        self.assertEqual(self.seats("local_ent", "geographic"), 13)
+        self.assertEqual(self.seats("local_mm", "geographic", "SMG Core"), 24)
+        self.assertEqual(self.seats("local_mm", "geographic", "SMG SD"), 7)
+        self.assertEqual(self.seats("local_mm", "geographic", "SMG Edu"), 2)
 
-    def test_every_state_has_an_owner_in_each_set(self):
-        sets = {"state AE": ("state", "AE"), "local ENT": ("local_ent", "AE"), "SMG core": ("local_mm", "AE"),
-                "SMG SD": ("local_mm", "SD"), "SMG Edu": ("local_mm", "Edu")}
-        for label, (book, role) in sets.items():
-            covered = set()
-            for t in self.t:
-                if t["book"] == book and t["role"] == role and not t.get("selector"):
-                    covered |= set(t["states"]) | {x["state"] for x in t.get("substates", [])}
-            self.assertEqual([s for s in self.states if s not in covered], [], label)
+    def test_every_state_has_exactly_one_territory_in_each_set(self):
+        for book, group in (("state", None), ("local_ent", None), ("local_mm", "SMG Core"), ("local_mm", "SMG SD"), ("local_mm", "SMG Edu")):
+            listed = [s for t in self.t if t["book"] == book and t["type"] == "geographic" and t.get("group") == group
+                      for s in list(t["states"]) + [x["state"] for x in t.get("substates", [])]]
+            self.assertEqual(sorted(set(listed)), self.states, (book, group))
+            self.assertEqual(len(listed), len(set(listed)) + (1 if book == "local_ent" else 0), (book, group))
 
-    def test_state_ae_territories_do_not_overlap(self):
-        seen = [s for t in self.t if t["book"] == "state" and t["role"] == "AE" for s in t["states"]]
-        self.assertEqual(sorted(seen), self.states)
-
-    def test_labelled_as_a_proposal_and_real_file_untouched(self):
-        self.assertTrue(self.p["status"].startswith("PROPOSAL"))
-        self.assertEqual(len([t for t in load("territories.json")["territories"] if t["book"] == "state"]), 13)
+    def test_local_mm_accounts_land_in_their_group(self):
+        by_id = {t["id"]: t for t in self.t}
+        for r in common.read_page()["rows"]:
+            if r["book"] == "local_mm" and r["mterr"]:
+                self.assertEqual(by_id[r["mterr"]]["group"], r["smg"], r["acct"])
 
 
 if __name__ == "__main__":

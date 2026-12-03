@@ -3,9 +3,9 @@
   {
    "id": "coverage_gap_state",
    "title": "States in the data with no state territory",
-   "status": "fail",
-   "count": 9,
-   "detail": "50 accounts in AL, GA, ID, IL, ME, MO, ND, TN, WY"
+   "status": "pass",
+   "count": 0,
+   "detail": "Every state with accounts is listed in a territory"
   },
   {
    "id": "coverage_gap_local_ent",
@@ -22,25 +22,60 @@
    "detail": "Every state with accounts is listed in a territory"
   },
   {
+   "id": "coverage_gap_smg_core",
+   "title": "States in the data with no SMG core territory",
+   "status": "pass",
+   "count": 0,
+   "detail": "Every state with accounts is listed in a territory"
+  },
+  {
+   "id": "coverage_gap_smg_sd",
+   "title": "States in the data with no SMG SD territory",
+   "status": "pass",
+   "count": 0,
+   "detail": "Every state with accounts is listed in a territory"
+  },
+  {
+   "id": "coverage_gap_smg_edu",
+   "title": "States in the data with no SMG Edu territory",
+   "status": "pass",
+   "count": 0,
+   "detail": "Every state with accounts is listed in a territory"
+  },
+  {
+   "id": "every_state_has_a_territory",
+   "title": "Each of the 50 states has a territory in State, Local ENT, SMG core, SMG SD and SMG Edu",
+   "status": "pass",
+   "count": 0,
+   "detail": "No state is without a territory (DC is Federal)"
+  },
+  {
+   "id": "headcount",
+   "title": "AE seats the territories plan for",
+   "status": "info",
+   "count": 65,
+   "detail": "State AE 14, State SAM 5, Local ENT AE 13, SMG core 24, SMG SD 7, SMG Edu 2"
+  },
+  {
    "id": "duplicate_states",
    "title": "States assigned to more than one territory in the same book",
-   "status": "fail",
-   "count": 1,
-   "detail": "OH is listed in [IA, KY, MI, OH] and in [OH, IN, PA] (2 accounts)"
+   "status": "pass",
+   "count": 0,
+   "detail": ""
   },
   {
    "id": "overlay",
    "title": "Named-account overlay resolves by account, not by state",
    "status": "info",
-   "count": 1,
-   "detail": "NY, VA, MD (Ben's SAM accounts): 2 accounts (NY, MD); declared VA state(s) with no overlay account"
+   "count": 5,
+   "detail": "Ben Shor (SAM): 2 accounts (NY, MD); declared VA state(s) with no overlay account; Bill Anderson (SAM): 14 accounts (CA, TX, CA, CA, CA, WA, WA, TX, TX, TX, TX, TX, CA, CA); declared no state(s) with no overlay account; Gil Roy (SAM): 6 accounts (LA, TX, LA, TX, TX, LA); declared AR state(s) with no overlay account; Open SAM seat (Farnham list): 26 accounts (CT, KY, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, ME, IA, OH, KY, MA); declared MI state(s) with no overlay account; TX State SAM (unconfirmed): 5 accounts (TX, TX, TX, TX, TX); declared no state(s) with no overlay account"
   },
   {
    "id": "unassigned",
    "title": "Accounts that fall into no single territory",
    "status": "fail",
-   "count": 62,
-   "detail": "ambiguous 2, no_book 1, none 50, substate_unassigned 9"
+   "count": 10,
+   "detail": "no_book 1, substate_unassigned 9"
   },
   {
    "id": "segment_book",
@@ -60,8 +95,8 @@
    "id": "empty_territories",
    "title": "Territories with zero accounts",
    "status": "fail",
-   "count": 3,
-   "detail": "state: OH, IN, PA; state: VA, MD, WV, NC, SC; local_ent: NorCal, HI"
+   "count": 1,
+   "detail": "local_ent: NorCal, HI"
   },
   {
    "id": "blank_state",
@@ -93,71 +128,15 @@
   }
  ],
  "failing": [
-  "coverage_gap_state",
-  "duplicate_states",
   "unassigned",
   "no_book",
   "empty_territories"
  ],
  "coverage_gaps": {
-  "state": [
-   {
-    "state": "AL",
-    "accounts": 1,
-    "countable": 1,
-    "arr": 75086.02
-   },
-   {
-    "state": "GA",
-    "accounts": 5,
-    "countable": 5,
-    "arr": 328232.09
-   },
-   {
-    "state": "ID",
-    "accounts": 1,
-    "countable": 1,
-    "arr": 88765.39
-   },
-   {
-    "state": "IL",
-    "accounts": 1,
-    "countable": 1,
-    "arr": 76183.63
-   },
-   {
-    "state": "ME",
-    "accounts": 20,
-    "countable": 2,
-    "arr": 356386.97
-   },
-   {
-    "state": "MO",
-    "accounts": 4,
-    "countable": 4,
-    "arr": 126708.8
-   },
-   {
-    "state": "ND",
-    "accounts": 16,
-    "countable": 1,
-    "arr": 398583.95
-   },
-   {
-    "state": "TN",
-    "accounts": 1,
-    "countable": 1,
-    "arr": 244499.75
-   },
-   {
-    "state": "WY",
-    "accounts": 1,
-    "countable": 1,
-    "arr": 0.0
-   }
-  ],
+  "state": [],
   "local_ent": [],
-  "federal": []
+  "federal": [],
+  "local_mm": []
  },
  "known_conflicts": {
   "state_book_states_you_listed_as_uncovered": [
@@ -193,30 +172,23 @@
    "AR",
    "MS"
   ],
-  "other_uncovered_state_book_states": [
-   "IL"
-  ]
+  "other_uncovered_state_book_states": [],
+  "still_uncovered": []
  },
- "duplicate_states": [
-  {
-   "book": "state",
-   "state": "OH",
-   "territories": [
-    "st-07",
-    "st-09"
-   ],
-   "names": [
-    "IA, KY, MI, OH",
-    "OH, IN, PA"
-   ],
-   "accounts": 2
-  }
- ],
+ "duplicate_states": [],
  "overlay_states": [
   {
    "book": "state",
+   "state": "MD",
+   "overlay": "sam-01",
+   "geographic": [
+    "st-12"
+   ]
+  },
+  {
+   "book": "state",
    "state": "NY",
-   "overlay": "st-12",
+   "overlay": "sam-01",
    "geographic": [
     "st-13"
    ]
@@ -224,24 +196,128 @@
   {
    "book": "state",
    "state": "VA",
-   "overlay": "st-12",
+   "overlay": "sam-01",
+   "geographic": [
+    "st-12"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "CA",
+   "overlay": "sam-02",
+   "geographic": [
+    "st-03"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "TX",
+   "overlay": "sam-02",
+   "geographic": [
+    "st-05"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "WA",
+   "overlay": "sam-02",
+   "geographic": [
+    "st-01"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "AR",
+   "overlay": "sam-03",
+   "geographic": [
+    "st-09"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "LA",
+   "overlay": "sam-03",
    "geographic": [
     "st-11"
    ]
   },
   {
    "book": "state",
-   "state": "MD",
-   "overlay": "st-12",
+   "state": "TX",
+   "overlay": "sam-03",
    "geographic": [
-    "st-11"
+    "st-05"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "CT",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-14"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "IA",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-08"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "KY",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-12"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "ME",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-14"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "MA",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-14"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "MI",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-12"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "OH",
+   "overlay": "sam-04",
+   "geographic": [
+    "st-12"
+   ]
+  },
+  {
+   "book": "state",
+   "state": "TX",
+   "overlay": "sam-05",
+   "geographic": [
+    "st-05"
    ]
   }
  ],
  "overlay": [
   {
-   "territory": "st-12",
-   "name": "NY, VA, MD (Ben's SAM accounts)",
+   "territory": "sam-01",
+   "name": "Ben Shor (SAM)",
    "selector": {
     "field": "person",
     "equals": "Benjamin Shor"
@@ -252,7 +328,7 @@
      "state": "NY",
      "segment": "State",
      "arr": 1601204.0,
-     "assigned": "st-12",
+     "assigned": "sam-01",
      "would_be_geographic": [
       "st-13"
      ]
@@ -262,15 +338,577 @@
      "state": "MD",
      "segment": "State",
      "arr": 0,
-     "assigned": "st-12",
+     "assigned": "sam-01",
      "would_be_geographic": [
-      "st-11"
+      "st-12"
      ]
     }
    ],
    "declared_states_with_no_overlay_account": [
     "VA"
    ],
+   "resolved_by_named_account": true
+  },
+  {
+   "territory": "sam-02",
+   "name": "Bill Anderson (SAM)",
+   "selector": {
+    "field": "person",
+    "equals": "Bill Anderson"
+   },
+   "accounts": [
+    {
+     "acct": "California Secretary of State",
+     "state": "CA",
+     "segment": "State",
+     "arr": 596661.43,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-03"
+     ]
+    },
+    {
+     "acct": "Texas Department of Insurance",
+     "state": "TX",
+     "segment": "State",
+     "arr": 259573.23,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "California Department of Corrections and Rehabilitation (CDCR)",
+     "state": "CA",
+     "segment": "State",
+     "arr": 489275.93,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-03"
+     ]
+    },
+    {
+     "acct": "California Department of Justice",
+     "state": "CA",
+     "segment": "State",
+     "arr": 194651.69,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-03"
+     ]
+    },
+    {
+     "acct": "California Department of General Services",
+     "state": "CA",
+     "segment": "State",
+     "arr": 110539.87,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-03"
+     ]
+    },
+    {
+     "acct": "Washington Department of Transportation",
+     "state": "WA",
+     "segment": "State",
+     "arr": 301828.73,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-01"
+     ]
+    },
+    {
+     "acct": "Washington State Department of Health",
+     "state": "WA",
+     "segment": "State",
+     "arr": 296031.42,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-01"
+     ]
+    },
+    {
+     "acct": "Texas Department of Licensing and Regulation",
+     "state": "TX",
+     "segment": "State",
+     "arr": 226136.4,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Health & Human Services Commission",
+     "state": "TX",
+     "segment": "State",
+     "arr": 174839.04,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Department of Motor Vehicles",
+     "state": "TX",
+     "segment": "State",
+     "arr": 330981.51,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Department of Transportation (TXDOT)",
+     "state": "TX",
+     "segment": "State",
+     "arr": 321374.86,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Workforce Commission",
+     "state": "TX",
+     "segment": "State",
+     "arr": 225902.6,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "California State Teachers' Retirement System",
+     "state": "CA",
+     "segment": "State",
+     "arr": 222944.53,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-03"
+     ]
+    },
+    {
+     "acct": "California Department of Public Health",
+     "state": "CA",
+     "segment": "State",
+     "arr": 184370.67,
+     "assigned": "sam-02",
+     "would_be_geographic": [
+      "st-03"
+     ]
+    }
+   ],
+   "declared_states_with_no_overlay_account": [],
+   "resolved_by_named_account": true
+  },
+  {
+   "territory": "sam-03",
+   "name": "Gil Roy (SAM)",
+   "selector": {
+    "field": "person",
+    "equals": "Gil Roy"
+   },
+   "accounts": [
+    {
+     "acct": "Louisiana Attorney General (Justice Department)",
+     "state": "LA",
+     "segment": "State",
+     "arr": 22628.95,
+     "assigned": "sam-03",
+     "would_be_geographic": [
+      "st-11"
+     ]
+    },
+    {
+     "acct": "Texas Higher Education Coordinating Board",
+     "state": "TX",
+     "segment": "State",
+     "arr": 89925.24,
+     "assigned": "sam-03",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Louisiana Governor's Office of Homeland Security & Emergency Preparedness",
+     "state": "LA",
+     "segment": "State",
+     "arr": 86134.27,
+     "assigned": "sam-03",
+     "would_be_geographic": [
+      "st-11"
+     ]
+    },
+    {
+     "acct": "Texas Ethics Commission",
+     "state": "TX",
+     "segment": "State",
+     "arr": 29497.5,
+     "assigned": "sam-03",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Lottery Commission",
+     "state": "TX",
+     "segment": "State",
+     "arr": 28897.72,
+     "assigned": "sam-03",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Louisiana Department of Health",
+     "state": "LA",
+     "segment": "State",
+     "arr": 50147.46,
+     "assigned": "sam-03",
+     "would_be_geographic": [
+      "st-11"
+     ]
+    }
+   ],
+   "declared_states_with_no_overlay_account": [
+    "AR"
+   ],
+   "resolved_by_named_account": true
+  },
+  {
+   "territory": "sam-04",
+   "name": "Open SAM seat (Farnham list)",
+   "selector": {
+    "field": "person",
+    "equals": "State SAM – Farnham seat (open)"
+   },
+   "accounts": [
+    {
+     "acct": "Connecticut Department of Administrative Services",
+     "state": "CT",
+     "segment": "State",
+     "arr": 605766.08,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Kentucky Commonwealth Office of Technology",
+     "state": "KY",
+     "segment": "State",
+     "arr": 393182.5,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-12"
+     ]
+    },
+    {
+     "acct": "Maine",
+     "state": "ME",
+     "segment": "State",
+     "arr": 289386.97,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Health & Human Services",
+     "state": "ME",
+     "segment": "State",
+     "arr": 67000.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Environmental Protection",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Economic & Community Development",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Bureau of Insurance",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Attorney General",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Agriculture, Conservation and Forestry",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Transportation",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Inland Fisheries & Wildlife",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of Marine Resources",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Department of General Services",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Treasurers Office",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Public Safety Department",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "The Independent Commission to Investigate the Facts of the Lewiston Tragedy",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Office of the Governor",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Office of Professional and Occupational Regulation",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Emergency Management Agency",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine House Republicans Office",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine Office of Securities",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Maine State Police",
+     "state": "ME",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    },
+    {
+     "acct": "Iowa Division of Information Technology",
+     "state": "IA",
+     "segment": "State",
+     "arr": 511994.99,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-08"
+     ]
+    },
+    {
+     "acct": "Ohio Workers' Compensation Bureau",
+     "state": "OH",
+     "segment": "State",
+     "arr": 155215.0,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-12"
+     ]
+    },
+    {
+     "acct": "Kentucky Cabinet for Health & Family Services (CHFS)",
+     "state": "KY",
+     "segment": "State",
+     "arr": 376479.91,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-12"
+     ]
+    },
+    {
+     "acct": "Massachusetts Department of Transportation",
+     "state": "MA",
+     "segment": "State",
+     "arr": 214643.91,
+     "assigned": "sam-04",
+     "would_be_geographic": [
+      "st-14"
+     ]
+    }
+   ],
+   "declared_states_with_no_overlay_account": [
+    "MI"
+   ],
+   "resolved_by_named_account": true
+  },
+  {
+   "territory": "sam-05",
+   "name": "TX State SAM (unconfirmed)",
+   "selector": {
+    "field": "person",
+    "equals": "TX State SAM (unconfirmed)"
+   },
+   "accounts": [
+    {
+     "acct": "Texas Division of Emergency Management",
+     "state": "TX",
+     "segment": "State",
+     "arr": 40762.17,
+     "assigned": "sam-05",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Board of Nursing",
+     "state": "TX",
+     "segment": "State",
+     "arr": 25883.03,
+     "assigned": "sam-05",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Charitable Bingo",
+     "state": "TX",
+     "segment": "State",
+     "arr": 0.0,
+     "assigned": "sam-05",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Department of Public Safety",
+     "state": "TX",
+     "segment": "State",
+     "arr": 138858.92,
+     "assigned": "sam-05",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    },
+    {
+     "acct": "Texas Commission on Law Enforcement",
+     "state": "TX",
+     "segment": "State",
+     "arr": 120991.86,
+     "assigned": "sam-05",
+     "would_be_geographic": [
+      "st-05"
+     ]
+    }
+   ],
+   "declared_states_with_no_overlay_account": [],
    "resolved_by_named_account": true
   }
  ],
@@ -289,36 +927,6 @@
    ]
   },
   {
-   "acct": "Georgia Office of the Commissioner of Insurance and Safety Fire",
-   "state": "GA",
-   "segment": "State",
-   "book": "state",
-   "arr": 70482.44,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Georgia Bureau of Investigation",
-   "state": "GA",
-   "segment": "State",
-   "book": "state",
-   "arr": 62864.56,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Alabama Department of Education",
-   "state": "AL",
-   "segment": "State",
-   "book": "state",
-   "arr": 75086.02,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
    "acct": "Oakland, CA",
    "state": "CA",
    "segment": "Local ENT",
@@ -332,76 +940,6 @@
    ]
   },
   {
-   "acct": "North Dakota Information Technology Department",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 360241.9,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 289386.97,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Health & Human Services",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 67000.0,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Workforce Safety & Insurance",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 18961.02,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Health and Human Services",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 11496.65,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Commerce",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 4134.38,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Retirement and Investment Office",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 3750.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
    "acct": "Kentucky Tourism, Arts and Heritage Cabinet",
    "state": "KY",
    "segment": "Private Sector",
@@ -409,296 +947,6 @@
    "arr": 0.0,
    "alloc": true,
    "reason": "no_book",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Environmental Protection",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Economic & Community Development",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Bureau of Insurance",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Attorney General",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Agriculture, Conservation and Forestry",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Transportation",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Inland Fisheries & Wildlife",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of Marine Resources",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Department of General Services",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Treasurers Office",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Public Safety Department",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "The Independent Commission to Investigate the Facts of the Lewiston Tragedy",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Office of the Governor",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Office of Professional and Occupational Regulation",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Emergency Management Agency",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine House Republicans Office",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine Office of Securities",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Maine State Police",
-   "state": "ME",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Career and Technical Education",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Agriculture",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Emergency Services",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Public Instruction",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Department of Environmental Quality",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Ethics Commission",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Housing Finance Agency",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Securities Department",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Office of Management and Budget",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota Insurance Department",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "North Dakota State Library",
-   "state": "ND",
-   "segment": "State",
-   "book": "state",
-   "arr": 0.0,
-   "alloc": true,
-   "reason": "none",
    "candidates": []
   },
   {
@@ -754,89 +1002,6 @@
    ]
   },
   {
-   "acct": "Georgia Department of Community Affairs",
-   "state": "GA",
-   "segment": "State",
-   "book": "state",
-   "arr": 40228.62,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Tennessee General Assembly",
-   "state": "TN",
-   "segment": "State",
-   "book": "state",
-   "arr": 244499.75,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Georgia Department of Natural Resources",
-   "state": "GA",
-   "segment": "State",
-   "book": "state",
-   "arr": 129709.97,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Missouri State Treasurer",
-   "state": "MO",
-   "segment": "State",
-   "book": "state",
-   "arr": 28547.35,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Illinois Department of Financial and Professional Regulation",
-   "state": "IL",
-   "segment": "State",
-   "book": "state",
-   "arr": 76183.63,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Ohio Department of Natural Resources",
-   "state": "OH",
-   "segment": "State",
-   "book": "state",
-   "arr": 50554.39,
-   "alloc": false,
-   "reason": "ambiguous",
-   "candidates": [
-    "st-07",
-    "st-09"
-   ]
-  },
-  {
-   "acct": "Missouri Public Service Commission",
-   "state": "MO",
-   "segment": "State",
-   "book": "state",
-   "arr": 26823.83,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Georgia Environmental Protection Division",
-   "state": "GA",
-   "segment": "State",
-   "book": "state",
-   "arr": 24946.5,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
    "acct": "Placer County CA",
    "state": "CA",
    "segment": "Local ENT",
@@ -848,26 +1013,6 @@
     "lent-02",
     "lent-03"
    ]
-  },
-  {
-   "acct": "Missouri Department of Elementary and Secondary Education",
-   "state": "MO",
-   "segment": "State",
-   "book": "state",
-   "arr": 71337.62,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Idaho Labor Department",
-   "state": "ID",
-   "segment": "State",
-   "book": "state",
-   "arr": 88765.39,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
   },
   {
    "acct": "Los Angeles, CA",
@@ -894,59 +1039,31 @@
     "lent-02",
     "lent-03"
    ]
-  },
-  {
-   "acct": "Ohio Workers' Compensation Bureau",
-   "state": "OH",
-   "segment": "State",
-   "book": "state",
-   "arr": 155215.0,
-   "alloc": false,
-   "reason": "ambiguous",
-   "candidates": [
-    "st-07",
-    "st-09"
-   ]
-  },
-  {
-   "acct": "Missouri Department of Social Services",
-   "state": "MO",
-   "segment": "State",
-   "book": "state",
-   "arr": 0,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
-  },
-  {
-   "acct": "Wyoming Department of Environmental Quality",
-   "state": "WY",
-   "segment": "State",
-   "book": "state",
-   "arr": 0,
-   "alloc": false,
-   "reason": "none",
-   "candidates": []
   }
  ],
  "segment_book_mismatch": [],
  "empty_territories": [
-  {
-   "id": "st-09",
-   "name": "OH, IN, PA",
-   "book": "state"
-  },
-  {
-   "id": "st-11",
-   "name": "VA, MD, WV, NC, SC",
-   "book": "state"
-  },
   {
    "id": "lent-02",
    "name": "NorCal, HI",
    "book": "local_ent"
   }
  ],
+ "states_with_no_territory": {
+  "State": [],
+  "Local ENT": [],
+  "SMG core": [],
+  "SMG SD": [],
+  "SMG Edu": []
+ },
+ "headcount": {
+  "State AE": 14,
+  "State SAM": 5,
+  "Local ENT AE": 13,
+  "SMG core": 24,
+  "SMG SD": 7,
+  "SMG Edu": 2
+ },
  "blank_state": [],
  "coverage": {
   "total": {
@@ -972,34 +1089,55 @@
   },
   "by_territory": {
    "st-01": {
-    "accounts": 9,
-    "arr": 1225910.47,
-    "no_cs_record": 9,
+    "accounts": 3,
+    "arr": 396153.27,
+    "no_cs_record": 3,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 9,
-    "current_xp_only_arr": 1225910.47,
+    "current_xp_only": 3,
+    "current_xp_only_arr": 396153.27,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
-    "proposed_xp_only": 9,
-    "proposed_xp_only_arr": 1225910.47,
+    "proposed_xp_only": 3,
+    "proposed_xp_only_arr": 396153.27,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
    "st-02": {
-    "accounts": 20,
-    "arr": 3303459.2,
-    "no_cs_record": 20,
+    "accounts": 8,
+    "arr": 484330.55,
+    "no_cs_record": 8,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 16,
-    "current_xp_only_arr": 3303459.2,
+    "current_xp_only": 8,
+    "current_xp_only_arr": 484330.55,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 8,
+    "proposed_xp_only_arr": 484330.55,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "st-03": {
+    "accounts": 14,
+    "arr": 1505015.08,
+    "no_cs_record": 14,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 10,
+    "current_xp_only_arr": 1505015.08,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
@@ -1010,38 +1148,59 @@
     "proposed_xp_only_arr": 0.0,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 20,
-    "proposed_neither_arr": 3303459.2
+    "proposed_neither": 14,
+    "proposed_neither_arr": 1505015.08
    },
-   "st-03": {
-    "accounts": 17,
-    "arr": 1145807.79,
-    "no_cs_record": 17,
+   "st-04": {
+    "accounts": 8,
+    "arr": 693786.97,
+    "no_cs_record": 8,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 17,
-    "current_xp_only_arr": 1145807.79,
+    "current_xp_only": 8,
+    "current_xp_only_arr": 693786.97,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
-    "proposed_xp_only": 17,
-    "proposed_xp_only_arr": 1145807.79,
+    "proposed_xp_only": 8,
+    "proposed_xp_only_arr": 693786.97,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "st-04": {
+   "st-05": {
+    "accounts": 7,
+    "arr": 383693.1,
+    "no_cs_record": 7,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 7,
+    "current_xp_only_arr": 383693.1,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 7,
+    "proposed_xp_only_arr": 383693.1,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "st-06": {
     "accounts": 5,
-    "arr": 402979.58,
+    "arr": 307639.19,
     "no_cs_record": 5,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 5,
-    "current_xp_only_arr": 402979.58,
+    "current_xp_only": 4,
+    "current_xp_only_arr": 307639.19,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
@@ -1049,34 +1208,34 @@
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
     "proposed_xp_only": 5,
-    "proposed_xp_only_arr": 402979.58,
+    "proposed_xp_only_arr": 307639.19,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "st-05": {
-    "accounts": 6,
-    "arr": 482208.72,
-    "no_cs_record": 6,
+   "st-07": {
+    "accounts": 7,
+    "arr": 842450.62,
+    "no_cs_record": 7,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 482208.72,
+    "current_xp_only": 7,
+    "current_xp_only_arr": 842450.62,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
-    "proposed_xp_only": 6,
-    "proposed_xp_only_arr": 482208.72,
+    "proposed_xp_only": 7,
+    "proposed_xp_only_arr": 842450.62,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "st-06": {
+   "st-08": {
     "accounts": 6,
     "arr": 190490.56,
     "no_cs_record": 6,
@@ -1097,14 +1256,14 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "st-07": {
+   "st-09": {
     "accounts": 5,
-    "arr": 1448939.44,
+    "arr": 202892.43,
     "no_cs_record": 5,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 5,
-    "current_xp_only_arr": 1448939.44,
+    "current_xp_only": 4,
+    "current_xp_only_arr": 202892.43,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
@@ -1112,49 +1271,7 @@
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
     "proposed_xp_only": 5,
-    "proposed_xp_only_arr": 1448939.44,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "st-08": {
-    "accounts": 13,
-    "arr": 2013624.08,
-    "no_cs_record": 13,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 13,
-    "current_xp_only_arr": 2013624.08,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 0,
-    "proposed_both_arr": 0.0,
-    "proposed_xp_only": 13,
-    "proposed_xp_only_arr": 2013624.08,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "st-09": {
-    "accounts": 0,
-    "arr": 0.0,
-    "no_cs_record": 0,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 0,
-    "current_xp_only_arr": 0.0,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 0,
-    "proposed_both_arr": 0.0,
-    "proposed_xp_only": 0,
-    "proposed_xp_only_arr": 0.0,
+    "proposed_xp_only_arr": 202892.43,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
@@ -1162,12 +1279,12 @@
    },
    "st-10": {
     "accounts": 7,
-    "arr": 664258.84,
+    "arr": 647817.86,
     "no_cs_record": 7,
     "current_both": 0,
     "current_both_arr": 0.0,
     "current_xp_only": 7,
-    "current_xp_only_arr": 664258.84,
+    "current_xp_only_arr": 647817.86,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
@@ -1175,34 +1292,97 @@
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
     "proposed_xp_only": 7,
-    "proposed_xp_only_arr": 664258.84,
+    "proposed_xp_only_arr": 647817.86,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
    "st-11": {
-    "accounts": 0,
-    "arr": 0.0,
-    "no_cs_record": 0,
+    "accounts": 4,
+    "arr": 505348.16,
+    "no_cs_record": 4,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 0,
-    "current_xp_only_arr": 0.0,
+    "current_xp_only": 4,
+    "current_xp_only_arr": 505348.16,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
-    "proposed_xp_only": 0,
-    "proposed_xp_only_arr": 0.0,
+    "proposed_xp_only": 4,
+    "proposed_xp_only_arr": 505348.16,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
    "st-12": {
+    "accounts": 3,
+    "arr": 217836.43,
+    "no_cs_record": 3,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 3,
+    "current_xp_only_arr": 217836.43,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 3,
+    "proposed_xp_only_arr": 217836.43,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "st-13": {
+    "accounts": 3,
+    "arr": 259234.48,
+    "no_cs_record": 3,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 3,
+    "current_xp_only_arr": 259234.48,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 3,
+    "proposed_xp_only_arr": 259234.48,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "st-14": {
+    "accounts": 3,
+    "arr": 139398.19,
+    "no_cs_record": 3,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 3,
+    "current_xp_only_arr": 139398.19,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 3,
+    "proposed_xp_only_arr": 139398.19,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "sam-01": {
     "accounts": 2,
     "arr": 1601204.0,
     "no_cs_record": 2,
@@ -1223,14 +1403,14 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "st-13": {
-    "accounts": 8,
-    "arr": 1219042.66,
-    "no_cs_record": 8,
+   "sam-02": {
+    "accounts": 14,
+    "arr": 3935111.91,
+    "no_cs_record": 14,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 8,
-    "current_xp_only_arr": 1219042.66,
+    "current_xp_only": 14,
+    "current_xp_only_arr": 3935111.91,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
@@ -1238,7 +1418,70 @@
     "proposed_both": 0,
     "proposed_both_arr": 0.0,
     "proposed_xp_only": 8,
-    "proposed_xp_only_arr": 1219042.66,
+    "proposed_xp_only_arr": 2136667.79,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 6,
+    "proposed_neither_arr": 1798444.12
+   },
+   "sam-03": {
+    "accounts": 6,
+    "arr": 307231.14,
+    "no_cs_record": 6,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 6,
+    "current_xp_only_arr": 307231.14,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 6,
+    "proposed_xp_only_arr": 307231.14,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "sam-04": {
+    "accounts": 8,
+    "arr": 2613669.36,
+    "no_cs_record": 8,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 8,
+    "current_xp_only_arr": 2613669.36,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 8,
+    "proposed_xp_only_arr": 2613669.36,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "sam-05": {
+    "accounts": 4,
+    "arr": 326495.98,
+    "no_cs_record": 4,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 4,
+    "current_xp_only_arr": 326495.98,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 0,
+    "proposed_both_arr": 0.0,
+    "proposed_xp_only": 4,
+    "proposed_xp_only_arr": 326495.98,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
@@ -1539,6 +1782,27 @@
     "proposed_neither_arr": 0.0
    },
    "smg-01": {
+    "accounts": 36,
+    "arr": 3717873.92,
+    "no_cs_record": 7,
+    "current_both": 4,
+    "current_both_arr": 402431.52,
+    "current_xp_only": 32,
+    "current_xp_only_arr": 3315442.4,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 29,
+    "proposed_both_arr": 3523700.46,
+    "proposed_xp_only": 7,
+    "proposed_xp_only_arr": 194173.46,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "smg-02": {
     "accounts": 7,
     "arr": 760237.45,
     "no_cs_record": 4,
@@ -1559,7 +1823,7 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-02": {
+   "smg-03": {
     "accounts": 4,
     "arr": 528017.1,
     "no_cs_record": 1,
@@ -1580,43 +1844,22 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-03": {
-    "accounts": 7,
-    "arr": 728221.18,
-    "no_cs_record": 1,
-    "current_both": 2,
-    "current_both_arr": 210712.15,
-    "current_xp_only": 5,
-    "current_xp_only_arr": 517509.03,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 697580.44,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 30640.74,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
    "smg-04": {
     "accounts": 7,
-    "arr": 772270.55,
-    "no_cs_record": 1,
-    "current_both": 1,
-    "current_both_arr": 62129.45,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 710141.1,
+    "arr": 555669.12,
+    "no_cs_record": 2,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 7,
+    "current_xp_only_arr": 555669.12,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 743568.44,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 28702.11,
+    "proposed_both": 5,
+    "proposed_both_arr": 502858.57,
+    "proposed_xp_only": 2,
+    "proposed_xp_only_arr": 52810.55,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
@@ -1624,186 +1867,81 @@
    },
    "smg-05": {
     "accounts": 7,
-    "arr": 660764.35,
-    "no_cs_record": 1,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 7,
-    "current_xp_only_arr": 660764.35,
+    "arr": 602148.78,
+    "no_cs_record": 3,
+    "current_both": 2,
+    "current_both_arr": 160614.75,
+    "current_xp_only": 5,
+    "current_xp_only_arr": 441534.03,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 637887.65,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 22876.7,
+    "proposed_both": 4,
+    "proposed_both_arr": 370485.63,
+    "proposed_xp_only": 3,
+    "proposed_xp_only_arr": 231663.15,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
    "smg-06": {
-    "accounts": 7,
-    "arr": 857548.54,
-    "no_cs_record": 1,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 7,
-    "current_xp_only_arr": 857548.54,
+    "accounts": 10,
+    "arr": 961135.1,
+    "no_cs_record": 5,
+    "current_both": 1,
+    "current_both_arr": 28371.0,
+    "current_xp_only": 9,
+    "current_xp_only_arr": 932764.1,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 857548.54,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 0.0,
+    "proposed_both": 5,
+    "proposed_both_arr": 595497.32,
+    "proposed_xp_only": 5,
+    "proposed_xp_only_arr": 365637.78,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
    "smg-07": {
-    "accounts": 7,
-    "arr": 599427.0,
-    "no_cs_record": 3,
-    "current_both": 1,
-    "current_both_arr": 129589.92,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 469837.08,
+    "accounts": 5,
+    "arr": 711732.42,
+    "no_cs_record": 2,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 5,
+    "current_xp_only_arr": 711732.42,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 4,
-    "proposed_both_arr": 487473.09,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 111953.91,
+    "proposed_both": 3,
+    "proposed_both_arr": 637990.99,
+    "proposed_xp_only": 2,
+    "proposed_xp_only_arr": 73741.43,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
    "smg-08": {
-    "accounts": 3,
-    "arr": 326050.24,
-    "no_cs_record": 0,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 3,
-    "current_xp_only_arr": 326050.24,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 3,
-    "proposed_both_arr": 326050.24,
-    "proposed_xp_only": 0,
-    "proposed_xp_only_arr": 0.0,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-09": {
-    "accounts": 7,
-    "arr": 522458.32,
-    "no_cs_record": 4,
-    "current_both": 1,
-    "current_both_arr": 79299.18,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 443159.14,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 3,
-    "proposed_both_arr": 282040.2,
-    "proposed_xp_only": 4,
-    "proposed_xp_only_arr": 240418.12,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-10": {
-    "accounts": 7,
-    "arr": 500239.2,
-    "no_cs_record": 2,
-    "current_both": 1,
-    "current_both_arr": 81315.57,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 418923.63,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 5,
-    "proposed_both_arr": 433936.12,
-    "proposed_xp_only": 2,
-    "proposed_xp_only_arr": 66303.08,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-11": {
-    "accounts": 7,
-    "arr": 837263.07,
-    "no_cs_record": 3,
-    "current_both": 1,
-    "current_both_arr": 28371.0,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 808892.07,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 4,
-    "proposed_both_arr": 526457.26,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 310805.81,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-12": {
-    "accounts": 5,
-    "arr": 661071.44,
-    "no_cs_record": 3,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 5,
-    "current_xp_only_arr": 661071.44,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 2,
-    "proposed_both_arr": 569025.01,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 92046.43,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-13": {
     "accounts": 6,
-    "arr": 552242.33,
+    "arr": 563002.29,
     "no_cs_record": 1,
     "current_both": 0,
     "current_both_arr": 0.0,
     "current_xp_only": 6,
-    "current_xp_only_arr": 552242.33,
+    "current_xp_only_arr": 563002.29,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 5,
-    "proposed_both_arr": 507875.35,
+    "proposed_both_arr": 518635.31,
     "proposed_xp_only": 1,
     "proposed_xp_only_arr": 44366.98,
     "proposed_csc_only": 0,
@@ -1811,125 +1949,62 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-14": {
-    "accounts": 7,
-    "arr": 615435.31,
-    "no_cs_record": 3,
+   "smg-09": {
+    "accounts": 17,
+    "arr": 1056292.3,
+    "no_cs_record": 10,
     "current_both": 1,
     "current_both_arr": 58861.75,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 556573.56,
+    "current_xp_only": 16,
+    "current_xp_only_arr": 997430.55,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 4,
-    "proposed_both_arr": 515018.71,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 100416.6,
+    "proposed_both": 7,
+    "proposed_both_arr": 740141.85,
+    "proposed_xp_only": 10,
+    "proposed_xp_only_arr": 316150.45,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-15": {
+   "smg-10": {
     "accounts": 7,
-    "arr": 326236.42,
+    "arr": 367023.49,
     "no_cs_record": 5,
     "current_both": 0,
     "current_both_arr": 0.0,
     "current_xp_only": 7,
-    "current_xp_only_arr": 326236.42,
+    "current_xp_only_arr": 367023.49,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 2,
-    "proposed_both_arr": 167445.35,
+    "proposed_both_arr": 201508.29,
     "proposed_xp_only": 5,
-    "proposed_xp_only_arr": 158791.07,
+    "proposed_xp_only_arr": 165515.2,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-16": {
-    "accounts": 5,
-    "arr": 310435.38,
-    "no_cs_record": 3,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 5,
-    "current_xp_only_arr": 310435.38,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 2,
-    "proposed_both_arr": 209934.4,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 100500.98,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-17": {
-    "accounts": 3,
-    "arr": 396273.55,
-    "no_cs_record": 1,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 3,
-    "current_xp_only_arr": 396273.55,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 2,
-    "proposed_both_arr": 363689.08,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 32584.47,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-18": {
-    "accounts": 6,
-    "arr": 288546.59,
-    "no_cs_record": 3,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 288546.59,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 3,
-    "proposed_both_arr": 184894.59,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 103652.0,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-19": {
-    "accounts": 7,
-    "arr": 572131.23,
+   "smg-11": {
+    "accounts": 9,
+    "arr": 687471.06,
     "no_cs_record": 1,
     "current_both": 2,
     "current_both_arr": 214118.65,
-    "current_xp_only": 5,
-    "current_xp_only_arr": 358012.58,
+    "current_xp_only": 7,
+    "current_xp_only_arr": 473352.41,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 478521.6,
+    "proposed_both": 8,
+    "proposed_both_arr": 593861.43,
     "proposed_xp_only": 1,
     "proposed_xp_only_arr": 93609.63,
     "proposed_csc_only": 0,
@@ -1937,83 +2012,41 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-20": {
-    "accounts": 7,
-    "arr": 626445.62,
-    "no_cs_record": 5,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 7,
-    "current_xp_only_arr": 626445.62,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 2,
-    "proposed_both_arr": 328945.6,
-    "proposed_xp_only": 5,
-    "proposed_xp_only_arr": 297500.02,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-21": {
-    "accounts": 7,
-    "arr": 607507.08,
-    "no_cs_record": 1,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 7,
-    "current_xp_only_arr": 607507.08,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 550204.83,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 57302.25,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "smg-22": {
-    "accounts": 7,
-    "arr": 713039.45,
-    "no_cs_record": 1,
+   "smg-12": {
+    "accounts": 23,
+    "arr": 2310681.23,
+    "no_cs_record": 7,
     "current_both": 5,
     "current_both_arr": 536518.84,
-    "current_xp_only": 2,
-    "current_xp_only_arr": 176520.61,
+    "current_xp_only": 18,
+    "current_xp_only_arr": 1774162.39,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 6,
-    "proposed_both_arr": 675960.21,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 37079.24,
+    "proposed_both": 16,
+    "proposed_both_arr": 1918799.72,
+    "proposed_xp_only": 7,
+    "proposed_xp_only_arr": 391881.51,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-23": {
-    "accounts": 6,
-    "arr": 497502.0,
+   "smg-13": {
+    "accounts": 5,
+    "arr": 438079.14,
     "no_cs_record": 2,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 6,
-    "current_xp_only_arr": 497502.0,
+    "current_xp_only": 5,
+    "current_xp_only_arr": 438079.14,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
-    "proposed_both": 4,
-    "proposed_both_arr": 329371.7,
+    "proposed_both": 3,
+    "proposed_both_arr": 269948.84,
     "proposed_xp_only": 2,
     "proposed_xp_only_arr": 168130.3,
     "proposed_csc_only": 0,
@@ -2021,7 +2054,7 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "smg-24": {
+   "smg-14": {
     "accounts": 6,
     "arr": 595186.89,
     "no_cs_record": 4,
@@ -2043,69 +2076,48 @@
     "proposed_neither_arr": 0.0
    },
    "sd-01": {
-    "accounts": 2,
-    "arr": 213633.08,
-    "no_cs_record": 1,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 2,
-    "current_xp_only_arr": 213633.08,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 1,
-    "proposed_both_arr": 180702.45,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 32930.63,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "sd-02": {
-    "accounts": 4,
-    "arr": 110915.68,
-    "no_cs_record": 4,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 4,
-    "current_xp_only_arr": 110915.68,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 0,
-    "proposed_both_arr": 0.0,
-    "proposed_xp_only": 4,
-    "proposed_xp_only_arr": 110915.68,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "sd-03": {
-    "accounts": 4,
-    "arr": 324476.36,
-    "no_cs_record": 1,
+    "accounts": 9,
+    "arr": 468322.67,
+    "no_cs_record": 6,
     "current_both": 2,
     "current_both_arr": 77423.28,
-    "current_xp_only": 2,
-    "current_xp_only_arr": 247053.08,
+    "current_xp_only": 7,
+    "current_xp_only_arr": 390899.39,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 3,
     "proposed_both_arr": 284737.95,
-    "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 39738.41,
+    "proposed_xp_only": 6,
+    "proposed_xp_only_arr": 183584.72,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "sd-04": {
+   "sd-02": {
+    "accounts": 1,
+    "arr": 180702.45,
+    "no_cs_record": 0,
+    "current_both": 0,
+    "current_both_arr": 0.0,
+    "current_xp_only": 1,
+    "current_xp_only_arr": 180702.45,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 1,
+    "proposed_both_arr": 180702.45,
+    "proposed_xp_only": 0,
+    "proposed_xp_only_arr": 0.0,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "sd-03": {
     "accounts": 3,
     "arr": 577380.19,
     "no_cs_record": 3,
@@ -2126,7 +2138,7 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "sd-05": {
+   "sd-04": {
     "accounts": 4,
     "arr": 346997.62,
     "no_cs_record": 1,
@@ -2147,7 +2159,7 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "sd-06": {
+   "sd-05": {
     "accounts": 4,
     "arr": 499810.98,
     "no_cs_record": 3,
@@ -2168,7 +2180,7 @@
     "proposed_neither": 0,
     "proposed_neither_arr": 0.0
    },
-   "sd-07": {
+   "sd-06": {
     "accounts": 4,
     "arr": 212525.34,
     "no_cs_record": 4,
@@ -2190,42 +2202,42 @@
     "proposed_neither_arr": 0.0
    },
    "edu-01": {
-    "accounts": 4,
-    "arr": 205768.7,
+    "accounts": 6,
+    "arr": 366173.06,
     "no_cs_record": 3,
-    "current_both": 1,
-    "current_both_arr": 55511.77,
-    "current_xp_only": 3,
-    "current_xp_only_arr": 150256.93,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 1,
-    "proposed_both_arr": 55511.77,
-    "proposed_xp_only": 3,
-    "proposed_xp_only_arr": 150256.93,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "edu-02": {
-    "accounts": 4,
-    "arr": 280601.66,
-    "no_cs_record": 1,
     "current_both": 0,
     "current_both_arr": 0.0,
-    "current_xp_only": 4,
-    "current_xp_only_arr": 280601.66,
+    "current_xp_only": 6,
+    "current_xp_only_arr": 366173.06,
     "current_csc_only": 0,
     "current_csc_only_arr": 0.0,
     "current_neither": 0,
     "current_neither_arr": 0.0,
     "proposed_both": 3,
     "proposed_both_arr": 243794.87,
+    "proposed_xp_only": 3,
+    "proposed_xp_only_arr": 122378.19,
+    "proposed_csc_only": 0,
+    "proposed_csc_only_arr": 0.0,
+    "proposed_neither": 0,
+    "proposed_neither_arr": 0.0
+   },
+   "edu-02": {
+    "accounts": 2,
+    "arr": 120197.3,
+    "no_cs_record": 1,
+    "current_both": 1,
+    "current_both_arr": 55511.77,
+    "current_xp_only": 1,
+    "current_xp_only_arr": 64685.53,
+    "current_csc_only": 0,
+    "current_csc_only_arr": 0.0,
+    "current_neither": 0,
+    "current_neither_arr": 0.0,
+    "proposed_both": 1,
+    "proposed_both_arr": 55511.77,
     "proposed_xp_only": 1,
-    "proposed_xp_only_arr": 36806.79,
+    "proposed_xp_only_arr": 64685.53,
     "proposed_csc_only": 0,
     "proposed_csc_only_arr": 0.0,
     "proposed_neither": 0,
@@ -2233,48 +2245,6 @@
    }
   },
   "unassigned_by_status": {
-   "ambiguous": {
-    "accounts": 2,
-    "arr": 205769.39,
-    "no_cs_record": 2,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 2,
-    "current_xp_only_arr": 205769.39,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 0,
-    "proposed_both_arr": 0.0,
-    "proposed_xp_only": 2,
-    "proposed_xp_only_arr": 205769.39,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
-   "none": {
-    "accounts": 17,
-    "arr": 1656104.55,
-    "no_cs_record": 17,
-    "current_both": 0,
-    "current_both_arr": 0.0,
-    "current_xp_only": 15,
-    "current_xp_only_arr": 1656104.55,
-    "current_csc_only": 0,
-    "current_csc_only_arr": 0.0,
-    "current_neither": 0,
-    "current_neither_arr": 0.0,
-    "proposed_both": 0,
-    "proposed_both_arr": 0.0,
-    "proposed_xp_only": 17,
-    "proposed_xp_only_arr": 1656104.55,
-    "proposed_csc_only": 0,
-    "proposed_csc_only_arr": 0.0,
-    "proposed_neither": 0,
-    "proposed_neither_arr": 0.0
-   },
    "substate_unassigned": {
     "accounts": 9,
     "arr": 3700354.83,
