@@ -19,7 +19,9 @@ tests/test_data.py fails if a customer name or a dollar figure reaches index.htm
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -95,13 +97,26 @@ def build_blocks(page: dict) -> str:
     ])
 
 
+ASSETS = ("assets/dashboard.css", "assets/dashboard.js")
+
+
+def stamp_assets(html: str) -> str:
+    """Point each asset link at a content hash, so a browser never pairs a new page with an old cached file."""
+    for name in ASSETS:
+        digest = hashlib.sha256((HTML.parent / name).read_bytes()).hexdigest()[:10]
+        html, n = re.subn(re.escape(name) + r'(\?v=[0-9a-f]+)?"', f'{name}?v={digest}"', html)
+        if n != 1:
+            raise SystemExit(f"index.html should reference {name} once, found {n}")
+    return html
+
+
 def main() -> int:
     source = HTML.read_text()
     if BEGIN not in source or END not in source:
         raise SystemExit(f"index.html has no {BEGIN} ... {END} block")
     head, rest = source.split(BEGIN, 1)
     tail = rest.split(END, 1)[1]
-    new = head + BEGIN + "\n" + build_blocks(read_page()) + "\n" + END + tail
+    new = stamp_assets(head + BEGIN + "\n" + build_blocks(read_page()) + "\n" + END + tail)
     HTML.write_text(new)
     print(f"wrote the data block of index.html ({len(new):,d} bytes total)")
     return 0

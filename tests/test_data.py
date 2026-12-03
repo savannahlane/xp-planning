@@ -126,6 +126,15 @@ class Validation(unittest.TestCase):
                 self.assertEqual(r["book"], "federal", r["acct"])
 
 
+class AssetVersions(unittest.TestCase):
+    def test_asset_links_carry_the_current_content_hash(self):
+        import hashlib
+        html = (ROOT / "index.html").read_text()
+        for name in ("assets/dashboard.css", "assets/dashboard.js"):
+            digest = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+            self.assertIn(f'{name}?v={digest}"', html, f"run scripts/embed_data.py after editing {name}")
+
+
 class ProposedTerritories(unittest.TestCase):
     """data/territories_proposed.json is a guess for review; these keep it honest."""
 
