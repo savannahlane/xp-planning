@@ -5,7 +5,7 @@
    "title": "States in the data with no state territory",
    "status": "fail",
    "count": 9,
-   "detail": "50 accounts, $1.69M ARR in AL, GA, ID, IL, ME, MO, ND, TN, WY"
+   "detail": "50 accounts in AL, GA, ID, IL, ME, MO, ND, TN, WY"
   },
   {
    "id": "coverage_gap_local_ent",
@@ -40,7 +40,7 @@
    "title": "Accounts that fall into no single territory",
    "status": "fail",
    "count": 62,
-   "detail": "$5.60M ARR. ambiguous 2, no_book 1, none 50, substate_unassigned 9"
+   "detail": "ambiguous 2, no_book 1, none 50, substate_unassigned 9"
   },
   {
    "id": "segment_book",
@@ -54,7 +54,7 @@
    "title": "Accounts whose segment has no book",
    "status": "fail",
    "count": 1,
-   "detail": "Kentucky Tourism, Arts and Heritage Cabinet (KY, segment 'Private Sector', $0K)"
+   "detail": "KY, segment 'Private Sector'"
   },
   {
    "id": "empty_territories",
@@ -75,7 +75,7 @@
    "title": "XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted)",
    "status": "info",
    "count": 383,
-   "detail": "both 28, XP only 348, CSC only 0, neither 0 ($0K); 227 have no row in the CS model"
+   "detail": "both 28, XP only 348, CSC only 0, neither 0; 227 have no row in the CS model"
   },
   {
    "id": "has_xp_flag",
@@ -89,7 +89,7 @@
    "title": "CSC to XP join",
    "status": "info",
    "count": 156,
-   "detail": "156 matched of 465 XP accounts (33.6%); 309 XP and 691 CS rows unmatched; 59 ARR disagreements; 286 Canada rows left out"
+   "detail": "156 matched of 465 XP accounts (33.6%); 309 XP and 691 CS rows unmatched; 286 Canada rows left out"
   }
  ],
  "failing": [

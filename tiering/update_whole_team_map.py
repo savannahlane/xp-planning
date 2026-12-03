@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Apply the whole-team assignment corrections to index.html.
+"""Apply the whole-team assignment corrections to tiering/xp_map.json.
+
+tiering/xp_map.json is the account payload (account names, ARR, owners). It is not part of
+the served page: index.html carries only anonymous counts built from it by scripts/embed_data.py.
 
 This script is intentionally narrow. It starts from the whole-team PAGE payload
 that landed on main and changes only the proposed assignment (`newxp`):
@@ -51,7 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import territory_hypothesis  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "index.html"
+XP_MAP = Path(__file__).resolve().parent / "xp_map.json"
 OVERRIDES = Path(__file__).resolve().parent / "account_overrides.csv"
 PIPELINE = Path(__file__).resolve().parent / "fy2027_pipeline.csv"
 
@@ -733,12 +736,6 @@ def load_overrides(path: Path) -> dict[str, dict]:
     return overrides
 
 
-def extract_page(source: str) -> tuple[dict, int, int]:
-    start = source.index("const PAGE = ") + len("const PAGE = ")
-    page, end = json.JSONDecoder().raw_decode(source, start)
-    return page, start, end
-
-
 def proposed_edges(rows: list[dict]) -> set[tuple[str, str]]:
     return {(r["newxp"], r["person"]) for r in rows if r.get("newxp")}
 
@@ -1323,12 +1320,9 @@ def apply_assignments(page: dict, overrides: dict[str, dict]) -> dict:
 
 
 def main() -> None:
-    source = HTML.read_text()
-    page, start, end = extract_page(source)
+    page = json.loads(XP_MAP.read_text())
     result = apply_assignments(page, load_overrides(OVERRIDES))
-
-    source = source[:start] + json.dumps(page, separators=(", ", ": ")) + source[end:]
-    HTML.write_text(source)
+    XP_MAP.write_text(json.dumps(page, separators=(", ", ": ")) + "\n")
 
     moved = result["moved"]
     print(f"moved {len(moved)} proposed account records")

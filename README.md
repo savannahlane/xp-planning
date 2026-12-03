@@ -2,11 +2,14 @@
 
 `index.html` is the XP and CSC coverage dashboard: a static page with no framework, no build step and
 no network requests. Its layout is hand-written (`index.html`, `assets/dashboard.css`, `assets/dashboard.js`).
-Its **data** is generated: the blocks between `/*DATA-BEGIN*/` and `/*DATA-END*/` are rewritten by the scripts
-below, so change the source files, never those blocks.
+Its **data** is generated: the block between `/*DATA-BEGIN*/` and `/*DATA-END*/` is rewritten by
+`scripts/embed_data.py`, so change the source files, never that block. The page carries **counts only**: no
+customer names and no ARR. Account names and ARR live in `tiering/xp_map.json` (the pipeline's account payload), they
+decide which territory an account belongs to, and they are never written to `index.html` or `assets/`.
+`tests/test_data.py` fails if one reaches a served file.
 
 ```
-index.html                      the dashboard (hand-written shell + generated data blocks)
+index.html                      the dashboard (hand-written shell + generated, anonymous data block)
 assets/                         dashboard.css, dashboard.js, the Granicus logo (approved file only)
 data/
   territories.json              ← THE territory model (State, Local ENT, Federal). Edit this to change a territory.
@@ -15,7 +18,7 @@ data/
   csc_coverage.json             generated: CSC seats and accounts extracted from the CS doc
   csc_xp_joined.json            generated: XP accounts joined to CSC accounts (exact or normalized name only)
   join_review.csv               generated: every near-miss and unmatched row, both sides
-  validation.json, validation.md  generated: the Checks panel
+  validation.json, validation.md  generated: the full report, with account names and ARR (not served)
   us_states.json                US outlines and borders (offline map)
 reference/local_cs_se_alignment.html  the CS doc the CSC data is extracted from (source file, not edited)
 scripts/                        build_all.py, extract_csc.py, join_csc_xp.py, validate_territories.py,
@@ -24,9 +27,10 @@ tests/test_data.py              invariants on the generated data
 local_pods.html                 every SE book with its XPs and CSCs (generated, separate page)
 XP_AE_Rebalance_Model.xlsx      the book the growth tiers are built from
 research/*.md                   market research the territory scores read
-tiering/                        the XP-to-account pipeline (unchanged in purpose; see below)
+tiering/                        the XP-to-account pipeline (see below)
+  xp_map.json                   ← the account payload (names, ARR, owners). Private: never served. Was inside index.html.
   account_overrides.csv, fy2027_pipeline.csv, ae_territories.csv, state_overlay.csv
-  update_whole_team_map.py      ← group-level rules (AE groups, Local SMG, pods, caps); rewrites PAGE in index.html
+  update_whole_team_map.py      ← group-level rules (AE groups, Local SMG, pods, caps); rewrites tiering/xp_map.json
   territory_hypothesis.py       ← reads data/territories.json and stamps book, mterr, mstat on each account
   build_tiering.py, update_ae_territories.py, update_workbook.py, build_local_pods.py
 ```
@@ -181,6 +185,10 @@ Run it after any change to the XP map or the CSV. To add State, add the same CS 
 
 ---
 
+## Proposed territory plan (a guess)
+
+`python3 scripts/propose_territories.py` writes `data/territories_proposed.json` and `data/territories_proposed.md`: 14 State AE + 5 State SAM, 13 Local ENT, 24 core + 7 SD + 2 Edu, with every state owned in each set. It is a proposal for review. The page and the pipeline do not read it, and `data/territories.json` is not changed. To adopt it, copy the State entries into `data/territories.json` after review. It is not part of `build_all.py`.
+
 ## Run order after a batch of edits
 
 ```
@@ -197,14 +205,14 @@ caps, and Local SMG loads per XP.
 
 ## Gotchas
 
-- **Overrides are sticky.** The script edits `index.html` in place and reads its own previous output
+- **Overrides are sticky.** The script edits `tiering/xp_map.json` in place and reads its own previous output
   next time. Deleting an override row does **not** put the account back. To reverse a move, change
   the row to name the XP you want now.
 - **`remove = yes` is permanent** for the same reason. The account is gone from the page. To bring it
-  back, restore the PAGE block of `index.html` from version control and re-run.
+  back, restore `tiering/xp_map.json` from version control and re-run.
 - **Pipeline rows are sticky too.** Removing one from `fy2027_pipeline.csv` leaves the logo or the
   `fy27` ARR on the page.
-- **Keep a copy of `index.html` before running.** A failed run writes nothing, but a successful run
+- **Keep a copy of `tiering/xp_map.json` before running.** A failed run writes nothing, but a successful run
   with a wrong rule overwrites the page.
 - **Growth tiers come from the workbook, not the page.** Moving an account never changes its tier.
   The tier is a property of the account and state, rebuilt only by `build_tiering.py`.

@@ -4,19 +4,19 @@
 
 | Check | Result | Count | Detail |
 |---|---|---:|---|
-| States in the data with no state territory | FAIL | 9 | 50 accounts, $1.69M ARR in AL, GA, ID, IL, ME, MO, ND, TN, WY |
+| States in the data with no state territory | FAIL | 9 | 50 accounts in AL, GA, ID, IL, ME, MO, ND, TN, WY |
 | States in the data with no local ent territory | PASS | 0 | Every state with accounts is listed in a territory |
 | States in the data with no federal territory | PASS | 0 | Every state with accounts is listed in a territory |
 | States assigned to more than one territory in the same book | FAIL | 1 | OH is listed in [IA, KY, MI, OH] and in [OH, IN, PA] (2 accounts) |
 | Named-account overlay resolves by account, not by state | INFO | 1 | NY, VA, MD (Ben's SAM accounts): 2 accounts (NY, MD); declared VA state(s) with no overlay account |
-| Accounts that fall into no single territory | FAIL | 62 | $5.60M ARR. ambiguous 2, no_book 1, none 50, substate_unassigned 9 |
+| Accounts that fall into no single territory | FAIL | 62 | ambiguous 2, no_book 1, none 50, substate_unassigned 9 |
 | Accounts whose segment does not match the book of their territory | PASS | 0 |  |
-| Accounts whose segment has no book | FAIL | 1 | Kentucky Tourism, Arts and Heritage Cabinet (KY, segment 'Private Sector', $0K) |
+| Accounts whose segment has no book | FAIL | 1 | KY, segment 'Private Sector' |
 | Territories with zero accounts | FAIL | 3 | state: OH, IN, PA; state: VA, MD, WV, NC, SC; local_ent: NorCal, HI |
 | Accounts with a blank state | PASS | 0 |  |
-| XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted) | INFO | 383 | both 28, XP only 348, CSC only 0, neither 0 ($0K); 227 have no row in the CS model |
+| XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted) | INFO | 383 | both 28, XP only 348, CSC only 0, neither 0; 227 have no row in the CS model |
 | CS model has_XP flag disagrees with our XP assignment (matched accounts) | PASS | 0 | plus 6 CS model rows flagged has_XP=1 that match no XP account (see data/join_review.csv) |
-| CSC to XP join | INFO | 156 | 156 matched of 465 XP accounts (33.6%); 309 XP and 691 CS rows unmatched; 59 ARR disagreements; 286 Canada rows left out |
+| CSC to XP join | INFO | 156 | 156 matched of 465 XP accounts (33.6%); 309 XP and 691 CS rows unmatched; 286 Canada rows left out |
 
 ## Conflicts you already knew about
 

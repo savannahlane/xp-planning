@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HTML = ROOT / "index.html"
+XP_MAP = ROOT / "tiering" / "xp_map.json"
 REFERENCE = ROOT / "reference" / "local_cs_se_alignment.html"
 TERRITORIES = DATA / "territories.json"
 TERRITORIES_MM = DATA / "territories_local_mm.json"
@@ -39,11 +40,8 @@ SAM_AE = re.compile(r"SAM", re.I)
 
 
 def read_page() -> dict:
-    """The PAGE literal inside index.html (the account data)."""
-    source = HTML.read_text()
-    start = source.index("const PAGE = ") + len("const PAGE = ")
-    page, _end = json.JSONDecoder().raw_decode(source, start)
-    return page
+    """The account payload (tiering/xp_map.json). Holds customer names and ARR; never served."""
+    return json.loads(XP_MAP.read_text())
 
 
 def is_open_xp(name: str) -> bool:

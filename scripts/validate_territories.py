@@ -105,7 +105,7 @@ def main() -> int:
         total = sum(d["accounts"] for d in seen.values())
         add(f"coverage_gap_{book}", f"States in the data with no {book.replace('_', ' ')} territory",
             "fail" if seen else "pass", len(seen),
-            (f"{total} accounts, {money(sum(d['arr'] for d in seen.values()))} ARR in {', '.join(sorted(seen))}" if seen else "Every state with accounts is listed in a territory"))
+            (f"{total} accounts in {', '.join(sorted(seen))}" if seen else "Every state with accounts is listed in a territory"))
 
     state_known = [r for r in rows if r["book"] == "state" and r["state"] in KNOWN_STATE_GAP]
     known = {
@@ -165,7 +165,7 @@ def main() -> int:
                     "alloc": bool(r.get("alloc")), "reason": r["mstat"], "candidates": r.get("mcand", [])} for r in orphans]
     reasons = Counter(r["mstat"] for r in orphans)
     add("unassigned", "Accounts that fall into no single territory", "fail" if orphans else "pass", len(orphans),
-        f"{money(sum(r['arr'] for r in orphans))} ARR. " + ", ".join(f"{k} {v}" for k, v in sorted(reasons.items())))
+        ", ".join(f"{k} {v}" for k, v in sorted(reasons.items())))
 
     # 4. Segment vs the book of the territory.
     mismatch = []
@@ -181,7 +181,7 @@ def main() -> int:
         "fail" if mismatch else "pass", len(mismatch))
     no_book = [r for r in rows if not r["book"]]
     add("no_book", "Accounts whose segment has no book", "fail" if no_book else "pass", len(no_book),
-        "; ".join(f"{r['acct']} ({r['state']}, segment {r['segment']!r}, {money(r['arr'])})" for r in no_book))
+        "; ".join(f"{r['state']}, segment {r['segment']!r}" for r in no_book))
 
     # 5. Territories with no accounts.
     load = Counter(r["mterr"] for r in countable if r["mterr"])
@@ -192,7 +192,7 @@ def main() -> int:
     # 6. Blank state.
     blank = [r for r in rows if not (r["state"] or "").strip()]
     add("blank_state", "Accounts with a blank state", "fail" if blank else "pass", len(blank),
-        "; ".join(r["acct"] for r in blank))
+        "")
 
     # 7. XP and CSC coverage.
     by_terr = {}
@@ -204,7 +204,7 @@ def main() -> int:
     total = tally(countable, has_csc)
     add("coverage", "XP and CSC coverage, countable accounts (current; FY2027 pipeline logos not counted)", "info", total["accounts"],
         f"both {total['current_both']}, XP only {total['current_xp_only']}, CSC only {total['current_csc_only']}, "
-        f"neither {total['current_neither']} ({money(total['current_neither_arr'])}); "
+        f"neither {total['current_neither']}; "
         f"{total['no_cs_record']} have no row in the CS model")
 
     # 8. has_XP flag vs our own XP assignment.
@@ -219,7 +219,7 @@ def main() -> int:
     add("join", "CSC to XP join", "info", st["matched"],
         f"{st['matched']} matched of {st['xp_rows']} XP accounts ({st['match_rate_of_xp_rows']:.1%}); "
         f"{st['xp_unmatched']} XP and {st['csc_unmatched']} CS rows unmatched; "
-        f"{st['arr_disagreements']} ARR disagreements; {st['csc_rows_canada_not_joined']} Canada rows left out")
+        f"{st['csc_rows_canada_not_joined']} Canada rows left out")
 
     out = {
         "checks": checks,
