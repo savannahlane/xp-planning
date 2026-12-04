@@ -45,6 +45,7 @@ GRAY = v("granicus-light-gray")
 BT1, BT2, GT1, GT2 = v("blue-tint-1"), v("blue-tint-2"), v("green-tint-1"), v("green-tint-2")
 YT, RT = v("yellow-tint"), v("red-tint")
 LINE = v("line")
+CANVAS, CONTROL = v("canvas"), v("control")
 
 # (what it is, foreground, background, minimum ratio)
 PAIRS = [
@@ -68,7 +69,12 @@ PAIRS = [
     ("Pass pill, dark green on green tint", DGREEN, GT1, 4.5),
     ("Pipeline badge, dark green on page", DGREEN, WHITE, 4.5),
     ("Open-seat chip, near-black on brand yellow", TEXT, YELLOW, 4.5),
-    ("Selected filter button, white on near-black", WHITE, TEXT, 4.5),
+    ("Selected filter button, white on dark blue", WHITE, DBLUE, 4.5),
+    ("Body text on page canvas", TEXT, CANVAS, 4.5),
+    ("Muted text on page canvas", MUTED, CANVAS, 4.5),
+    ("Section number and header button, dark blue on page", DBLUE, WHITE, 4.5),
+    ("Header button hover, dark blue on blue tint", DBLUE, BT1, 4.5),
+    ("Gap figure label, dark red on page", DRED, WHITE, 4.5),
     ("Unofficial: dark yellow as text on page (not used; shown for the record)", DYELLOW, WHITE, 4.5),
     ("Unofficial: white on brand yellow (not used; shown for the record)", WHITE, YELLOW, 4.5),
     ("Unofficial: white on brand green (not used; shown for the record)", WHITE, GREEN, 4.5),
@@ -76,6 +82,9 @@ PAIRS = [
 
 NONTEXT = [
     ("Focus ring, dark blue on page", DBLUE, WHITE, 3.0),
+    ("Focus ring, dark blue on page canvas", DBLUE, CANVAS, 3.0),
+    ("Search box and button-group outline on page", CONTROL, WHITE, 3.0),
+    ("Search box and button-group outline on page canvas", CONTROL, CANVAS, 3.0),
     ("Focus ring, dark blue on light gray", DBLUE, GRAY, 3.0),
     ("Bar fill (Enterprise), dark blue on bar track", DBLUE, GRAY, 3.0),
     ("Bar fill (Local MM), dark green on bar track", DGREEN, GRAY, 3.0),
