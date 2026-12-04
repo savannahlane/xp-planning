@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XP and CSC Coverage | Granicus</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/dashboard.css?v=904a0bcbab">
+<link rel="stylesheet" href="assets/dashboard.css?v=a211348b7d">
 </head>
 <body>
 <a class="skip" href="#cards">Skip to territory cards</a>
@@ -13,6 +13,7 @@
 <header class="site">
   <div class="site-in">
     <a class="logo" href="#top" aria-label="Granicus, back to top"><img src="assets/granicus-logo-horizontal.png" alt="Granicus" width="212" height="44"></a>
+    <span class="product">Coverage planning</span>
     <nav class="tabs" aria-label="Sections">
       <a href="#summary">Summary</a>
       <a href="#flow">Flow</a>
@@ -25,13 +26,14 @@
 </header>
 
 <div class="hero" id="top">
-  <div class="deco" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="eyebrow"><span class="dots" aria-hidden="true"></span>Territory coverage</p>
-      <h1>XP and CSC<br>Coverage</h1>
+      <p class="eyebrow">Territory coverage</p>
+      <h1>XP and CSC coverage</h1>
       <p class="lede">Which Experience Partners (XP) and Customer Success Consultants (CSC) cover each State, Local and Federal territory, and where neither does.</p>
       <p class="meta" id="asof"></p>
+    </div>
+    <div class="hero-find">
       <div class="search" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr" for="q">Search territories, states and people</label>
@@ -41,8 +43,8 @@
         <p>Try a state code such as <code>OH</code>, part of a territory name, or the name of an XP, an AE or a CSC. Search narrows the territory cards below.</p>
       </details>
     </div>
-    <div class="hero-stats" id="herostats" aria-label="Headline figures"></div>
   </div>
+  <div class="wrap hero-stats" id="herostats" aria-label="Headline figures"></div>
 </div>
 
 <nav class="filters" aria-label="Filters">
@@ -57,13 +59,13 @@
     </div>
   </section>
 
-  <details class="band" id="how">
+  <div class="wrap how"><details class="band" id="how">
     <summary><span class="chev" aria-hidden="true"></span><span class="band-t">How coverage is counted</span><span class="band-s">XP, CSC, current and proposed</span></summary>
-    <div class="wrap band-body">
+    <div class="band-body">
       <p>Counts use accounts, not allocated child records. An XP is a named person; an open XP seat is not an XP. Under Current, the CSC is the one the CS model lists today. Under Proposed, it is the seat the CS model assigns. An account with no row in the CS model has no CSC for this page, and the count says how many that is. Current leaves out FY2027 pipeline logos.</p>
       <p>Territories come from <code>data/territories.json</code>. An account goes to the one territory in its book that lists its state. An account whose state is listed twice, or not at all, is left unassigned and shown as its own card, not guessed. Account names and dollar figures help place accounts in territories; this page shows counts only.</p>
     </div>
-  </details>
+  </details></div>
 
   <section class="block" id="flow" aria-labelledby="h-flow">
     <div class="wrap">
